@@ -1462,6 +1462,32 @@ h1.mr-title.mr-t3 .split{display:block !important}h1.mr-title.mr-t3 .split .w{di
 /* the hidden page layer (and its footer) never catches taps on the house */
 .site:not(.open),.site:not(.open) *{pointer-events:none !important}
 #caption.cap-top #capEnter,#caption.cap-top.show #capEnter{pointer-events:auto !important}
+
+/* executive order sheet */
+.eo{position:fixed;inset:0;z-index:420;display:grid;place-items:end center;pointer-events:none;visibility:hidden}
+.eo.open{pointer-events:auto;visibility:visible}
+.eo-back{position:absolute;inset:0;background:rgba(8,10,16,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .4s}
+.eo.open .eo-back{opacity:1}
+.eo-panel{position:relative;width:min(30rem,100%);max-height:92svh;overflow:auto;background:#f6f1e4;color:#1b2238;border-radius:1.75rem 1.75rem 0 0;padding:1.6rem 1.4rem calc(1.6rem + env(safe-area-inset-bottom,0px));font-family:"Instrument Sans",system-ui,sans-serif;transform:translateY(105%);transition:transform .6s cubic-bezier(.2,1.2,.3,1)}
+.eo.open .eo-panel{transform:none}
+@media(min-width:768px){.eo{place-items:center}.eo-panel{border-radius:1.75rem}}
+.eo-x{position:absolute;right:1rem;top:1rem;width:2.5rem;height:2.5rem;border-radius:50%;border:1px solid rgba(27,34,56,.15);background:rgba(255,255,255,.6);color:#1b2238;display:grid;place-items:center;cursor:pointer}
+.eo-x svg{width:1.2rem;height:1.2rem}
+.eo-k{margin:0 0 .4rem;font-size:.9rem;color:#8a7a52}
+.eo-h{margin:0 0 1.25rem;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2.3rem;line-height:1}
+.eo-f{display:block;margin:0 0 .9rem}
+.eo-f span{display:block;font-size:.85rem;color:#5c5644;margin-bottom:.35rem}
+.eo-f input{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:.8rem .9rem;border-radius:.8rem;border:1px solid rgba(27,34,56,.2);background:#fffdf7;color:#1b2238}
+.eo-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 1.2rem}
+.eo-chips button{font:inherit;font-size:.85rem;padding:.45rem .8rem;border-radius:999px;border:1px solid rgba(27,34,56,.2);background:none;color:#1b2238;cursor:pointer}
+.eo-chips button.on{background:#1b2238;color:#f6f1e4;border-color:#1b2238}
+.eo-go{width:100%;font:inherit;font-size:1rem;padding:.95rem;border-radius:999px;border:0;background:#1b2238;color:#f6f1e4;cursor:pointer}
+.eo-img{display:block;width:100%;height:auto;border-radius:.5rem;box-shadow:0 10px 30px rgba(0,0,0,.18);margin-top:2.6rem;animation:eoIn .7s cubic-bezier(.2,1.2,.3,1)}
+@keyframes eoIn{from{opacity:0;transform:translateY(1.5rem) rotate(-2deg) scale(.96)}to{opacity:1;transform:none}}
+.eo-acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
+.eo-acts button{font:inherit;font-size:.95rem;padding:.85rem;border-radius:999px;border:1px solid rgba(27,34,56,.2);background:none;color:#1b2238;cursor:pointer}
+.eo-acts button[data-act=share]{background:#1b2238;color:#f6f1e4;border-color:#1b2238}
+.eo-acts button[data-act=again]{grid-column:1/-1;border:0;text-decoration:underline;text-underline-offset:.25em;padding:.5rem}
 </style>
 </head>
 <body>
@@ -1481,6 +1507,7 @@ h1.mr-title.mr-t3 .split{display:block !important}h1.mr-title.mr-t3 .split .w{di
   <span id="east-room" class="anchor" aria-hidden="true"></span>
   <span id="blue-room" class="anchor" aria-hidden="true"></span>
   <span id="state-dining" class="anchor" aria-hidden="true"></span>
+  <span id="press-room" class="anchor" aria-hidden="true"></span>
   <span id="oval-office" class="anchor" aria-hidden="true"></span>
   <div class="stage" id="stage">
     <canvas id="gl" aria-label="A 3D recreation of the White House and its State Floor. Scroll to walk through it; select a work to open its project page."></canvas>
@@ -2304,11 +2331,15 @@ const KF = [
   { t: 0.8621, d: 0.0, pos: [23.8, 2.7, -13], tgt: [34, 3.2, -14] },
   { t: 0.875, d: 0.0, pos: [28.2, 3.1, -13.2], tgt: [40, 3.6, -22] },
   { t: 0.8922, d: 0.0, pos: [36, 8, -21], tgt: [48, 2.5, -34] },
-  { t: 0.9138, d: 0.0103, pos: [38.5, 2, -34], tgt: [52, 2.3, -34], stop: 1, anchor: "oval-office" },
-  { t: 0.93, d: 0.008, pos: [50.2, 1.9, -30.2], tgt: [52, 1.55, -38.6] },
-  { t: 0.946, d: 0.007, pos: [50.6, 1.8, -35.1], tgt: [55.4, 2.55, -37.1], pod: 2 },
-  { t: 0.959, d: 0.007, pos: [50.6, 1.8, -32.9], tgt: [55.4, 2.55, -30.9], pod: 1 },
-  { t: 0.9705, d: 0.0295, pos: [48.4, 3.9, -34], tgt: [52, 0, -34], stop: 1, seal: 1 },
+  { t: 0.9138, d: 0.006, pos: [38.5, 2, -34], tgt: [52, 2.3, -34], stop: 1, anchor: "oval-office" },
+  /* a turn off the corridor into the Press Briefing Room, then back out to the Oval Office */
+  { t: 0.926, d: 0.0, pos: [43.9, 1.8, -34.05], tgt: [44.7, 1.7, -29] },
+  { t: 0.933, d: 0.011, pos: [44.7, 1.72, -32.45], tgt: [44.7, 1.5, -29.2], stop: 1, press: 1, anchor: "press-room" },
+  { t: 0.951, d: 0.0, pos: [45.6, 1.8, -34.0], tgt: [52, 1.7, -34.4] },
+  { t: 0.959, d: 0.006, pos: [50.2, 1.9, -30.2], tgt: [52, 1.55, -38.6] },
+  { t: 0.969, d: 0.006, pos: [50.6, 1.8, -35.1], tgt: [55.4, 2.55, -37.1], pod: 2 },
+  { t: 0.979, d: 0.006, pos: [50.6, 1.8, -32.9], tgt: [55.4, 2.55, -30.9], pod: 1 },
+  { t: 0.989, d: 0.011, pos: [48.4, 3.9, -34], tgt: [52, 0, -34], stop: 1, seal: 1 },
 ];
 const STATION = []; KF.forEach((k, i) => { if (k.pj !== undefined) STATION[k.pj] = i; });
 KF.forEach((k) => { if (k.anchor) $("#" + k.anchor).style.top = `${(k.t + k.d * 0.5) * TRAVEL_VH}vh`; });
@@ -2347,7 +2378,7 @@ async function build() {
   await step(0.08);
   if (!THREE) { pre.share = 1; return; }
   let sealImg = null;
-  try { const im = new Image(); im.src = SEAL_SRC; await im.decode(); sealImg = im; } catch (e) { console.error(e); }
+  try { const im = new Image(); im.src = SEAL_SRC; await im.decode(); sealImg = im; window.__sealImg = im; } catch (e) { console.error(e); }
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); }
@@ -2700,7 +2731,7 @@ async function build() {
   const block = (x0, x1, y1, z0, z1, mat) => box(x0, x1, 0, y1, z0, z1, mat);
   const wingMat = std({ map: wingTex, roughness: 0.85 }); wingMat.map.wrapS = wingMat.map.wrapT = THREE.RepeatWrapping; wingMat.map.repeat.set(1, 1); wingMat.userData.world = 8.6;
   block(-42, -25.6, 4.4, -9, -3, M.stone); block(-68, -42, 8.6, -26, 4, wingMat);
-  block(25.6, 42, 4.4, -25, -19, M.stone); block(42, 74, 8.6, -42, -39.6, wingMat); block(42, 74, 8.6, -28.4, -6, wingMat); block(56.8, 74, 8.6, -39.6, -28.4, wingMat); block(42, 47.4, 8.6, -39.6, -35.1, wingMat); block(42, 47.4, 8.6, -32.9, -28.4, wingMat); box(42, 47.4, 3, 8.6, -35.1, -32.9, wingMat); box(47.4, 56.8, 5.62, 8.6, -39.6, -28.4, wingMat);
+  block(25.6, 42, 4.4, -25, -19, M.stone); block(42, 74, 8.6, -42, -39.6, wingMat); block(42, 74, 8.6, -28.4, -6, wingMat); block(56.8, 74, 8.6, -39.6, -28.4, wingMat); block(42, 47.4, 8.6, -39.6, -35.1, wingMat); box(42, 47.4, 3.6, 8.6, -32.9, -28.4, wingMat); box(42, 42.3, 0, 3.6, -32.9, -28.4, wingMat); box(47.1, 47.4, 0, 3.6, -32.9, -28.4, wingMat); box(42, 47.4, 3, 8.6, -35.1, -32.9, wingMat); box(47.4, 56.8, 5.62, 8.6, -39.6, -28.4, wingMat);
   const graniteMat = (c, cols, rows, rep) => { const m = std({ map: facadeTex(c, "#3a3f46", cols, rows), roughness: 0.9 }); m.map.wrapS = m.map.wrapT = THREE.RepeatWrapping; m.map.repeat.set(rep[0], rep[1]); return m; };
   block(-150, -118, 24, -140, 40, graniteMat("#b4b0a6", 4, 3, [16, 2]));
   block(112, 160, 26, -110, 30, graniteMat("#a29f97", 4, 4, [18, 2]));
@@ -3266,9 +3297,79 @@ async function build() {
     box(42, 47.8, 0, 0.01, -35.1, -32.9, M.white, { cast: false });
     put(new THREE.PlaneGeometry(5.4, 2.2), M.ceiling, 44.7, 2.99, -34, { rx: Math.PI / 2, cast: false });
     box(41.75, 42.05, 0, 3.3, -35.45, -35.1, M.stone); box(41.75, 42.05, 0, 3.3, -32.9, -32.55, M.stone); box(41.7, 42.1, 3.0, 3.45, -35.6, -32.4, M.stone);
-    put(new THREE.PlaneGeometry(5.4, 3), M.white, 44.7, 1.5, -32.903, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(5.4, 3), M.white, 44.7, 1.5, -35.097, { cast: false });
+    put(new THREE.PlaneGeometry(2, 3), M.white, 43, 1.5, -32.903, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(2, 3), M.white, 46.4, 1.5, -32.903, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(1.4, 0.5), M.white, 44.7, 2.75, -32.903, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(5.4, 3), M.white, 44.7, 1.5, -35.097, { cast: false });
     const ol = new THREE.PointLight(0xffe2bf, 0, 14, 1.6); ol.position.set(cx, 4.6, cz); scene.add(ol); lamps.push(ol);
     for (let z = -28; z >= -40; z -= 2.2) bush(39.5, z, 0.8);
+    /* ── the Press Briefing Room, through a door off the West Wing corridor: a podium where visitors issue an executive order ── */
+    {
+      const bx = 44.7, z0 = -32.9, z1 = -28.4, x0 = 42.3, x1 = 47.1, H = 3.6, zc = (z0 + z1) / 2, D = z1 - z0, W = x1 - x0;
+      const carpet = std({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = "#1c2a4d"; c.fillRect(0, 0, w, h); const r = mulberry(5); for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${r() < 0.5 ? "255,255,255" : "0,0,0"},${0.03 + r() * 0.04})`; c.fillRect(r() * w, r() * h, 2, 2); } }, { repeat: [3, 3] }), roughness: 1 });
+      const wall = std({ color: 0xe8e1d1, roughness: 0.9 }), blue = std({ color: 0x1f3463, roughness: 0.8 });
+      put(new THREE.PlaneGeometry(W, D), carpet, bx, 0.006, zc, { rx: -Math.PI / 2, cast: false });
+      put(new THREE.PlaneGeometry(W, D), M.ceiling, bx, H - 0.01, zc, { rx: Math.PI / 2, cast: false });
+      put(new THREE.PlaneGeometry(D, H), wall, x0 + 0.01, H / 2, zc, { ry: Math.PI / 2, cast: false });
+      put(new THREE.PlaneGeometry(D, H), wall, x1 - 0.01, H / 2, zc, { ry: -Math.PI / 2, cast: false });
+      put(new THREE.PlaneGeometry(W, H), blue, bx, H / 2, z1 - 0.01, { ry: Math.PI, cast: false });
+      put(new THREE.PlaneGeometry(44 - x0, H), wall, (x0 + 44) / 2, H / 2, z0 + 0.004, { cast: false });
+      put(new THREE.PlaneGeometry(x1 - 45.4, H), wall, (45.4 + x1) / 2, H / 2, z0 + 0.004, { cast: false });
+      put(new THREE.PlaneGeometry(1.4, H - 2.5), wall, bx, (H + 2.5) / 2, z0 + 0.004, { cast: false });
+      [[43.92, 44.02], [45.38, 45.48]].forEach(([a, b]) => box(a, b, 0, 2.58, z0 - 0.12, z0 + 0.12, M.white)); box(43.92, 45.48, 2.5, 2.6, z0 - 0.12, z0 + 0.12, M.white);
+      box(x0, x1, 0, 0.12, z0 + 0.01, z0 + 0.04, M.white); box(x0 + 0.01, x0 + 0.04, 0, 0.12, z0, z1, M.white); box(x1 - 0.04, x1 - 0.01, 0, 0.12, z0, z1, M.white);
+      /* the backdrop: navy, with the seal and the name */
+      const bd = ctex(1024, 640, (c, w, h) => {
+        const g = c.createRadialGradient(w / 2, h * 0.42, 40, w / 2, h * 0.5, w * 0.62); g.addColorStop(0, "#2c4a86"); g.addColorStop(1, "#15264a"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.strokeStyle = "rgba(233,185,74,.85)"; c.lineWidth = 5; c.beginPath(); c.ellipse(w / 2, h * 0.44, 330, 230, 0, 0, Math.PI * 2); c.stroke();
+        c.lineWidth = 2; c.beginPath(); c.ellipse(w / 2, h * 0.44, 316, 216, 0, 0, Math.PI * 2); c.stroke();
+        if (sealImg) c.drawImage(sealImg, w / 2 - 125, h * 0.44 - 160, 250, 250);
+        c.fillStyle = "#f4ecd8"; c.textAlign = "center"; c.font = "500 40px 'Instrument Sans', system-ui, sans-serif";
+        c.save(); c.letterSpacing = "10px"; c.fillText("PRESIDENTS WORK", w / 2, h * 0.44 + 150); c.font = "400 24px 'Instrument Sans', system-ui, sans-serif"; c.letterSpacing = "8px"; c.fillText("BRIEFING ROOM", w / 2, h * 0.44 + 192); c.restore();
+      });
+      put(new THREE.PlaneGeometry(3.4, 2.125), std({ map: bd, roughness: 0.7 }), bx, 2.05, z1 - 0.02, { ry: Math.PI, cast: false });
+      box(bx - 1.75, bx + 1.75, 0.92, 0.98, z1 - 0.06, z1 - 0.01, M.gold); box(bx - 1.75, bx + 1.75, 3.12, 3.18, z1 - 0.06, z1 - 0.01, M.gold);
+      /* the podium, with the seal on its face and two microphones */
+      const wood = std({ color: 0x5b3a20, roughness: 0.45 }), pz = z1 - 1.05;
+      put(rbox(0.78, 1.12, 0.52, 0.03), wood, bx, 0.56, pz);
+      put(rbox(0.86, 0.05, 0.6, 0.015), wood, bx, 1.14, pz, { rx: -0.12 });
+      box(bx - 0.42, bx + 0.42, 0, 0.06, pz - 0.3, pz + 0.3, wood);
+      put(new THREE.CircleGeometry(0.19, 48), std({ map: sealImg ? new THREE.CanvasTexture((() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; cv.getContext("2d").drawImage(sealImg, 0, 0, 256, 256); return cv; })()) : null, color: sealImg ? 0xffffff : 0xe9b94a, roughness: 0.5 }), bx, 0.72, pz - 0.265, { ry: Math.PI, cast: false });
+      put(new THREE.TorusGeometry(0.2, 0.012, 8, 48), M.gold, bx, 0.72, pz - 0.27, { cast: false });
+      const mic = std({ color: 0x151515, metalness: 0.5, roughness: 0.4 });
+      [-0.09, 0.09].forEach((dx) => {
+        const g = grp(bx + dx, 1.16, pz - 0.18, 0);
+        put(new THREE.CylinderGeometry(0.007, 0.007, 0.36, 6), mic, 0, 0.13, -0.06, { parent: g, rx: -0.45 - Math.abs(dx), rz: -dx * 2, cast: false });
+        put(new THREE.SphereGeometry(0.028, 12, 8), mic, dx * -0.6, 0.29, -0.15, { parent: g, sx: 0.9, sy: 1.5, sz: 0.9, cast: false });
+      });
+      /* flags either side of the backdrop */
+      const flagT = (us) => ctex(256, 160, (c, w, h) => {
+        if (us) { for (let i = 0; i < 13; i++) { c.fillStyle = i % 2 ? "#f4f1ea" : "#b22234"; c.fillRect(0, (i * h) / 13, w, h / 13 + 1); } c.fillStyle = "#3c3b6e"; c.fillRect(0, 0, w * 0.42, h * 0.54); }
+        else { c.fillStyle = "#1b2a5c"; c.fillRect(0, 0, w, h); c.fillStyle = "#e9b94a"; c.beginPath(); c.arc(w / 2, h / 2, 26, 0, Math.PI * 2); c.fill(); }
+      });
+      [[-1.95, true], [1.95, false]].forEach(([fx, us]) => {
+        const pole = grp(bx + fx, 0, z1 - 0.45, 0);
+        put(new THREE.CylinderGeometry(0.018, 0.02, 2.5, 10), M.gold, 0, 1.25, 0, { parent: pole });
+        put(new THREE.CylinderGeometry(0.14, 0.18, 0.07, 16), M.gold, 0, 0.035, 0, { parent: pole });
+        put(BEAD, M.gold, 0, 2.58, 0, { parent: pole, sx: 0.06, sy: 0.08, sz: 0.06 });
+        const fg = new THREE.PlaneGeometry(0.55, 1.1, 8, 16), fp = fg.attributes.position;
+        for (let i = 0; i < fp.count; i++) { const y = fp.getY(i), x = fp.getX(i); fp.setZ(i, Math.sin(y * 7 + x * 3) * 0.05); fp.setX(i, x * (1 - Math.max(0, -y) * 0.25)); }
+        fg.computeVertexNormals();
+        put(fg, std({ map: flagT(us), roughness: 0.85, side: THREE.DoubleSide }), fx > 0 ? -0.29 : 0.29, 1.78, 0.02, { parent: pole, ry: Math.PI + (fx > 0 ? -0.35 : 0.35) });
+      });
+      /* press seats either side of the aisle */
+      const seat = std({ color: 0x24325a, roughness: 0.9 }), leg = std({ color: 0x2a2a2a, metalness: 0.5, roughness: 0.4 });
+      [-31.95, -31.15].forEach((sz) => [42.75, 43.35, 46.05, 46.65].forEach((sx) => {
+        const g = grp(sx, 0, sz, 0);
+        put(rbox(0.46, 0.08, 0.44, 0.03), seat, 0, 0.46, 0, { parent: g });
+        put(rbox(0.46, 0.46, 0.07, 0.03), seat, 0, 0.74, -0.2, { parent: g });
+        [[-0.19, -0.17], [0.19, -0.17], [-0.19, 0.17], [0.19, 0.17]].forEach(([a, b]) => put(new THREE.CylinderGeometry(0.012, 0.012, 0.44, 6), leg, a, 0.22, b, { parent: g, cast: false }));
+      }));
+      /* recessed lights in the ceiling */
+      const glow = new THREE.MeshBasicMaterial({ color: 0xfff1d6, toneMapped: false });
+      [[43.5, -31.6], [45.9, -31.6], [43.5, -29.6], [45.9, -29.6]].forEach(([x, z]) => put(new THREE.CircleGeometry(0.09, 20), glow, x, H - 0.02, z, { rx: Math.PI / 2, cast: false }));
+      const pl = new THREE.PointLight(0xfff0d8, 0, 9, 1.6); pl.position.set(bx, H - 0.4, zc + 0.4); scene.add(pl); lamps.push(pl);
+      /* press cameras going off now and then while you stand at the podium */
+      const fl = new THREE.PointLight(0xffffff, 0, 7, 1.8); fl.position.set(bx, 1.9, z0 + 0.5); scene.add(fl);
+      window.__pwPress = { fl, x0, x1, z0, z1, next: 0 };
+    }
     /* a portrait bust on a marble plinth at the back of the room, slowly turning */
     {
       const px = cx + 3.25, pz = cz; /* straight ahead as you come through the door */
@@ -3650,9 +3751,20 @@ function setCaption(j) {
   if (j === capJ) return;
   capJ = j; clearTimeout(capTO);
   caption.classList.remove("show"); capTitle.classList.remove("in");
-  if (j < 0 && j !== -2) return;
+  if (j < 0 && j !== -2 && j !== -3) return;
   capTO = setTimeout(() => {
     const btn = $("#capEnter"), lbl = btn.lastChild;
+    if (j === -3) {
+      caption.classList.remove("cta-end", "cap-top", "cap-bo");
+      btn.querySelectorAll(".lbl2").forEach((n) => n.remove()); btn.querySelectorAll(".lbl1").forEach((n) => (n.style.display = "none"));
+      btn.insertAdjacentHTML("beforeend", '<span class="lbl2">Issue an order</span>');
+      $("#capCount").textContent = "Press Briefing Room · West Wing";
+      splitInto(capTitle, "Issue an executive order", { stagger: 24, dur: 1100 });
+      $("#capMeta").textContent = "Step up to the podium and sign one for your brand";
+      caption.classList.add("show");
+      requestAnimationFrame(() => requestAnimationFrame(() => capTitle.classList.add("in")));
+      return;
+    }
     if (j === -2) {
       $("#capCount").textContent = "The Oval Office · West Wing";
       caption.classList.add("cta-end"); caption.classList.remove("cap-top");
@@ -3676,10 +3788,102 @@ function setCaption(j) {
     requestAnimationFrame(() => requestAnimationFrame(() => capTitle.classList.add("in")));
   }, 220);
 }
-$("#capEnter").addEventListener("click", () => { if (capJ === -2) { location.hash = "contact"; return; } if (capJ >= 0) openProject(capJ, { fly: true }); });
+$("#capEnter").addEventListener("click", () => { if (capJ === -3) { openOrder(); return; } if (capJ === -2) { location.hash = "contact"; return; } if (capJ >= 0) openProject(capJ, { fly: true }); });
+
+/* ───────────────────────── the Press Briefing Room: executive orders ───────────────────────── */
+const EO_LINES = {
+  logo: ["Clip art is hereby impeached, effective immediately.", "The logo shall stop hiding in the corner and take its seat at the head of the table.", "No mark shall be stretched, squished or recolored without a warrant.", "The logo shall be recognised from across the room, and across the street."],
+  web: ["The homepage shall load faster than the competition can blink.", "Every button that says “Submit” shall be pardoned and renamed something human.", "The website shall stop whispering and start campaigning.", "Visitors shall find what they came for in three taps or fewer, by order of this office."],
+  sales: ["Leads shall no longer be left on read.", "Every pitch shall be shorter than the attention span of the person hearing it.", "Prices shall be stated with the confidence of a president, not the apology of an intern.", "Customers shall be courted like swing voters."],
+  name: ["The name shall be easy to say, hard to forget and impossible to misspell.", "Acronyms that need a footnote are hereby retired with full honors.", "No brand name shall be spelled out over the phone more than once."],
+  comp: ["The competition shall be studied closely, then politely left behind.", "Imitation is the sincerest form of flattery, and it is hereby forbidden.", "The brand shall run on its own platform, not the other candidate’s."],
+  money: ["Every dollar shall be campaigned for, then spent like it was.", "Spending shall follow strategy, and never the other way round.", "Great brands are built on clarity, not the biggest budget in the room."],
+  time: ["Procrastination is hereby vetoed.", "Deadlines shall be met with momentum, not panic.", "The best day to build the brand was yesterday. The second best is the date on this order."],
+  team: ["The whole team shall tell the same story, in the same words, with the same pride.", "Meetings that end without a decision are hereby adjourned for good.", "Every employee is hereby promoted to brand ambassador, salary unchanged."],
+  social: ["Posting into the void is hereby suspended until further notice.", "Every post shall earn its place in the feed, or stay in drafts.", "Followers shall be treated as constituents, not numbers."],
+  general: ["Mediocrity is hereby impeached.", "The brand shall say one thing clearly rather than ten things politely.", "Comic Sans is hereby denied entry to the building.", "Beige thinking shall be painted over in a bolder color.", "The brand shall stand for something, or it shall sit down.", "Every first impression shall be treated as a state visit.", "Inconsistency is hereby declared a matter of national security.", "The story shall be told so well that customers repeat it at dinner.", "The fear of standing out is hereby pardoned and sent home.", "Ordinary is no longer on this ballot.", "The brand shall walk into every room like it owns the building.", "“Good enough” is hereby demoted.", "Every customer shall leave a little more loyal than they arrived.", "The brand shall be remembered for the right reasons, and often."],
+};
+const EO_KEYS = { logo: /logo|mark|icon|identity|look|visual|design|colou?r|font/i, web: /web|site|page|online|seo|traffic|app/i, sales: /sale|sell|lead|convert|customer|client|price|revenue|growth|grow/i, name: /name|naming|called|confus/i, comp: /compet|rival|stand out|differen|same as|copy|crowded/i, money: /budget|money|cost|afford|cash|fund/i, time: /time|slow|late|deadline|launch|procrastin|stuck/i, team: /team|staff|employee|partner|align|culture|internal/i, social: /social|instagram|tiktok|linkedin|post|content|follow|marketing|audience|reach|aware/i };
+const EO_TITLES = ["On the Rise of {b}", "On Making {b} Unforgettable", "On the Matter of {b}", "On Restoring the Greatness of {b}", "On the Future of {b}"];
+const eoPick = (a, n, used) => { const out = []; const pool = a.filter((x) => !used.has(x)); while (out.length < n && pool.length) { const k = Math.floor(Math.random() * pool.length); const x = pool.splice(k, 1)[0]; out.push(x); used.add(x); } return out; };
+function eoCompose(brand, why) {
+  const used = new Set(), cats = Object.keys(EO_KEYS).filter((k) => EO_KEYS[k].test(why || ""));
+  let secs = [];
+  cats.slice(0, 2).forEach((c) => (secs = secs.concat(eoPick(EO_LINES[c], 1, used))));
+  secs = secs.concat(eoPick(EO_LINES.general, 3 - secs.length, used));
+  const no = (14000 + Math.floor(Math.random() * 900)).toLocaleString("en-US");
+  const title = EO_TITLES[Math.floor(Math.random() * EO_TITLES.length)].replace("{b}", brand);
+  return { no, title, secs };
+}
+function eoDraw(brand, o) {
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  x.fillStyle = "#f6f1e4"; x.fillRect(0, 0, W, H);
+  const r = mulberry(7); for (let i = 0; i < 5000; i++) { x.fillStyle = `rgba(120,100,60,${r() * 0.035})`; x.fillRect(r() * W, r() * H, 2, 2); }
+  x.strokeStyle = "#b8963f"; x.lineWidth = 3; x.strokeRect(38, 38, W - 76, H - 76); x.lineWidth = 1; x.strokeRect(52, 52, W - 104, H - 104);
+  const ink = "#1b2238", serif = "'Instrument Serif', Georgia, serif", sans = "'Instrument Sans', system-ui, sans-serif";
+  if (window.__sealImg) x.drawImage(window.__sealImg, W / 2 - 70, 92, 140, 140);
+  x.textAlign = "center"; x.fillStyle = ink;
+  x.font = `500 26px ${sans}`; x.save(); x.letterSpacing = "9px"; x.fillText("EXECUTIVE ORDER", W / 2, 285); x.restore();
+  x.font = `400 24px ${sans}`; x.fillStyle = "#6b6452"; x.fillText("No. " + o.no, W / 2, 322);
+  const wrap = (t, mx, lh, y, font, align = "center", xx = W / 2) => { x.font = font; x.textAlign = align; const words = t.split(" "); let line = ""; for (const w of words) { const test = line ? line + " " + w : w; if (x.measureText(test).width > mx && line) { x.fillText(line, xx, y); y += lh; line = w; } else line = test; } if (line) { x.fillText(line, xx, y); y += lh; } return y; };
+  x.fillStyle = ink; let y = wrap(o.title, 860, 74, 405, `400 68px ${serif}`);
+  x.fillStyle = "#3a3a3a"; y = wrap(`By the authority vested in me as President of ${brand}, and in the interest of a brand that leads, it is hereby ordered as follows:`, 840, 40, y + 16, `400 28px ${sans}`);
+  y += 26;
+  o.secs.forEach((t, i) => { x.fillStyle = "#9a7a2e"; x.font = `500 22px ${sans}`; x.textAlign = "left"; x.save(); x.letterSpacing = "4px"; x.fillText(`SEC. ${i + 1}`, 120, y + 4); x.restore(); x.fillStyle = ink; y = wrap(t, 700, 48, y + 6, `400 38px ${serif}`, "left", 250) + 22; });
+  const d = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  const sy = H - 310;
+  x.strokeStyle = "#1b2238"; x.lineWidth = 1.5; x.beginPath(); x.moveTo(130, sy + 70); x.lineTo(520, sy + 70); x.stroke();
+  x.fillStyle = ink; x.textAlign = "left"; x.font = `italic 400 58px ${serif}`; x.fillText(brand.length > 18 ? "The President" : brand, 140, sy + 55);
+  x.font = `400 22px ${sans}`; x.fillStyle = "#6b6452"; x.fillText("The President of " + brand, 130, sy + 105); x.fillText(d, 130, sy + 138);
+  x.save(); x.translate(800, sy + 70); x.rotate(-0.2); x.strokeStyle = "rgba(178,34,52,.78)"; x.fillStyle = "rgba(178,34,52,.78)"; x.lineWidth = 5; x.strokeRect(-170, -58, 340, 116); x.lineWidth = 2; x.strokeRect(-160, -48, 320, 96);
+  x.textAlign = "center"; x.font = `600 30px ${sans}`; x.letterSpacing = "5px"; x.fillText("EFFECTIVE", 0, -6); x.fillText("IMMEDIATELY", 0, 32); x.restore();
+  x.textAlign = "center"; x.fillStyle = "#8a826c"; x.font = `400 20px ${sans}`; x.fillText("Issued in the Press Briefing Room · presidentswork.com", W / 2, H - 80);
+  return c;
+}
+let eoEl = null, eoCanvas = null, eoBrand = "";
+function openOrder() {
+  if (!eoEl) {
+    eoEl = document.createElement("div"); eoEl.className = "eo"; eoEl.setAttribute("aria-hidden", "true");
+    eoEl.innerHTML = `<div class="eo-back" data-x></div><div class="eo-panel" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Issue an executive order">
+      <button class="eo-x" type="button" data-x aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+      <form class="eo-form"><p class="eo-k">Press Briefing Room</p><h2 class="eo-h">Issue an executive order</h2>
+        <label class="eo-f"><span>Your brand’s name</span><input name="brand" maxlength="40" autocomplete="organization" required placeholder="Acme"></label>
+        <label class="eo-f"><span>What’s holding it back?</span><input name="why" maxlength="120" placeholder="Our logo, our website, the competition…"></label>
+        <div class="eo-chips">${["Logo", "Website", "Sales", "Name", "Competition", "Budget", "Time", "Team", "Social"].map((t) => `<button type="button" data-chip="${t}">${t}</button>`).join("")}</div>
+        <button class="eo-go" type="submit">Sign the order</button></form>
+      <div class="eo-done" hidden><img class="eo-img" alt="Your executive order"><div class="eo-acts"><button type="button" data-act="share">Share</button><button type="button" data-act="save">Download</button><button type="button" data-act="again">Issue another</button></div></div>
+    </div>`;
+    document.body.appendChild(eoEl);
+    const form = eoEl.querySelector("form"), why = form.elements.why;
+    eoEl.addEventListener("click", (e) => {
+      if (e.target.closest("[data-x]")) { closeOrder(); return; }
+      const ch = e.target.closest("[data-chip]"); if (ch) { ch.classList.toggle("on"); const on = [...eoEl.querySelectorAll("[data-chip].on")].map((b) => b.dataset.chip.toLowerCase()); why.value = on.join(", "); return; }
+      const a = e.target.closest("[data-act]"); if (!a) return;
+      if (a.dataset.act === "again") { eoEl.querySelector(".eo-done").hidden = true; form.hidden = false; return; }
+      eoCanvas.toBlob(async (b) => {
+        const name = "executive-order-" + eoBrand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png";
+        const f = new File([b], name, { type: "image/png" });
+        if (a.dataset.act === "share" && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Executive Order", text: `By executive order: ${eoBrand} is going places. presidentswork.com` }); } catch (err) { /* cancelled */ } return; }
+        const u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+      }, "image/png");
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      eoBrand = form.elements.brand.value.trim().slice(0, 40) || "Your Brand";
+      eoCanvas = eoDraw(eoBrand, eoCompose(eoBrand, why.value));
+      eoEl.querySelector(".eo-img").src = eoCanvas.toDataURL("image/jpeg", 0.9);
+      form.hidden = true; eoEl.querySelector(".eo-done").hidden = false;
+      try { snd && snd.on && window.__pwStamp && window.__pwStamp(); } catch (err) { /* sound is optional */ }
+    });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && eoEl.classList.contains("open")) closeOrder(); });
+  }
+  eoEl.classList.add("open"); eoEl.setAttribute("aria-hidden", "false"); lenis && lenis.stop();
+  setTimeout(() => eoEl.querySelector("input[name=brand]").focus({ preventScroll: true }), 300);
+}
+function closeOrder() { if (!eoEl) return; eoEl.classList.remove("open"); eoEl.setAttribute("aria-hidden", "true"); if (lenis && !state.page && state.open < 0) lenis.start(); }
 
 /* ───────────────────────── the frame loop ───────────────────────── */
-const ROOMS = [[0, "Entrance Hall"], [0.3402, "East Room"], [0.4574, "Cross Hall"], [0.511, "Green Room"], [0.56, "Blue Room"], [0.636, "Cross Hall"], [0.684, "Red Room"], [0.72, "Cross Hall"], [0.775, "State Dining Room"], [0.869, "The West Colonnade"], [0.9241, "The Oval Office"]];
+const ROOMS = [[0, "Entrance Hall"], [0.3402, "East Room"], [0.4574, "Cross Hall"], [0.511, "Green Room"], [0.56, "Blue Room"], [0.636, "Cross Hall"], [0.684, "Red Room"], [0.72, "Cross Hall"], [0.775, "State Dining Room"], [0.869, "The West Colonnade"], [0.921, "Press Briefing Room"], [0.952, "The Oval Office"]];
 const roomAt = (p) => { let n = ""; ROOMS.forEach(([a, name]) => { if (p >= a) n = name; }); return n; };
 const P = new Spring(0, { tension: 90, friction: 26, prec: 0.00002 });
 const FOOT = new Spring(0, { tension: 140, friction: 30, prec: 0.0005 });
@@ -3721,7 +3925,7 @@ sub((t, dt) => {
 
   /* station caption */
   let act = -1;
-  if (inTrack && state.open < 0 && view.k === 0) { PROJECTS.forEach((_, j) => { const k = KF[STATION[j]]; if (p >= k.t - 0.022 && p <= k.t + k.d + 0.003) act = j; }); const ks = KF[KF.length - 1]; if (p >= ks.t - 0.004) act = -2; }
+  if (inTrack && state.open < 0 && view.k === 0) { PROJECTS.forEach((_, j) => { const k = KF[STATION[j]]; if (p >= k.t - 0.022 && p <= k.t + k.d + 0.003) act = j; }); const kp = KF.findIndex((k) => k.press); if (kp >= 0 && p >= KF[kp].t - 0.008 && p <= KF[kp].t + KF[kp].d + 0.003) act = -3; const ks = KF[KF.length - 1]; if (p >= ks.t - 0.004) act = -2; }
   setCaption(act);
   { const pk = KF.findIndex((k) => k.pod === 1), qk = KF.findIndex((k) => k.pod === 2); let pv = 0; if (inTrack && state.open < 0 && view.k === 0) { if (pk >= 0 && p >= KF[pk].t - 0.006 && p <= KF[pk].t + KF[pk].d + 0.003) pv = 1; else if (qk >= 0 && p >= KF[qk].t - 0.006 && p <= KF[qk].t + KF[qk].d + 0.003) pv = 2; } podCap(pv); }
 
@@ -3756,6 +3960,7 @@ sub((t, dt) => {
   G.scene.environmentIntensity = lerp(0.65, 0.45, ins);
   G.renderer.toneMappingExposure = lerp(1.0, 0.92, ins);
   G.lamps.forEach((l) => (l.intensity = lerp(18, 30, ins)));
+  { const pr = window.__pwPress, c = G.camera.position; if (pr) { const inRoom = c.x > pr.x0 && c.x < pr.x1 && c.z > pr.z0 - 0.4 && c.z < pr.z1; const now = performance.now(); if (inRoom && !reduce && now > pr.next) { pr.t0 = now; pr.next = now + 900 + Math.random() * 2600; pr.fl.position.set(pr.x0 + 0.4 + Math.random() * (pr.x1 - pr.x0 - 0.8), 1.5 + Math.random() * 0.6, pr.z0 + 0.3 + Math.random() * 1.2); } const k = inRoom && pr.t0 ? Math.max(0, 1 - (now - pr.t0) / 140) : 0; pr.fl.intensity = 60 * k * k; } }
   if (!reduce) {
     if (window.__pwBust) { const b = window.__pwBust; b.userData.t = (b.userData.t || 0) + dt; b.rotation.y = b.userData.base + Math.sin(b.userData.t * 0.00035) * 0.45; }
     G.EX.forEach((e) => { if (e.spin) { e.spin.rotation.y += dt * 0.00034; if (e.clouds) e.clouds.rotation.y += dt * 0.00046; } });
