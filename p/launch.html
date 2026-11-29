@@ -398,10 +398,17 @@ footer .gridlines{z-index:2}
 /* programs list */
 .wx .prog{display:grid;gap:0}
 /* Programs: a tab bar that rides along at the top and jumps to each audience */
-.wx .pg-tabs{position:sticky;top:.75rem;z-index:5;display:flex;gap:.25rem;width:max-content;max-width:calc(100% - 2*var(--m));margin:1.5rem auto 0;padding:.3rem;border-radius:999px;
+.wx .pg-tabs{position:sticky;top:.75rem;z-index:5;display:flex;isolation:isolate;gap:.25rem;width:max-content;max-width:calc(100% - 2*var(--m));margin:1.5rem auto 0;padding:.3rem;border-radius:999px;
   background:color-mix(in srgb,var(--pbg) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--pline);box-shadow:0 8px 28px rgba(0,0,0,.1)}
 .wx .pg-tabs button{appearance:none;border:0;background:none;color:var(--pmut);font:inherit;font-size:.9rem;padding:.6rem 1rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s}
-.wx .pg-tabs button.on{background:var(--pfg);color:var(--pbg)}
+.wx .pg-tabs button{position:relative;z-index:1}
+.wx .pg-tabs button.on{color:var(--pfg)}
+.wx .pg-tabs .pg-ink{position:absolute;inset:0;display:flex;gap:.25rem;padding:.3rem;z-index:2;pointer-events:none;color:var(--pbg);clip-path:inset(0 100% 0 0)}
+.wx .pg-tabs .pg-ink span{font-size:.9rem;padding:.6rem 1rem;white-space:nowrap;line-height:normal}
+@media(max-width:420px){.wx .pg-tabs .pg-ink span{font-size:.8rem;padding:.55rem .7rem}}
+.wx .pg-tabs.ready .pg-ink{transition:clip-path .25s cubic-bezier(.3,.7,.3,1)}
+.wx .pg-tabs .pg-pill{position:absolute;left:0;top:.3rem;bottom:.3rem;width:0;border-radius:999px;background:var(--pfg);z-index:0;will-change:transform,width}
+.wx .pg-tabs.ready .pg-pill{transition:transform .25s cubic-bezier(.3,.7,.3,1),width .25s cubic-bezier(.3,.7,.3,1)}
 @media(max-width:420px){.wx .pg-tabs button{font-size:.8rem;padding:.55rem .7rem}}
 @media(min-width:900px){.wx .pg-tabs{top:5.25rem}}
 .wx .pg-grp{scroll-margin-top:5rem}
@@ -1574,6 +1581,29 @@ html.arch-on,html.arch-on body{overflow:hidden}
 .ad-hub{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f4ede0,#c9bfae)}
 .ad-stop{position:absolute;right:6%;bottom:22%;width:1.8rem;height:.4rem;border-radius:.2rem;background:#d9b866;transform:rotate(-35deg)}
 .ad-go{display:block;padding:.95rem;border-radius:999px;background:#c4161c;color:#fff;text-decoration:none;font-size:1rem}
+
+/* executive order: the same white sheet as the founders / leadership pop-up, one question at a time */
+.eoq{z-index:420}
+.eoq .eoq-k{display:flex;align-items:center;gap:.75rem;margin:0 3.5rem 1.1rem 0;font-size:.85rem;color:var(--pmut)}
+.eoq .eoq-bar{flex:1;height:2px;background:var(--pline);border-radius:2px;overflow:hidden}
+.eoq .eoq-bar i{display:block;height:100%;width:0;background:var(--pfg);transition:width .5s var(--ease-settle)}
+.eoq .eoq-body{opacity:0;translate:0 .75rem;transition:opacity .35s var(--ease-glide),translate .5s var(--ease-settle)}
+.eoq .eoq-body.in{opacity:1;translate:0 0}
+.eoq .eoq-body h2{margin-right:0}
+.eoq .ch-list li{opacity:1;translate:0 0}
+.eoq .ch-list a{cursor:pointer}
+.eoq .ch-list a[aria-current]{padding-left:.4rem}
+.eoq .ch-list a[aria-current] .nm{text-decoration:underline;text-underline-offset:.2em}
+.eoq .eoq-form{display:grid;gap:.75rem}
+.eoq .eoq-form input{font:inherit;font-size:1.25rem;padding:1rem 0;border:0;border-bottom:1px solid var(--pline);background:none;color:var(--pfg);border-radius:0;outline:none}
+.eoq .eoq-form input:focus{border-bottom-color:var(--pfg)}
+.eoq .eoq-next,.eoq .eoq-acts button{font:inherit;font-size:1rem;padding:.95rem 1.2rem;border-radius:999px;border:1px solid var(--pfg);background:var(--pfg);color:var(--pbg);cursor:pointer}
+.eoq .eoq-back{display:inline-flex;align-items:center;gap:.3rem;margin-top:1rem;padding:.4rem 0;font:inherit;font-size:.92rem;color:var(--pmut);background:none;border:0;cursor:pointer}
+.eoq .eoq-back svg{width:1rem;height:1rem}
+.eoq .eo-img{display:block;width:100%;height:auto;margin:.25rem 0 1rem;border-radius:.4rem;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.eoq .eoq-acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.eoq .eoq-acts button[data-act=save]{background:none;color:var(--pfg)}
+.eoq .eoq-again{display:block;margin:.75rem auto 0}
 </style>
 </head>
 <body>
@@ -3923,49 +3953,70 @@ function eoDraw(brand, o) {
   x.fillStyle = ink; x.textAlign = "left"; x.font = `italic 400 58px ${serif}`; x.fillText(brand.length > 18 ? "The President" : brand, 140, sy + 55);
   x.font = `400 22px ${sans}`; x.fillStyle = "#6b6452"; x.fillText("The President of " + brand, 130, sy + 105); x.fillText(d, 130, sy + 138);
   x.save(); x.translate(800, sy + 70); x.rotate(-0.2); x.strokeStyle = "rgba(178,34,52,.78)"; x.fillStyle = "rgba(178,34,52,.78)"; x.lineWidth = 5; x.strokeRect(-170, -58, 340, 116); x.lineWidth = 2; x.strokeRect(-160, -48, 320, 96);
-  x.textAlign = "center"; x.font = `600 30px ${sans}`; x.letterSpacing = "5px"; x.fillText("EFFECTIVE", 0, -6); x.fillText("IMMEDIATELY", 0, 32); x.restore();
+  x.textAlign = "center"; x.font = `600 30px ${sans}`; x.letterSpacing = "5px"; const st = o.stamp || ["EFFECTIVE", "IMMEDIATELY"]; x.fillText(st[0], 0, -6); x.fillText(st[1], 0, 32); x.restore();
   x.textAlign = "center"; x.fillStyle = "#8a826c"; x.font = `400 20px ${sans}`; x.fillText("Issued in the Press Briefing Room · presidentswork.com", W / 2, H - 80);
   return c;
 }
 let eoEl = null, eoCanvas = null, eoBrand = "";
+const EO_TRAITS = {
+  bold: ["The brand shall be impossible to scroll past.", "Playing it safe is hereby declared the riskiest move of all."],
+  trusted: ["Every promise shall be kept, and every customer shall know it.", "The brand shall be as dependable as sunrise, and twice as warm."],
+  premium: ["Discounts shall be granted sparingly, like a presidential pardon.", "The brand shall look expensive and never act it."],
+  fun: ["Boring is hereby banned from all official channels.", "Every customer shall leave with a grin they cannot explain."],
+  smart: ["The brand shall make complicated things feel obvious.", "Every message shall be clear enough for a five-year-old and sharp enough for a board."],
+};
+const EO_Q = [
+  { k: "brand", q: "What’s your brand called?", type: "text" },
+  { k: "why", q: "What’s holding it back the most?", opts: [["logo", "The look", "Logo, colors, identity"], ["web", "The website", "It isn’t pulling its weight"], ["sales", "Sales", "Interest that doesn’t turn into revenue"], ["name", "The name", "Hard to say, spell or remember"], ["comp", "The competition", "We blend in with everyone else"], ["social", "Getting noticed", "Nobody knows we exist yet"]] },
+  { k: "trait", q: "What should people feel about it?", opts: [["bold", "Bold", "Impossible to ignore"], ["trusted", "Trusted", "Safe hands, every time"], ["premium", "Premium", "Worth every dollar"], ["fun", "Fun", "A brand people smile at"], ["smart", "Smart", "Clever, clear, ahead"]] },
+  { k: "when", q: "How soon do you need it fixed?", opts: [["now", "Yesterday", "This is urgent"], ["quarter", "This quarter", "Soon, and properly"], ["year", "This year", "We’re planning ahead"]] },
+];
 function openOrder() {
   if (!eoEl) {
-    eoEl = document.createElement("div"); eoEl.className = "eo"; eoEl.setAttribute("aria-hidden", "true");
-    eoEl.innerHTML = `<div class="eo-back" data-x></div><div class="eo-panel" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Issue an executive order">
-      <button class="eo-x" type="button" data-x aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
-      <form class="eo-form"><p class="eo-k">Press Briefing Room</p><h2 class="eo-h">Issue an executive order</h2>
-        <label class="eo-f"><span>Your brand’s name</span><input name="brand" maxlength="40" autocomplete="organization" required placeholder="Acme"></label>
-        <label class="eo-f"><span>What’s holding it back?</span><input name="why" maxlength="120" placeholder="Our logo, our website, the competition…"></label>
-        <div class="eo-chips">${["Logo", "Website", "Sales", "Name", "Competition", "Budget", "Time", "Team", "Social"].map((t) => `<button type="button" data-chip="${t}">${t}</button>`).join("")}</div>
-        <button class="eo-go" type="submit">Sign the order</button></form>
-      <div class="eo-done" hidden><img class="eo-img" alt="Your executive order"><div class="eo-acts"><button type="button" data-act="share">Share</button><button type="button" data-act="save">Download</button><button type="button" data-act="again">Issue another</button></div></div>
-    </div>`;
+    eoEl = document.createElement("div"); eoEl.className = "chooser eoq"; eoEl.setAttribute("aria-hidden", "true");
+    eoEl.innerHTML = `<div class="ch-back" data-x></div><div class="ch-panel wx" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Issue an executive order" tabindex="-1">
+      <button class="ch-x" type="button" data-x aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <p class="eoq-k"><span class="eoq-step"></span><span class="eoq-bar"><i></i></span></p>
+      <div class="eoq-body"></div></div>`;
     document.body.appendChild(eoEl);
-    const form = eoEl.querySelector("form"), why = form.elements.why;
-    eoEl.addEventListener("click", (e) => {
-      if (e.target.closest("[data-x]")) { closeOrder(); return; }
-      const ch = e.target.closest("[data-chip]"); if (ch) { ch.classList.toggle("on"); const on = [...eoEl.querySelectorAll("[data-chip].on")].map((b) => b.dataset.chip.toLowerCase()); why.value = on.join(", "); return; }
-      const a = e.target.closest("[data-act]"); if (!a) return;
-      if (a.dataset.act === "again") { eoEl.querySelector(".eo-done").hidden = true; form.hidden = false; return; }
-      eoCanvas.toBlob(async (b) => {
-        const name = "executive-order-" + eoBrand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png";
-        const f = new File([b], name, { type: "image/png" });
-        if (a.dataset.act === "share" && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Executive Order", text: `By executive order: ${eoBrand} is going places. presidentswork.com` }); } catch (err) { /* cancelled */ } return; }
-        const u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
-      }, "image/png");
-    });
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      eoBrand = form.elements.brand.value.trim().slice(0, 40) || "Your Brand";
-      eoCanvas = eoDraw(eoBrand, eoCompose(eoBrand, why.value));
-      eoEl.querySelector(".eo-img").src = eoCanvas.toDataURL("image/jpeg", 0.9);
-      form.hidden = true; eoEl.querySelector(".eo-done").hidden = false;
-      try { snd && snd.on && window.__pwStamp && window.__pwStamp(); } catch (err) { /* sound is optional */ }
-    });
+    eoEl.addEventListener("click", (e) => { if (e.target.closest("[data-x]")) closeOrder(); });
     addEventListener("keydown", (e) => { if (e.key === "Escape" && eoEl.classList.contains("open")) closeOrder(); });
   }
+  const body = eoEl.querySelector(".eoq-body"), stepEl = eoEl.querySelector(".eoq-step"), bar = eoEl.querySelector(".eoq-bar i");
+  const ans = {}; let at = 0;
+  const backBtn = () => at > 0 ? `<button class="eoq-back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>` : "";
+  const show = () => {
+    const Q = EO_Q[at];
+    stepEl.textContent = `Executive order · ${at + 1} of ${EO_Q.length}`; bar.style.width = ((at + 1) / (EO_Q.length + 1)) * 100 + "%";
+    body.classList.remove("in");
+    body.innerHTML = Q.type === "text"
+      ? `<h2>${Q.q}</h2><p class="ch-lede">You’re the President. Every order needs a name to sign it to.</p><form class="eoq-form"><input name="v" maxlength="40" autocomplete="organization" placeholder="Your brand" value="${(ans.brand || "").replace(/"/g, "&quot;")}" required><button type="submit" class="eoq-next">Next</button></form>`
+      : `<h2>${Q.q}</h2><ol class="ch-list">${Q.opts.map(([v, nm, d], i) => `<li style="--i:${i}"><a role="button" tabindex="0" data-v="${v}"${ans[Q.k] === v ? ' aria-current="true"' : ""}><span class="n">${String.fromCharCode(65 + i)}</span><span class="nm">${nm}</span><span class="d">${d}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>`).join("")}</ol>${backBtn()}`;
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("in")));
+    const f = body.querySelector("form");
+    if (f) { setTimeout(() => f.elements.v.focus({ preventScroll: true }), 350); f.addEventListener("submit", (e) => { e.preventDefault(); ans.brand = f.elements.v.value.trim().slice(0, 40); if (!ans.brand) return; at++; show(); }); }
+    body.querySelectorAll("[data-v]").forEach((a) => a.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); a.click(); } }) || a.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); ans[Q.k] = a.dataset.v; a.setAttribute("aria-current", "true"); setTimeout(() => { if (at < EO_Q.length - 1) { at++; show(); } else done(); }, 220); }));
+    const bk = body.querySelector(".eoq-back"); if (bk) bk.addEventListener("click", () => { at--; show(); });
+  };
+  const done = () => {
+    eoBrand = ans.brand || "Your Brand";
+    const used = new Set(), secs = [];
+    secs.push(...eoPick(EO_LINES[ans.why] || EO_LINES.general, 1, used), ...eoPick(EO_TRAITS[ans.trait] || EO_LINES.general, 1, used), ...eoPick(EO_LINES.general, 1, used));
+    const o = { no: (14000 + Math.floor(Math.random() * 900)).toLocaleString("en-US"), title: EO_TITLES[Math.floor(Math.random() * EO_TITLES.length)].replace("{b}", eoBrand), secs, stamp: { now: ["EFFECTIVE", "IMMEDIATELY"], quarter: ["EFFECTIVE", "THIS QUARTER"], year: ["EFFECTIVE", "THIS YEAR"] }[ans.when] };
+    eoCanvas = eoDraw(eoBrand, o);
+    stepEl.textContent = "Executive order · signed"; bar.style.width = "100%";
+    body.classList.remove("in");
+    body.innerHTML = `<h2>Signed and sealed</h2><img class="eo-img" alt="Your executive order for ${eoBrand.replace(/[<>"&]/g, "")}" src="${eoCanvas.toDataURL("image/jpeg", 0.9)}"><div class="eoq-acts"><button type="button" data-act="share">Share</button><button type="button" data-act="save">Download</button></div><button class="eoq-back eoq-again" type="button">Issue another</button>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("in")));
+    body.querySelector(".eoq-again").addEventListener("click", () => { Object.keys(ans).forEach((k) => delete ans[k]); at = 0; show(); });
+    body.querySelectorAll("[data-act]").forEach((a) => a.addEventListener("click", () => eoCanvas.toBlob(async (b) => {
+      const name = "executive-order-" + eoBrand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png", f = new File([b], name, { type: "image/png" });
+      if (a.dataset.act === "share" && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Executive Order", text: `By executive order: ${eoBrand} is going places. presidentswork.com` }); } catch (err) { /* cancelled */ } return; }
+      const u = URL.createObjectURL(b), l = document.createElement("a"); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+    }, "image/png")));
+  };
+  show();
   eoEl.classList.add("open"); eoEl.setAttribute("aria-hidden", "false"); lenis && lenis.stop();
-  setTimeout(() => eoEl.querySelector("input[name=brand]").focus({ preventScroll: true }), 300);
 }
 function closeOrder() { if (!eoEl) return; eoEl.classList.remove("open"); eoEl.setAttribute("aria-hidden", "true"); if (lenis && !state.page && state.open < 0) lenis.start(); }
 
@@ -4323,7 +4374,7 @@ const PAGES = {
 ${mq("What we do")}
 <section class="p-hero"><div class="wrap"><div><h1 class="st-xl rv">Your secret power to weaponize creative capital</h1><p class="lede fx">Whether you're deciding what to build, launching a new venture, creating your brand, scaling your company, or leading what's next, Presidents Work provides the programs designed for that stage.</p></div></div></section>
 <figure class="paint fx"><img src="img/paint-direction.jpg" alt="An eagle above a city skyline among green hills" loading="lazy"></figure>
-<nav class="pg-tabs" aria-label="Programs by audience"><button type="button" data-to="pg-founders" class="on">Founders</button><button type="button" data-to="pg-leaders">Leadership teams</button><button type="button" data-to="pg-yanky">Counsel</button></nav>
+<nav class="pg-tabs" aria-label="Programs by audience"><i class="pg-pill" aria-hidden="true"></i><button type="button" data-to="pg-founders" class="on">Founders</button><button type="button" data-to="pg-leaders">Leadership teams</button><button type="button" data-to="pg-yanky">Counsel</button></nav>
 <section class="pg-grp" id="pg-founders"><div class="wrap"><p class="pg-k fx">For founders</p><h2 class="disp rv">Start it, then build the brand</h2><div class="prog">
 ${progRow(1, "Launch", "launch", "Go from idea to market", "A strategic one-page website, built and launched in one week. For founders who need to get to market fast without skipping the thinking.")}
 ${progRow(2, "Formation", "formation", "Turn your idea into a brand that stands out", "Strategy, positioning, messaging and visual identity, built together in six weeks. The foundation for a brand that leads.")}
@@ -4993,15 +5044,31 @@ gl_Position = projectionMatrix * mvPosition;`;
   return { refresh: () => { keys = keysFn(); } };
 }
 
-/* Programs tabs: tap to glide to a section; the tab follows whichever section you are reading */
+/* Programs tabs: one pill slides through the bar as you scroll, and glides to a tab when you tap it */
 function wirePrograms() {
   const bar = siteMain.querySelector(".pg-tabs"); if (!bar) return;
-  const tabs = [...bar.querySelectorAll("button")], secs = tabs.map((b) => siteMain.querySelector("#" + b.dataset.to));
-  const setOn = (k) => tabs.forEach((b, i) => b.classList.toggle("on", i === k));
-  tabs.forEach((b, k) => b.addEventListener("click", () => { const el = secs[k]; if (!el) return; setOn(k); siteEl.scrollTo({ top: el.getBoundingClientRect().top - siteEl.getBoundingClientRect().top + siteEl.scrollTop - 70, behavior: reduce ? "auto" : "smooth" }); }));
-  const spy = () => { if (!document.body.contains(bar)) { siteEl.removeEventListener("scroll", spy); return; } let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.45) k = i; }); setOn(k); };
-  siteEl.addEventListener("scroll", spy, { passive: true });
-  /* arriving from "For leadership teams" lands on that section */
+  const pill = bar.querySelector(".pg-pill"), tabs = [...bar.querySelectorAll("button")], secs = tabs.map((b) => siteMain.querySelector("#" + b.dataset.to));
+  let shown = -1;
+  /* a white copy of the labels, clipped to the pill, so the text turns white exactly where the pill passes under it */
+  const ink = document.createElement("div"); ink.className = "pg-ink"; ink.setAttribute("aria-hidden", "true"); ink.innerHTML = tabs.map((b) => `<span>${b.textContent}</span>`).join(""); bar.appendChild(ink);
+  const place = (f) => {
+    const k = Math.max(0, Math.min(tabs.length - 1, f)), a = Math.floor(k), b = Math.min(tabs.length - 1, a + 1), t = k - a;
+    const A = tabs[a], B = tabs[b], x = A.offsetLeft + (B.offsetLeft - A.offsetLeft) * t, w = A.offsetWidth + (B.offsetWidth - A.offsetWidth) * t;
+    pill.style.transform = `translateX(${x}px)`; pill.style.width = w + "px";
+    if (ink) ink.style.clipPath = `inset(0 ${bar.clientWidth - x - w}px 0 ${x}px round 999px)`;
+    const on = Math.round(k); if (on !== shown) { shown = on; tabs.forEach((el, i) => el.classList.toggle("on", i === on)); }
+  };
+  const progress = () => {
+    const line = innerHeight * 0.45, tops = secs.map((el) => (el ? el.getBoundingClientRect().top : 1e9));
+    if (tops[0] > line) return 0;
+    for (let i = 0; i < tops.length - 1; i++) if (tops[i + 1] > line) { const span = tops[i + 1] - tops[i]; return i + Math.max(0, Math.min(1, (line - tops[i]) / span - 0.55) / 0.45); }
+    return tops.length - 1;
+  };
+  let raf = 0;
+  const spy = () => { if (!document.body.contains(bar)) { siteEl.removeEventListener("scroll", spy); return; } cancelAnimationFrame(raf); raf = requestAnimationFrame(() => place(progress())); };
+  tabs.forEach((b, k) => b.addEventListener("click", () => { const el = secs[k]; if (!el) return; siteEl.scrollTo({ top: el.getBoundingClientRect().top - siteEl.getBoundingClientRect().top + siteEl.scrollTop - 70, behavior: reduce ? "auto" : "smooth" }); }));
+  siteEl.addEventListener("scroll", spy, { passive: true }); addEventListener("resize", spy);
+  place(0); requestAnimationFrame(() => bar.classList.add("ready"));
   const want = wirePrograms.start; wirePrograms.start = null;
   if (want) { const k = want === "leadership" ? 1 : want === "yanky" ? 2 : 0; setTimeout(() => tabs[k].click(), 350); }
 }
