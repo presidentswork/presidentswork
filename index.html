@@ -3278,6 +3278,7 @@ async function build() {
       for (let i = 0; i < 12000; i++) { const t = r() ** 0.7, y = hz + 26 + t * (h - hz - 26), len = 3 + t * 22, x = r() * w, lean = (r() - 0.5) * len * 0.6;
         c.strokeStyle = `rgba(${40 + r() * 70},${95 + r() * 80},${30 + r() * 40},${0.5 + r() * 0.45})`; c.lineWidth = 0.8 + t * 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + lean * 0.3, y - len * 0.6, x + lean, y - len); c.stroke(); }
     }) });
+    window.__pwOvalView = ovalView;
     [-Math.PI / 2, -Math.PI / 2 - 0.5, -Math.PI / 2 + 0.5].forEach((a) => {
       const x = cx + (rx - 0.16) * Math.cos(a), z = cz + (rz - 0.16) * Math.sin(a), ry = Math.atan2(-(x - cx) / rx ** 2, -(z - cz) / rz ** 2);
       const g = grp(x, 0, z, ry);
@@ -3364,6 +3365,17 @@ async function build() {
     put(new THREE.PlaneGeometry(9.8, 8.0), std({ map: rugCv, roughness: 0.95, transparent: true, alphaTest: 0.5 }), cx, 0.02, cz, { rx: -Math.PI / 2, rz: -Math.PI / 2, cast: false });
     mantel(cx, cz + rz - 0.15, Math.PI);
     { const g = grp(cx, 3.3, cz + rz - 0.16, Math.PI); lbox(g, -0.85, 0.85, -1, 1, 0, 0.08, M.gold); put(new THREE.PlaneGeometry(1.5, 1.8), std({ color: 0xd8dde2, metalness: 1, roughness: 0.04 }), 0, 0, 0.085, { parent: g, cast: false }); }
+    /* a green banker's lamp on the desk: late at night it's the only light left on in the room */
+    {
+      const lx = cx - 0.8, lz = cz - 3.8, brass = std({ color: 0xb8913f, metalness: 0.8, roughness: 0.3 });
+      put(new THREE.CylinderGeometry(0.09, 0.1, 0.03, 20), brass, lx, 0.845, lz);
+      put(new THREE.CylinderGeometry(0.012, 0.012, 0.3, 8), brass, lx, 1.0, lz);
+      const shadeG = new THREE.CylinderGeometry(0.12, 0.12, 0.32, 20, 1, true, 0, Math.PI); shadeG.rotateZ(Math.PI / 2); shadeG.rotateX(Math.PI);
+      const shadeM = new THREE.MeshStandardMaterial({ color: 0x0f5a2c, roughness: 0.25, metalness: 0.1, emissive: 0x0b3d1d, emissiveIntensity: 0.2, side: THREE.DoubleSide });
+      const sh = new THREE.Mesh(shadeG, shadeM); sh.position.set(lx, 1.17, lz); scene.add(sh);
+      const dl = new THREE.PointLight(0xffc477, 0, 7, 1.4); dl.position.set(lx, 1.08, lz + 0.05); scene.add(dl);
+      window.__pwDesk = { dl, shadeM };
+    }
     /* the Resolute-style desk in front of the south windows, with its leather chair and the two flags */
     {
       const dz = cz - 3.55, g = grp(cx, 0, dz, 0);
@@ -4260,6 +4272,17 @@ const SS = (() => {
   return { say, ok };
 })();
 window.__pwSS = SS;
+
+/* the house keeps the visitor's own hours: dusk after sunset, lamps glowing, and late at night one desk lamp in the Oval */
+const NIGHT = (() => {
+  const q = new URLSearchParams(location.search).get("hour");
+  const at = () => { const d = new Date(); return q !== null ? +q : d.getHours() + d.getMinutes() / 60; };
+  const doy = (() => { const d = new Date(); return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5); })();
+  const c = Math.cos(((doy - 172) / 365) * Math.PI * 2), rise = 6.3 - 1.0 * c, set = 18.2 + 1.3 * c;
+  const calc = () => { const h = at(); const dusk = h >= set ? Math.min(1, (h - set) / 0.9) : h < rise ? Math.min(1, (rise - h) / 0.6) : 0; const late = h >= 23 || h < 5; return { night: dusk, late }; };
+  let v = calc(); setInterval(() => (v = calc()), 60000);
+  return { get: () => v };
+})();
 /* ───────────────────────── the frame loop ───────────────────────── */
 const ROOMS = [[0, "Entrance Hall"], [0.3402, "East Room"], [0.4574, "Cross Hall"], [0.511, "Green Room"], [0.56, "Blue Room"], [0.636, "Cross Hall"], [0.684, "Red Room"], [0.72, "Cross Hall"], [0.775, "State Dining Room"], [0.869, "The West Colonnade"], [0.921, "Press Briefing Room"], [0.952, "The Oval Office"]];
 const roomAt = (p) => { let n = ""; ROOMS.forEach(([a, name]) => { if (p >= a) n = name; }); return n; };
@@ -4335,10 +4358,16 @@ sub((t, dt) => {
   if (tr.bottom <= 0 || covered) return;
   view.mx += (view.tmx - view.mx) * 0.06; view.my += (view.tmy - view.my) * 0.06;
   const ins = Math.min(1, span(p, [0.2026, 0.2414]) * (1 - span(p, [0.8638, 0.8776])) + span(p, [0.9181, 0.9353]));
-  G.hemi.intensity = lerp(0.3, 0.45, ins);
-  G.scene.environmentIntensity = lerp(0.65, 0.45, ins);
-  G.renderer.toneMappingExposure = lerp(1.0, 0.92, ins);
-  G.lamps.forEach((l) => (l.intensity = lerp(18, 30, ins)));
+  const NT = NIGHT.get(), nk = NT.night, inOval = p >= 0.952, lateOval = NT.late && inOval ? Math.min(1, (p - 0.952) / 0.008) : 0;
+  if (G.sunBase === undefined) G.sunBase = G.sun.intensity;
+  G.sun.intensity = G.sunBase * (1 - 0.88 * nk);
+  G.hemi.intensity = lerp(0.3, 0.45, ins) * (1 - 0.6 * nk) * (1 - 0.7 * lateOval);
+  G.scene.environmentIntensity = lerp(0.65, 0.45, ins) * (1 - 0.65 * nk) * (1 - 0.9 * lateOval);
+  G.renderer.toneMappingExposure = lerp(1.0, 0.92, ins) * (1 - 0.35 * nk * (1 - ins)) * (1 - 0.6 * lateOval);
+  if (G.sky && G.sky.material && G.sky.material.uniforms && G.sky.material.uniforms.sunPosition && G.nk !== nk) { G.nk = nk; G.sky.material.uniforms.sunPosition.value.set(-60, 75 - 82 * nk, 90).normalize(); if (G.sky.material.uniforms.rayleigh) G.sky.material.uniforms.rayleigh.value = 1.9 + 1.2 * nk; }
+  if (window.__pwOvalView) window.__pwOvalView.color.setRGB(1 - 0.86 * nk, 1 - 0.84 * nk, 1 - 0.66 * nk);
+  G.lamps.forEach((l) => (l.intensity = lerp(18, 30, ins) * (1 + 0.45 * nk) * (1 - 0.92 * lateOval)));
+  if (window.__pwDesk) { const d = window.__pwDesk; d.dl.intensity = 2 + 14 * Math.max(nk * 0.4, lateOval); d.shadeM.emissiveIntensity = 0.2 + 1.4 * Math.max(nk * 0.5, lateOval); }
   if (window.__pwAgents) { const c = G.camera.position; window.__pwAgents.forEach((h) => { const dx = c.x - h.position.x, dz = c.z - h.position.z, near = dx * dx + dz * dz < 260; const tgt = near ? Math.max(-1.1, Math.min(1.1, Math.atan2(dx, dz))) : 0; h.rotation.y += (tgt - h.rotation.y) * 0.06; }); }
   { const pr = window.__pwPress, c = G.camera.position; if (pr) { const inRoom = c.x > pr.x0 && c.x < pr.x1 && c.z > pr.z0 - 0.4 && c.z < pr.z1; const now = performance.now(); if (inRoom && !reduce && now > pr.next) { pr.t0 = now; pr.next = now + 900 + Math.random() * 2600; pr.fl.position.set(pr.x0 + 0.4 + Math.random() * (pr.x1 - pr.x0 - 0.8), 1.5 + Math.random() * 0.6, pr.z0 + 0.3 + Math.random() * 1.2); } const k = inRoom && pr.t0 ? Math.max(0, 1 - (now - pr.t0) / 140) : 0; pr.fl.intensity = 60 * k * k; } }
   if (!reduce) {
@@ -4354,7 +4383,7 @@ sub((t, dt) => {
   }
   placeCamera(p, view.mx, view.my);
 
-  if (window.__pwFly) { const fade = 1 - span(p, [0.0862, 0.1293]), cp = G.camera.position; window.__pwFly.forEach((c) => { c.visible = fade > 0.001; if (!c.visible) return; if (!reduce) c.position.x = c.userData.x0 + Math.sin(t * 0.00012 * c.userData.drift + c.userData.x0) * 2.5; const d = c.position.distanceTo(cp), near = Math.min(1, Math.max(0, (d - 2) / 9)), far = 1 - Math.min(1, Math.max(0, (d - 140) / 80)); c.material.opacity = c.userData.base * near * near * far * fade; }); }
+  if (window.__pwFly) { const fade = 1 - span(p, [0.0862, 0.1293]), cp = G.camera.position; window.__pwFly.forEach((c) => { c.visible = fade > 0.001; if (!c.visible) return; if (!reduce) c.position.x = c.userData.x0 + Math.sin(t * 0.00012 * c.userData.drift + c.userData.x0) * 2.5; const d = c.position.distanceTo(cp), near = Math.min(1, Math.max(0, (d - 2) / 9)), far = 1 - Math.min(1, Math.max(0, (d - 140) / 80)); c.material.opacity = c.userData.base * near * near * far * fade * (1 - 0.75 * NIGHT.get().night); }); }
   if (pointer.moved && pointer.inside && state.open < 0 && view.k === 0) {
     pointer.moved = false;
     setHover(innerWidth > 768 && ins > 0.5 ? pick(pointer.x, pointer.y) : -1);
