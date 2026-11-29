@@ -1639,6 +1639,9 @@ html.arch-on,html.arch-on body{overflow:hidden}
 @keyframes hintPulse{50%{opacity:.35}}
 
 .arch-hint small{display:block;margin-top:.35rem;font-size:.78rem;color:rgba(255,235,220,.6)}
+
+/* home footer on phones: lift Work with us so "Off the record" sits about 20px under it */
+@media(max-width:767.98px){#footer .f-grid{padding-bottom:calc(7.5rem + 1.15rem) !important}#footer .f-nav{position:relative;top:2.6rem}#footer .f-below{bottom:calc(5.9rem + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
