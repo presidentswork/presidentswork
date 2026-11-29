@@ -3765,7 +3765,7 @@ async function build() {
 }
 
 /* ───────────────────────── camera ───────────────────────── */
-const view = { k: 0, focus: -1, mx: 0, my: 0, tmx: 0, tmy: 0 };
+const view = { k: 0, focus: -1, mx: 0, my: 0, tmx: 0, tmy: 0, ly: 0, lp: 0, tly: 0, tlp: 0, lastP: 0 };
 function focusPose(i, outPos, outTgt) {
   const { camera, EX } = G, e = EX[i];
   const t = Math.tan((camera.fov * Math.PI) / 360);
@@ -3777,7 +3777,7 @@ function placeCamera(p, mx, my) {
   const s = pathParam(p) / (KF.length - 1);
   posCurve.getPoint(s, v1);
   angCurve.getPoint(s, v2);
-  const k = view.k, yaw = v2.x - mx * 0.05 * (1 - k), pitch = v2.y - my * 0.03 * (1 - k);
+  const k = view.k, yaw = v2.x - mx * 0.05 * (1 - k) + view.ly * (1 - k), pitch = v2.y - my * 0.03 * (1 - k) + view.lp * (1 - k);
   dir.set(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
   if (k > 0 && view.focus >= 0) {
     const fp = G.fpos || (G.fpos = new G.THREE.Vector3()), ft = G.ftgt || (G.ftgt = new G.THREE.Vector3());
@@ -3805,6 +3805,22 @@ function resize() {
 let rzPending = false;
 addEventListener("resize", () => { if (rzPending) return; rzPending = true; requestAnimationFrame(() => { rzPending = false; resize(); }); });
 
+/* drag sideways in any room to look around it */
+{
+  const canLook = () => !state.page && state.open < 0 && !ARCH.open && view.k === 0 && G && (() => { const tr = track.getBoundingClientRect(); return tr.top < 0 && tr.bottom > innerHeight * 0.5; })();
+  let lx = null, ly = null, horiz = null;
+  addEventListener("touchstart", (e) => { if (!canLook() || e.touches.length !== 1) { lx = null; return; } lx = e.touches[0].clientX; ly = e.touches[0].clientY; horiz = null; }, { passive: true });
+  addEventListener("touchmove", (e) => {
+    if (lx === null) return; const x = e.touches[0].clientX, y = e.touches[0].clientY, dx = x - lx, dy = y - ly;
+    if (horiz === null && Math.abs(dx) + Math.abs(dy) > 6) horiz = Math.abs(dx) > Math.abs(dy) * 1.2;
+    if (horiz) { view.tly = Math.max(-1.2, Math.min(1.2, view.tly + dx * 0.006)); lx = x; ly = y; }
+  }, { passive: true });
+  addEventListener("touchend", () => { lx = null; }, { passive: true });
+  let md = null;
+  canvas.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && canLook()) md = { x: e.clientX, y: e.clientY }; });
+  addEventListener("pointermove", (e) => { if (!md) return; view.tly = Math.max(-1.2, Math.min(1.2, view.tly + (e.clientX - md.x) * 0.005)); view.tlp = Math.max(-0.3, Math.min(0.3, view.tlp - (e.clientY - md.y) * 0.002)); md.d = (md.d || 0) + Math.abs(e.clientX - md.x) + Math.abs(e.clientY - md.y); md = { x: e.clientX, y: e.clientY, d: md.d }; });
+  addEventListener("pointerup", () => { if (md && md.d > 8) { view.dragged = true; setTimeout(() => (view.dragged = false), 60); } md = null; });
+}
 /* ───────────────────────── pointer: hover + select ───────────────────────── */
 const pointer = { x: 0, y: 0, cx: 0, cy: 0, moved: false, inside: false };
 const badge = $("#badge");
@@ -3834,7 +3850,7 @@ function setHover(i) {
   if (was >= 0 && G && G.EX[was].wash) G.EX[was].wash.opacity = G.EX[was].base;
 }
 canvas.addEventListener("click", (e) => {
-  if (state.open >= 0 || view.k > 0) return;
+  if (state.open >= 0 || view.k > 0 || view.dragged) return;
   const r = canvas.getBoundingClientRect();
   const nx = ((e.clientX - r.left) / r.width) * 2 - 1, ny = -((e.clientY - r.top) / r.height) * 2 + 1;
   if (window.__pwPods && G) { G.ray.setFromCamera({ x: nx, y: ny }, G.camera); const ph = G.ray.intersectObjects(window.__pwPods.map((q) => q.mesh), false)[0]; if (ph && ph.distance < 14) { const q = window.__pwPods.find((z) => z.mesh === ph.object); inBrowser("https://www.youtube.com/embed/" + q.yt + "?autoplay=1&rel=0&playsinline=1"); return; } }
@@ -4488,6 +4504,9 @@ sub((t, dt) => {
   const covered = (state.open >= 0 && pj.classList.contains("open") && view.k >= 1) || (!!state.page && siteEl.classList.contains("open")) || ARCH.open;
   if (tr.bottom <= 0 || covered) return;
   view.mx += (view.tmx - view.mx) * 0.06; view.my += (view.tmy - view.my) * 0.06;
+  /* looking around a room: the turn eases back to the path once you scroll on */
+  if (Math.abs(p - view.lastP) > 0.0006) { view.tly *= 0.9; view.tlp *= 0.9; } view.lastP = p;
+  view.ly += (view.tly - view.ly) * 0.1; view.lp += (view.tlp - view.lp) * 0.1;
   const ins = Math.min(1, span(p, [0.2026, 0.2414]) * (1 - span(p, [0.8638, 0.8776])) + span(p, [0.9181, 0.9353]));
   const NT = NIGHT.get(), nk = NT.night, inOval = p >= 0.952, lateOval = NT.late && inOval ? Math.min(1, (p - 0.952) / 0.008) : 0;
   if (G.sunBase === undefined) G.sunBase = G.sun.intensity;
