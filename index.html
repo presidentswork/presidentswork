@@ -1488,6 +1488,92 @@ h1.mr-title.mr-t3 .split{display:block !important}h1.mr-title.mr-t3 .split .w{di
 .eo-acts button{font:inherit;font-size:.95rem;padding:.85rem;border-radius:999px;border:1px solid rgba(27,34,56,.2);background:none;color:#1b2238;cursor:pointer}
 .eo-acts button[data-act=share]{background:#1b2238;color:#f6f1e4;border-color:#1b2238}
 .eo-acts button[data-act=again]{grid-column:1/-1;border:0;text-decoration:underline;text-underline-offset:.25em;padding:.5rem}
+
+/* ── the tunnel below the house ── */
+.f-below{position:absolute;left:50%;bottom:calc(5.7rem + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:3;display:flex;align-items:center;gap:.55rem;white-space:nowrap;color:rgba(255,255,255,.7);font-size:.82rem;text-decoration:none;--pull:0}
+.f-below .fb-ring{position:relative;width:1.7rem;height:1.7rem;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;overflow:hidden}
+.f-below .fb-ring::before{content:"";position:absolute;inset:0;background:conic-gradient(#fff calc(var(--pull)*360deg),transparent 0);opacity:.85;-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%)}
+.f-below .fb-ring i{width:.45rem;height:.45rem;border-right:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:translateY(-15%) rotate(45deg);animation:fbBob 1.8s ease-in-out infinite}
+@keyframes fbBob{50%{translate:0 .2rem}}
+.f-below.pulling{color:#fff}
+@media(min-width:768px){.f-below{bottom:1.4rem}}
+.f-below.pulling .fb-t{transform:translateY(calc(var(--pull)*-.3rem))}
+html.arch-on,html.arch-on body{overflow:hidden}
+.arch{position:fixed;inset:0;z-index:430;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#0b0a08;color:#f3ead7;visibility:hidden;opacity:0;transition:opacity .5s,visibility 0s linear .5s;font-family:"Instrument Sans",system-ui,sans-serif;touch-action:pan-y}
+.arch.open{visibility:visible;opacity:1;transition:opacity .35s}
+.arch-scroll{width:1px}
+.arch-stage{position:sticky;top:0;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh;overflow:hidden;perspective:520px;perspective-origin:50% 46%}
+.arch-world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ao{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.ao>*{position:absolute}
+.aw,.af,.ac{width:var(--seg);height:calc(var(--hh)*2);margin:calc(var(--hh)*-1) 0 0 calc(var(--seg)/-2)}
+.af,.ac{width:calc(var(--hw)*2);height:var(--seg);margin:calc(var(--seg)/-2) 0 0 calc(var(--hw)*-1)}
+.aw{background:
+  repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 46px),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 2px,transparent 2px 92px),
+  linear-gradient(180deg,#3d3527,#2a241a 55%,#1d1912)}
+.af{background:repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0 2px,transparent 2px 70px),repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 70px),radial-gradient(ellipse at 50% 50%,#3a3226,#18150f)}
+.ac{background:radial-gradient(ellipse at 50% 50%,#2b251b,#0e0c09)}
+.arib{width:calc(var(--hw)*2);height:calc(var(--hh)*2);margin:calc(var(--hh)*-1) 0 0 calc(var(--hw)*-1);box-sizing:border-box;border:22px solid #4a4031;border-bottom:0;border-radius:50% 50% 0 0/38% 38% 0 0;box-shadow:inset 0 10px 18px rgba(0,0,0,.5)}
+.alamp{width:46px;height:60px;margin:-30px 0 0 -23px}
+.alamp i{position:absolute;inset:0;border-radius:40% 40% 46% 46%;background:radial-gradient(circle at 50% 55%,#fff6d8 0 18%,#ffcf73 30%,rgba(255,170,60,.35) 52%,transparent 70%);box-shadow:0 0 60px 30px rgba(255,180,80,.25)}
+.alamp::after{content:"";position:absolute;inset:6px 10px;border:2px solid rgba(40,30,20,.85);border-radius:40%;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(40,30,20,.85) 7px 9px)}
+.asign{width:420px;margin:-70px 0 0 -210px;text-align:center}
+.asign>*{position:static !important}
+.asign p{margin:0;font-family:"Instrument Serif",Georgia,serif;font-size:72px;line-height:1;color:#e9cf8f;text-shadow:0 2px 0 #000,0 0 40px rgba(233,207,143,.35)}
+.asign span{display:block;margin-top:12px;font-size:20px;letter-spacing:.02em;color:rgba(243,234,215,.65)}
+.acase{width:250px;height:330px;margin:-165px 0 0 -125px}
+.acase .ac-glass{inset:0 0 70px 0;border-radius:6px;background:radial-gradient(ellipse at 50% 30%,#fbf6ea,#e4d9c2 70%,#c8b896);box-shadow:0 0 0 10px #2a2219,0 0 0 12px #8a7448,0 30px 60px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.18);display:grid;place-items:center;overflow:hidden}
+.acase .ac-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.45),transparent 30%,transparent 70%,rgba(255,255,255,.12))}
+.acase img{max-width:72%;max-height:52%;object-fit:contain}
+.acase .ac-plq{left:50%;bottom:0;translate:-50% 0;margin:0;padding:8px 22px;border-radius:4px;background:linear-gradient(180deg,#d9b866,#9b7a35);color:#2a1f0c;font-size:20px;letter-spacing:.18em;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.avault{width:620px;height:620px;margin:-310px 0 0 -310px;cursor:pointer}
+.av-door{inset:0;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b9bdc2,#6d7278 45%,#3b3f44 75%,#25282c);box-shadow:0 0 0 26px #2c2e31,0 0 0 30px #6d6f72,0 40px 90px rgba(0,0,0,.8),inset 0 0 50px rgba(0,0,0,.55)}
+.av-ring{position:absolute;inset:16%;border-radius:50%;border:10px solid rgba(30,32,36,.55);box-shadow:inset 0 0 30px rgba(0,0,0,.4)}
+.av-dial{position:absolute;inset:38%;border-radius:50%;background:repeating-conic-gradient(#d8dbde 0 3deg,#8b9095 3deg 10deg);box-shadow:0 0 0 8px #4a4e53,0 8px 20px rgba(0,0,0,.6);transition:transform 1.2s cubic-bezier(.3,1.4,.4,1)}
+.avault:hover .av-dial{transform:rotate(140deg)}
+.av-door b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e5e7e9,#6a6f74);transform:rotate(var(--a)) translateY(-268px)}
+.av-bar{position:absolute;left:50%;top:50%;width:300px;height:22px;margin:-11px 0 0 -150px;border-radius:11px;background:linear-gradient(180deg,#d0d3d6,#7a7f84);box-shadow:0 6px 14px rgba(0,0,0,.5);transform:rotate(-20deg)}
+.aphone{width:180px;margin:-90px 0 0 -90px;text-align:center;cursor:pointer}
+.aphone svg{position:static;width:180px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.6))}
+.aphone p{position:static;margin:6px 0 0;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:#e9cf8f}
+.arch-fog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 0 22%,rgba(11,10,8,.55) 60%,rgba(11,10,8,.9) 100%)}
+.arch-ui{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(.9rem + env(safe-area-inset-top,0px)) 1rem .9rem;pointer-events:none}
+.arch-back{pointer-events:auto;display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-size:.9rem;color:#f3ead7;padding:.6rem 1rem .6rem .8rem;border-radius:999px;border:1px solid rgba(243,234,215,.25);background:rgba(20,18,14,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
+.arch-back svg{width:1.05rem;height:1.05rem}
+.arch-where{margin:0;font-size:.85rem;color:rgba(243,234,215,.6)}
+.arch-end{position:fixed;left:50%;bottom:calc(6.5rem + env(safe-area-inset-bottom,0px));z-index:5;translate:-50% 1rem;width:min(26rem,calc(100% - 2rem));text-align:center;opacity:0;pointer-events:none;transition:opacity .6s,translate .6s}
+.arch.at-end .arch-end{opacity:1;translate:-50% 0;pointer-events:auto}
+.arch-k{margin:0 0 .3rem;font-size:.9rem;color:#d8bb75}
+.arch-end h2{margin:0 0 1rem;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2.4rem;line-height:1;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.6)}
+.arch-btns{display:flex;gap:.5rem;justify-content:center}
+.arch-btns a,.arch-btns button{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-size:.95rem;padding:.8rem 1.2rem;border-radius:999px;text-decoration:none;cursor:pointer;border:1px solid rgba(243,234,215,.3);color:#f3ead7;background:rgba(20,18,14,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.arch-btns .arch-req{background:#f3ead7;color:#15120c;border-color:#f3ead7}
+.arch-btns svg{width:1rem;height:1rem;color:#e0262d}
+.arch-drop{position:fixed;inset:0;z-index:6;pointer-events:none;background:#000;opacity:0}
+.arch.dropping .arch-drop{animation:archDrop 1.3s ease-out forwards}
+.arch.dropping .arch-stage{animation:archShake 1s ease-out}
+@keyframes archDrop{0%{opacity:1}35%{opacity:1}100%{opacity:0}}
+@keyframes archShake{0%{transform:translateY(-40px) scale(1.06)}40%{transform:translateY(6px)}55%{transform:translate(-3px,-2px)}70%{transform:translate(2px,1px)}100%{transform:none}}
+.arch-dial{position:fixed;inset:0;z-index:8;display:grid;place-items:end center}
+.arch-dial[hidden]{display:none}
+.arch-dial .ad-back{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .35s}
+.arch-dial.on .ad-back{opacity:1}
+.ad-card{position:relative;width:min(24rem,100%);box-sizing:border-box;padding:1.6rem 1.4rem calc(1.6rem + env(safe-area-inset-bottom,0px));border-radius:1.75rem 1.75rem 0 0;background:#1a1611;color:#f3ead7;text-align:center;transform:translateY(105%);transition:transform .5s cubic-bezier(.2,1.2,.3,1)}
+@media(min-width:768px){.arch-dial{place-items:center}.ad-card{border-radius:1.75rem}}
+.arch-dial.on .ad-card{transform:none}
+.ad-card h3{margin:0 0 1.2rem;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2rem}
+.ad-x{position:absolute;right:1rem;top:1rem;width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid rgba(243,234,215,.2);background:none;color:#f3ead7;display:grid;place-items:center;cursor:pointer}
+.ad-x svg{width:1.1rem;height:1.1rem}
+.ad-wheel{position:relative;width:13rem;height:13rem;margin:0 auto 1.3rem;border-radius:50%;background:radial-gradient(circle,#2a0c0c 0 30%,#b3141a 31% 100%);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 0 6px #7d0d11}
+.ad-rot{position:absolute;inset:0;border-radius:50%}
+.ad-rot span{position:absolute;left:50%;top:50%;width:2.3rem;height:2.3rem;margin:-1.15rem;transform:rotate(var(--a)) translateY(-4.9rem) rotate(calc(var(--a)*-1));border-radius:50%;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);display:grid;place-items:center}
+.ad-rot span b{position:static;font-weight:500;color:#fff}
+.ad-rot.spin{animation:adSpin 1.2s cubic-bezier(.3,.1,.2,1)}
+@keyframes adSpin{45%{transform:rotate(220deg)}100%{transform:none}}
+.ad-hub{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f4ede0,#c9bfae)}
+.ad-stop{position:absolute;right:6%;bottom:22%;width:1.8rem;height:.4rem;border-radius:.2rem;background:#d9b866;transform:rotate(-35deg)}
+.ad-go{display:block;padding:.95rem;border-radius:999px;background:#c4161c;color:#fff;text-decoration:none;font-size:1rem}
 </style>
 </head>
 <body>
@@ -1574,6 +1660,7 @@ h1.mr-title.mr-t3 .split{display:block !important}h1.mr-title.mr-t3 .split .w{di
     <nav class="f-nav" aria-label="Footer"><ul><li><a href="#top">Work</a></li><li><a href="#programs">Programs</a></li><li><a href="#about">About</a></li><li><a href="#method">Method</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   </div>
   <p class="wordmark"><span class="sr-only">Presidents Work</span><span class="wm" id="wm" aria-hidden="true"></span></p>
+  <a class="f-below" href="#archive"><span class="fb-ring" aria-hidden="true"><i></i></span><span class="fb-t">Keep pulling to go below the house</span></a>
 </footer>
 <span id="page-end" aria-hidden="true"></span>
 
@@ -3881,6 +3968,104 @@ function openOrder() {
 }
 function closeOrder() { if (!eoEl) return; eoEl.classList.remove("open"); eoEl.setAttribute("aria-hidden", "true"); if (lenis && !state.page && state.open < 0) lenis.start(); }
 
+
+/* ───────────────────────── below the house: the tunnel to the Archive ───────────────────────── */
+const ARCH = { el: null, open: false };
+const ARCH_PHONE = "+13479684593";
+function buildArchive() {
+  const el = document.createElement("div"); el.className = "arch"; el.id = "arch"; el.setAttribute("aria-hidden", "true"); el.setAttribute("data-lenis-prevent", "");
+  el.innerHTML = `<div class="arch-drop" aria-hidden="true"></div>
+  <div class="arch-stage"><div class="arch-world"></div><div class="arch-fog"></div></div>
+  <div class="arch-ui"><button class="arch-back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to the house</span></button><p class="arch-where">The Archive</p></div>
+  <div class="arch-end"><p class="arch-k">The vault</p><h2>Clearance required</h2><div class="arch-btns"><a class="arch-req" href="#contact">Request clearance</a><button type="button" class="arch-call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Red phone</button></div></div>
+  <div class="arch-dial" hidden><div class="ad-back" data-dx></div><div class="ad-card" role="dialog" aria-label="The red phone"><button class="ad-x" type="button" data-dx aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><p class="arch-k">The red phone</p><h3>A direct line to Yanky</h3><div class="ad-wheel" aria-hidden="true"><div class="ad-rot">${"1234567890".split("").map((n, i) => `<span style="--a:${-60 - i * 28}deg"><b>${n}</b></span>`).join("")}</div><i class="ad-hub"></i><i class="ad-stop"></i></div><a class="ad-go" href="tel:${ARCH_PHONE}">Dial</a></div></div>
+  <div class="arch-scroll"></div>`;
+  document.body.appendChild(el);
+  const world = el.querySelector(".arch-world");
+  const LOGOS = Array.from({ length: 25 }, (_, i) => `img/logo-${String(i + 1).padStart(2, "0")}.png`);
+  const SEG = 460, n = Math.ceil(LOGOS.length / 2), L = (n + 2.4) * SEG;
+  const items = [];
+  const add = (cls, html, x, y, z, ry = 0, rx = 0) => { const d = document.createElement("div"); d.className = "ao " + cls; d.innerHTML = html || ""; world.appendChild(d); items.push({ d, x, y, z, ry, rx }); return d; };
+  ARCH.L = L; ARCH.items = items; ARCH.world = world; ARCH.SEG = SEG;
+  /* stone shell: wall, floor and ceiling panels in segments, with an arch rib at every joint */
+  for (let k = -1; k < n + 4; k++) {
+    const z = -k * SEG;
+    add("aw aw-l", "", -1, 0, z - SEG / 2, 90); add("aw aw-r", "", 1, 0, z - SEG / 2, -90);
+    add("af", "", 0, 1, z - SEG / 2, 0, 90); add("ac", "", 0, -1, z - SEG / 2, 0, -90);
+    add("arib", "", 0, 0, z);
+    if (k >= 0 && k < n + 2) { add("alamp", '<i></i>', -0.94, -0.62, z - SEG * 0.02, 90); add("alamp", '<i></i>', 0.94, -0.62, z - SEG * 0.02, -90); }
+  }
+  add("asign", '<p>The Archive</p><span>Below the house</span>', 0, -0.48, -SEG * 0.9);
+  LOGOS.forEach((src, i) => {
+    const side = i % 2 ? 1 : -1, z = -(Math.floor(i / 2) + 1.4) * SEG - SEG * 0.5;
+    add("acase", `<div class="ac-glass"><img src="${src}" alt="" loading="lazy" decoding="async"></div><p class="ac-plq">No. ${String(i + 1).padStart(3, "0")}</p>`, side * 0.84, 0.04, z, side * -64);
+  });
+  add("avault", `<div class="av-door"><i class="av-ring"></i><i class="av-dial"></i>${Array.from({ length: 12 }, (_, i) => `<b style="--a:${i * 30}deg"></b>`).join("")}<i class="av-bar"></i></div>`, 0, -0.02, -L - SEG * 0.95);
+  add("aphone", `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M14 52c0-18 20-30 46-30s46 12 46 30l-12 6c-4-8-10-10-16-8l-2 10H42l-2-10c-6-2-12 0-16 8z" fill="#c4161c"/><rect x="22" y="60" width="76" height="40" rx="10" fill="#b01217"/><circle cx="60" cy="80" r="15" fill="#f4ede0"/><circle cx="60" cy="80" r="5" fill="#b01217"/></svg><p>Red phone</p>`, 0.8, 0.1, -L - SEG * 0.35, -55);
+  const sizes = () => {
+    const vw = innerWidth, vh = innerHeight;
+    const hw = Math.max(230, Math.min(560, vw * 0.62)), hh = Math.max(300, Math.min(440, vh * 0.42));
+    ARCH.hw = hw; ARCH.hh = hh;
+    el.style.setProperty("--hw", hw + "px"); el.style.setProperty("--hh", hh + "px"); el.style.setProperty("--seg", SEG + "px");
+    el.querySelector(".arch-scroll").style.height = (L * 1.15 + vh) + "px";
+    items.forEach((o) => { o.d.style.transform = `translate3d(${o.x * hw}px,${o.y * hh}px,${o.z}px) rotateY(${o.ry}deg) rotateX(${o.rx}deg)`; });
+  };
+  sizes(); addEventListener("resize", () => ARCH.open && sizes());
+  let cz = 0;
+  const tick = () => {
+    if (!ARCH.open) return;
+    const max = el.scrollHeight - el.clientHeight, p = max > 0 ? el.scrollTop / max : 0, tz = p * (L + SEG * 0.05);
+    cz += (tz - cz) * (reduce ? 1 : 0.14);
+    world.style.transform = `translate3d(0,0,${cz.toFixed(1)}px)`;
+    for (const o of items) { const d = -(o.z + cz); const v = d < -ARCH.SEG ? 0 : d > 2600 ? 0 : Math.min(1, 1 - (d - 900) / 1700); if (o.v !== v) { o.v = v; o.d.style.opacity = v.toFixed(2); o.d.style.visibility = v <= 0 ? "hidden" : "visible"; } }
+    el.classList.toggle("at-end", p > 0.94);
+    requestAnimationFrame(tick);
+  };
+  ARCH.tick = tick;
+  el.querySelector(".arch-back").addEventListener("click", closeArchive);
+  el.querySelector(".arch-req").addEventListener("click", (e) => { e.preventDefault(); closeArchive(true); setTimeout(() => (location.hash = "contact"), 450); });
+  const dial = el.querySelector(".arch-dial");
+  const openDial = () => { dial.hidden = false; requestAnimationFrame(() => dial.classList.add("on")); };
+  el.querySelector(".arch-call").addEventListener("click", openDial);
+  el.querySelector(".aphone").addEventListener("click", openDial);
+  el.querySelector(".avault").addEventListener("click", () => el.querySelector(".arch-req").click());
+  dial.addEventListener("click", (e) => { if (e.target.closest("[data-dx]")) { dial.classList.remove("on"); setTimeout(() => (dial.hidden = true), 350); } });
+  dial.querySelector(".ad-go").addEventListener("click", (e) => { const rot = dial.querySelector(".ad-rot"); rot.classList.remove("spin"); void rot.offsetWidth; rot.classList.add("spin"); e.preventDefault(); setTimeout(() => { location.href = "tel:" + ARCH_PHONE; }, reduce ? 0 : 1200); });
+  ARCH.el = el;
+}
+function openArchive() {
+  if (ARCH.open) return;
+  if (!ARCH.el) buildArchive();
+  if (state.page) closePage(); if (state.open >= 0) closeProject();
+  const el = ARCH.el; ARCH.open = true;
+  el.scrollTop = 0; el.classList.remove("at-end");
+  el.classList.add("open", "dropping"); el.setAttribute("aria-hidden", "false");
+  document.documentElement.classList.add("arch-on"); lenis && lenis.stop();
+  setTimeout(() => el.classList.remove("dropping"), 1400);
+  requestAnimationFrame(ARCH.tick);
+}
+function closeArchive(keepPlace) {
+  if (!ARCH.open) return;
+  ARCH.open = false; const el = ARCH.el;
+  el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); document.documentElement.classList.remove("arch-on");
+  if (location.hash === "#archive") { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* sandboxed */ } }
+  if (lenis) lenis.start();
+  if (!keepPlace) { if (lenis) lenis.scrollTo(0, { immediate: true }); else scrollTo(0, 0); }
+}
+/* pulling past the very bottom of the home page opens a trap door */
+{
+  const hint = document.querySelector(".f-below");
+  let pull = 0, ty = null, fadeT = 0;
+  const atBottom = () => !state.page && state.open < 0 && !ARCH.open && (scrollY + innerHeight >= document.documentElement.scrollHeight - 4);
+  const show = (k) => { if (!hint) return; hint.style.setProperty("--pull", Math.min(1, k).toFixed(3)); hint.classList.toggle("pulling", k > 0.02); };
+  const bump = (d) => { pull = Math.max(0, pull + d); show(pull); clearTimeout(fadeT); fadeT = setTimeout(() => { pull = 0; show(0); }, 900); if (pull >= 1) { pull = 0; show(0); openArchive(); } };
+  addEventListener("touchstart", (e) => { ty = atBottom() ? e.touches[0].clientY : null; }, { passive: true });
+  addEventListener("touchmove", (e) => { if (ty === null || !atBottom()) return; const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0) bump(d / 150); }, { passive: true });
+  addEventListener("touchend", () => { ty = null; }, { passive: true });
+  addEventListener("wheel", (e) => { if (e.deltaY > 0 && atBottom()) bump(e.deltaY / 700); }, { passive: true });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && ARCH.open) closeArchive(); });
+}
+
 /* ───────────────────────── the frame loop ───────────────────────── */
 const ROOMS = [[0, "Entrance Hall"], [0.3402, "East Room"], [0.4574, "Cross Hall"], [0.511, "Green Room"], [0.56, "Blue Room"], [0.636, "Cross Hall"], [0.684, "Red Room"], [0.72, "Cross Hall"], [0.775, "State Dining Room"], [0.869, "The West Colonnade"], [0.921, "Press Briefing Room"], [0.952, "The Oval Office"]];
 const roomAt = (p) => { let n = ""; ROOMS.forEach(([a, name]) => { if (p >= a) n = name; }); return n; };
@@ -5003,6 +5188,7 @@ function closePage() {
 const clearHash = () => { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* sandboxed */ } };
 const routeAll = () => {
   const id = location.hash.slice(1);
+  if (id === "archive") { openArchive(); return; }
   if (PAGES[id]) { openPage(id); return; }
   if (state.page) closePage();
   routeHash();
@@ -5013,6 +5199,7 @@ document.addEventListener("click", (e) => {
   const id = a.getAttribute("href").slice(1);
   e.preventDefault(); e.stopPropagation();
   setMenu(false); siteMenu.hidden = true;
+  if (id === "archive") { openArchive(); return; }
   if (id === "for-founders" || id === "for-leadership") { openChooser(id === "for-founders" ? "founders" : "leadership"); return; }
   closeChooser();
   if (PAGES[id] || PROJECTS.some((p) => p.id === id)) { if (location.hash.slice(1) !== id) location.hash = id; else routeAll(); return; }
