@@ -1076,7 +1076,7 @@ html[data-mode="dark"] .wx .prog article:nth-child(6n+6){--cbg:#203024;--pfg:#ff
 .wx .mr-rl.on{opacity:1;transform:none;filter:none}
 .wx .mr-rl.past{opacity:0;transform:translateY(-3rem) scale(1.02);filter:blur(10px)}
 .wx .mr-rl b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(12rem, 8rem + 22vw, 26rem);line-height:.8;color:#fff}
-.wx .mr-rl span{display:block;margin-top:1.75rem;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:#fff}
+.wx .mr-rl span{display:block;margin-top:1.5rem;font-size:1.15rem;letter-spacing:.01em;color:#fff}
 .wx .mr-run-dots{position:absolute;left:50%;bottom:7.5rem;translate:-50% 0;display:flex;gap:.5rem}
 .wx .mr-run-dots i{width:.4rem;height:.4rem;border-radius:50%;background:#fff;opacity:.35;transition:opacity .4s,transform .4s}
 .wx .mr-run-dots i.on{opacity:1;transform:scale(1.3)}
@@ -4188,7 +4188,7 @@ PAGES.method = () => `
 <div class="mr-imm">
 <section class="mr-sec mr-open mr-first mr-c" data-key="hero"><div class="mr-open-in"><p class="mr-kick fx">Our method</p><h1 class="mr-title mr-t3 rv">The Presidential Run©</h1></div><p class="mr-go">Scroll <i></i></p></section>
 <section class="mr-sec mr-open mr-c"><div class="mr-open-in"><p class="mr-sub2 rv">How Presidents campaign for greatness</p></div></section>
-<section class="mr-sec mr-open mr-run3"><div class="mr-run-pin">${[["R", "Realize"], ["U", "Unite"], ["N", "Nurture"]].map(([l, w], k) => `<div class="mr-rl${k ? "" : " on"}"><b>${l}</b><span>${w}</span></div>`).join("")}<p class="mr-run-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></p></div></section>
+<section class="mr-sec mr-open mr-run3"><div class="mr-run-pin">${[["R", "Realize"], ["U", "Unite"], ["N", "Nurture"]].map(([l, w], k) => `<div class="mr-rl${k ? "" : " on"}"><b>${l}</b><span>${w}</span></div>`).join("")}</div></section>
 <section class="mr-sec mr-open r" data-key="start"><div class="mr-open-in mr-open-sm"><h2 class="mr-title2 rv">The run</h2><p class="fx">Our method turns vision into action and aligns strategy with design, so your brand leads with purpose and power. Every engagement runs the same course, from the Oval Office into the Rose Garden, with three stops where strategy and design come together.</p></div></section>
 ${STOPS.map(([k, n, h, b], i) => `<section class="mr-sec mr-stop${i % 2 ? "" : " r"}" data-k="${k}" data-key="${k}"><div class="mr-card"><div class="mr-fig">${FIG[k]}</div><p class="mr-n">${n}</p><h3>${h}</h3><p class="body">${b}</p></div></section>`).join("")}
 <section class="mr-sec r" data-key="process"><div class="mr-card"><h2 class="disp rv">The Presidents Process</h2><p class="body fx">Five steps carry your brand from first conversation to launch.</p><p class="st-m rv">How we lead your brand into power©</p>
