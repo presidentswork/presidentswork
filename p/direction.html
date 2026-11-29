@@ -879,10 +879,16 @@ footer .f-nav{margin:auto 0 !important;width:100%}
 /* frosted glass behind the text with no box: the blur and a soft shade fade out at every edge */
 .wx .mr-open-sm{isolation:isolate}
 .wx .mr-sec{overflow-x:clip}
-.wx .mr-open-sm::before{content:"";position:absolute;inset:-4rem -1.25rem;z-index:-1;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(18,24,20,.42),rgba(18,24,20,.22) 65%,rgba(18,24,20,0));
-  -webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);
-  -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent);mask-image:radial-gradient(closest-side,#000 55%,transparent)}
+.wx .mr-open-sm::before{content:"";position:absolute;top:-3.5rem;bottom:-3.5rem;left:-1.25rem;right:-1.25rem;z-index:-1;pointer-events:none;
+  background:rgba(22,28,24,.34);
+  -webkit-backdrop-filter:blur(26px) saturate(1.15);backdrop-filter:blur(26px) saturate(1.15);
+  /* soft on every side: two linear fades crossed, so the middle stays evenly frosted and nothing reads as a box */
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent),linear-gradient(180deg,transparent,#000 28%,#000 72%,transparent);
+  mask-composite:intersect}
+/* the glass gives the contrast, and a shadow inside the word masks showed as little boxes */
+.wx .mr-open-sm,.wx .mr-open-sm *{text-shadow:none !important}
 .wx .mr-kick{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;opacity:.85;margin:0 0 1rem}
 .wx .mr-title{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(3.4rem, 2.2rem + 6vw, 8.5rem);line-height:.9;letter-spacing:-.02em;margin:0 0 1rem;color:#fff}
 .wx .mr-title2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(2.8rem, 2rem + 4vw, 6rem);line-height:.9;letter-spacing:-.02em;margin:0 0 1.25rem;color:#fff}
