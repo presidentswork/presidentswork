@@ -4125,7 +4125,7 @@ function buildArchive() {
   el.className = "arch"; el.id = "arch"; el.setAttribute("aria-hidden", "true"); el.setAttribute("data-lenis-prevent", "");
   el.innerHTML = `<div class="arch-drop" aria-hidden="true"></div><div class="arch-gl"></div>
   <h2 class="arch-intro"><span>For your</span><span>eyes only</span></h2>
-  <p class="arch-hint">Pick up the red phone</p>
+  <p class="arch-hint">Pick up the phone</p>
   <div class="arch-dial" hidden><div class="ad-back" data-dx></div><div class="ad-card" role="dialog" aria-label="The red phone"><button class="ad-x" type="button" data-dx aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><p class="arch-k">The Situation Room</p><h3>A direct line to Yanky</h3><div class="ad-wheel" aria-hidden="true"><div class="ad-rot">${"1234567890".split("").map((n, i) => `<span style="--a:${-60 - i * 28}deg"><b>${n}</b></span>`).join("")}</div><i class="ad-hub"></i><i class="ad-stop"></i></div><a class="ad-go" href="tel:${ARCH_PHONE}">Dial</a></div></div>
   <div class="arch-scroll"></div>`;
   document.body.appendChild(el);
