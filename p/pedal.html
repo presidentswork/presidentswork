@@ -1597,13 +1597,24 @@ html.arch-on,html.arch-on body{overflow:hidden}
 .eoq .eoq-form{display:grid;gap:.75rem}
 .eoq .eoq-form input{font:inherit;font-size:1.25rem;padding:1rem 0;border:0;border-bottom:1px solid var(--pline);background:none;color:var(--pfg);border-radius:0;outline:none}
 .eoq .eoq-form input:focus{border-bottom-color:var(--pfg)}
-.eoq .eoq-next,.eoq .eoq-acts button{font:inherit;font-size:1rem;padding:.95rem 1.2rem;border-radius:999px;border:1px solid var(--pfg);background:var(--pfg);color:var(--pbg);cursor:pointer}
+.eoq .eoq-next,.eoq .eoq-acts button{display:flex;align-items:center;justify-content:center;text-align:center;font:inherit;font-size:1rem;padding:.95rem 1.2rem;border-radius:999px;border:1px solid var(--pfg);background:var(--pfg);color:var(--pbg);cursor:pointer}
 .eoq .eoq-back{display:inline-flex;align-items:center;gap:.3rem;margin-top:1rem;padding:.4rem 0;font:inherit;font-size:.92rem;color:var(--pmut);background:none;border:0;cursor:pointer}
 .eoq .eoq-back svg{width:1rem;height:1rem}
 .eoq .eo-img{display:block;width:100%;height:auto;margin:.25rem 0 1rem;border-radius:.4rem;box-shadow:0 10px 30px rgba(0,0,0,.15)}
 .eoq .eoq-acts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .eoq .eoq-acts button[data-act=save]{background:none;color:var(--pfg)}
 .eoq .eoq-again{display:block;margin:.75rem auto 0}
+
+.arch-cv{position:sticky;top:0;display:block;width:100vw;height:100vh;height:100svh;margin-bottom:-100vh;margin-bottom:-100svh}
+.arch.dropping .arch-cv{animation:archShake 1s ease-out}
+.arch-toast{position:fixed;left:50%;top:calc(4.6rem + env(safe-area-inset-top,0px));z-index:6;translate:-50% -.5rem;opacity:0;pointer-events:none;transition:opacity .35s,translate .35s;padding:.7rem 1.1rem;border-radius:999px;background:rgba(20,18,14,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(243,234,215,.2);font-size:.9rem;white-space:nowrap}
+.arch-toast.on{opacity:1;translate:-50% 0;pointer-events:auto}
+.arch-toast a{color:#e9cf8f}
+
+#footer{--pull:0}
+#footer .f-grid,#footer .wordmark,#footer .f-below{transition:transform .55s cubic-bezier(.2,1.3,.4,1);transform:translateY(calc(var(--pull)*-4.5rem))}
+#footer.pull-live .f-grid,#footer.pull-live .wordmark,#footer.pull-live .f-below{transition:none}
+#footer.pull-go .f-grid,#footer.pull-go .wordmark,#footer.pull-go .f-below{transition:transform .35s ease-in;transform:translateY(-40vh)}
 </style>
 </head>
 <body>
@@ -4007,7 +4018,7 @@ function openOrder() {
     /* keep a copy for the studio: the answers and the signed order go to Airtable */
     try { const lab = (k) => { const q = EO_Q.find((x) => x.k === k), op = q && q.opts && q.opts.find((x) => x[0] === ans[k]); return op ? op[1] : ""; };
       fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: false, body: JSON.stringify({ brand: eoBrand, no: o.no, why: lab("why"), feel: lab("trait"), when: lab("when"), title: o.title, secs: o.secs, image: eoCanvas.toDataURL("image/jpeg", 0.82) }) }).catch(() => {}); } catch (err) { /* the order still shows */ }
-    stepEl.textContent = "Executive order · signed"; bar.style.width = "100%";
+    stepEl.textContent = "Executive order"; bar.style.width = "100%";
     body.classList.remove("in");
     body.innerHTML = `<h2>Signed and sealed</h2><img class="eo-img" alt="Your executive order for ${eoBrand.replace(/[<>"&]/g, "")}" src="${eoCanvas.toDataURL("image/jpeg", 0.9)}"><div class="eoq-acts"><button type="button" data-act="share">Share</button><button type="button" data-act="save">Download</button></div><button class="eoq-back eoq-again" type="button">Issue another</button>`;
     requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("in")));
@@ -4028,62 +4039,129 @@ function closeOrder() { if (!eoEl) return; eoEl.classList.remove("open"); eoEl.s
 const ARCH = { el: null, open: false };
 const ARCH_PHONE = "+13479684593";
 function buildArchive() {
+  /* drawn on one 2D canvas: a single layer, so the tunnel stays light on memory next to the 3D house */
   const el = document.createElement("div"); el.className = "arch"; el.id = "arch"; el.setAttribute("aria-hidden", "true"); el.setAttribute("data-lenis-prevent", "");
   el.innerHTML = `<div class="arch-drop" aria-hidden="true"></div>
-  <div class="arch-stage"><div class="arch-world"></div><div class="arch-fog"></div></div>
+  <canvas class="arch-cv" aria-hidden="true"></canvas>
   <div class="arch-ui"><button class="arch-back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span>Back to the house</span></button><p class="arch-where">The Archive</p></div>
+  <div class="arch-toast" aria-live="polite"></div>
   <div class="arch-end"><p class="arch-k">The vault</p><h2>Clearance required</h2><div class="arch-btns"><a class="arch-req" href="#contact">Request clearance</a><button type="button" class="arch-call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Red phone</button></div></div>
   <div class="arch-dial" hidden><div class="ad-back" data-dx></div><div class="ad-card" role="dialog" aria-label="The red phone"><button class="ad-x" type="button" data-dx aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><p class="arch-k">The red phone</p><h3>A direct line to Yanky</h3><div class="ad-wheel" aria-hidden="true"><div class="ad-rot">${"1234567890".split("").map((n, i) => `<span style="--a:${-60 - i * 28}deg"><b>${n}</b></span>`).join("")}</div><i class="ad-hub"></i><i class="ad-stop"></i></div><a class="ad-go" href="tel:${ARCH_PHONE}">Dial</a></div></div>
   <div class="arch-scroll"></div>`;
   document.body.appendChild(el);
-  const world = el.querySelector(".arch-world");
-  const LOGOS = Array.from({ length: 25 }, (_, i) => `img/logo-${String(i + 1).padStart(2, "0")}.png`);
-  const SEG = 460, n = Math.ceil(LOGOS.length / 2), L = (n + 2.4) * SEG;
-  const items = [];
-  const add = (cls, html, x, y, z, ry = 0, rx = 0) => { const d = document.createElement("div"); d.className = "ao " + cls; d.innerHTML = html || ""; world.appendChild(d); items.push({ d, x, y, z, ry, rx }); return d; };
-  ARCH.L = L; ARCH.items = items; ARCH.world = world; ARCH.SEG = SEG;
-  /* stone shell: wall, floor and ceiling panels in segments, with an arch rib at every joint */
-  for (let k = -1; k < n + 4; k++) {
-    const z = -k * SEG;
-    add("aw aw-l", "", -1, 0, z - SEG / 2, 90); add("aw aw-r", "", 1, 0, z - SEG / 2, -90);
-    add("af", "", 0, 1, z - SEG / 2, 0, 90); add("ac", "", 0, -1, z - SEG / 2, 0, -90);
-    add("arib", "", 0, 0, z);
-    if (k >= 0 && k < n + 2) { add("alamp", '<i></i>', -0.94, -0.62, z - SEG * 0.02, 90); add("alamp", '<i></i>', 0.94, -0.62, z - SEG * 0.02, -90); }
-  }
-  add("asign", '<p>The Archive</p><span>Below the house</span>', 0, -0.48, -SEG * 0.9);
-  LOGOS.forEach((src, i) => {
-    const side = i % 2 ? 1 : -1, z = -(Math.floor(i / 2) + 1.4) * SEG - SEG * 0.5;
-    add("acase", `<div class="ac-glass"><img src="${src}" alt="" loading="lazy" decoding="async"></div><p class="ac-plq">No. ${String(i + 1).padStart(3, "0")}</p>`, side * 0.84, 0.04, z, side * -64);
-  });
-  add("avault", `<div class="av-door"><i class="av-ring"></i><i class="av-dial"></i>${Array.from({ length: 12 }, (_, i) => `<b style="--a:${i * 30}deg"></b>`).join("")}<i class="av-bar"></i></div>`, 0, -0.02, -L - SEG * 0.95);
-  add("aphone", `<svg viewBox="0 0 120 110" aria-hidden="true"><path d="M14 52c0-18 20-30 46-30s46 12 46 30l-12 6c-4-8-10-10-16-8l-2 10H42l-2-10c-6-2-12 0-16 8z" fill="#c4161c"/><rect x="22" y="60" width="76" height="40" rx="10" fill="#b01217"/><circle cx="60" cy="80" r="15" fill="#f4ede0"/><circle cx="60" cy="80" r="5" fill="#b01217"/></svg><p>Red phone</p>`, 0.8, 0.1, -L - SEG * 0.35, -55);
-  const sizes = () => {
-    const vw = innerWidth, vh = innerHeight;
-    const hw = Math.max(230, Math.min(560, vw * 0.62)), hh = Math.max(300, Math.min(440, vh * 0.42));
-    ARCH.hw = hw; ARCH.hh = hh;
-    el.style.setProperty("--hw", hw + "px"); el.style.setProperty("--hh", hh + "px"); el.style.setProperty("--seg", SEG + "px");
-    el.querySelector(".arch-scroll").style.height = (L * 1.15 + vh) + "px";
-    items.forEach((o) => { o.d.style.transform = `translate3d(${o.x * hw}px,${o.y * hh}px,${o.z}px) rotateY(${o.ry}deg) rotateX(${o.rx}deg)`; });
+  const cv = el.querySelector(".arch-cv"), cx2 = cv.getContext("2d");
+  const LOGOS = Array.from({ length: 25 }, (_, i) => `img/logo-${String(i + 1).padStart(2, "0")}.png`).map((src) => { const im = new Image(); im.decoding = "async"; im.src = src; return im; });
+  const SEG = 2.4, HW = 1.55, FL = 1.45, CE = -1.75, START = 3.2, n = Math.ceil(LOGOS.length / 2);
+  const L = START + n * SEG + SEG * 1.2, VZ = L + 3.6;
+  const cases = LOGOS.map((im, i) => ({ im, side: i % 2 ? 1 : -1, z: START + Math.floor(i / 2) * SEG + SEG * 0.5, no: String(i + 1).padStart(3, "0") }));
+  const door = { side: 1, z: START + Math.floor(n / 2) * SEG + SEG * 1.0 };
+  cases.forEach((c) => { if (c.side === door.side && Math.abs(c.z - door.z) < 1) c.z -= 0.9; });
+  ARCH.L = L; let W = 0, H = 0, DPR = 1, F = 1, VX = 0, VY = 0, cz = 0, hit = { door: null, vault: null, phone: null };
+  const size = () => { DPR = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + "px"; cv.style.height = H + "px"; F = Math.min(W, H) * 0.9; VX = W / 2; VY = H * 0.47; el.querySelector(".arch-scroll").style.height = (L * 420 + H) + "px"; };
+  const P = (x, y, z) => { const d = Math.max(0.05, z - cz); return [VX + (x * F) / d, VY + (y * F) / d, F / d]; };
+  const fog = (z) => Math.max(0, Math.min(1, 1 - (z - cz - 2) / 16));
+  const quad = (a, b, c, d, fill) => { cx2.beginPath(); cx2.moveTo(a[0], a[1]); cx2.lineTo(b[0], b[1]); cx2.lineTo(c[0], c[1]); cx2.lineTo(d[0], d[1]); cx2.closePath(); cx2.fillStyle = fill; cx2.fill(); };
+  const shade = (rgb, k) => `rgb(${rgb.map((v) => Math.round(v * k)).join(",")})`;
+  const draw = () => {
+    const c = cx2; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.fillStyle = "#070605"; c.fillRect(0, 0, W, H);
+    hit = { door: null, vault: null, phone: null };
+    const near = cz + 0.15, far = Math.min(VZ + 0.5, cz + 22);
+    /* vault door at the far end */
+    if (VZ - cz < 22) {
+      const [x, y, s] = P(0, -0.1, VZ), r = 1.25 * s, k = fog(VZ);
+      c.globalAlpha = 1; quad(P(-HW, CE, VZ), P(HW, CE, VZ), P(HW, FL, VZ), P(-HW, FL, VZ), shade([46, 40, 31], k));
+      let g = c.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r); g.addColorStop(0, shade([190, 194, 199], k)); g.addColorStop(0.5, shade([110, 115, 121], k)); g.addColorStop(1, shade([40, 43, 47], k));
+      c.beginPath(); c.arc(x, y, r * 1.08, 0, 7); c.fillStyle = shade([44, 46, 49], k); c.fill(); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = g; c.fill();
+      c.lineWidth = Math.max(1, r * 0.05); c.strokeStyle = `rgba(20,22,25,${0.6 * k})`; c.beginPath(); c.arc(x, y, r * 0.7, 0, 7); c.stroke();
+      for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; c.beginPath(); c.arc(x + Math.cos(a) * r * 0.88, y + Math.sin(a) * r * 0.88, r * 0.045, 0, 7); c.fillStyle = shade([210, 213, 216], k); c.fill(); }
+      c.beginPath(); c.arc(x, y, r * 0.26, 0, 7); c.fillStyle = shade([200, 203, 206], k); c.fill(); c.strokeStyle = shade([70, 74, 78], k); c.lineWidth = r * 0.04; c.stroke();
+      for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2 + cz * 0.4; c.beginPath(); c.moveTo(x + Math.cos(a) * r * 0.17, y + Math.sin(a) * r * 0.17); c.lineTo(x + Math.cos(a) * r * 0.25, y + Math.sin(a) * r * 0.25); c.strokeStyle = shade([90, 94, 98], k); c.lineWidth = r * 0.012; c.stroke(); }
+      c.save(); c.translate(x, y); c.rotate(-0.35); c.fillStyle = shade([175, 179, 183], k); c.fillRect(-r * 0.55, -r * 0.035, r * 1.1, r * 0.07); c.restore();
+      hit.vault = [x - r, y - r, x + r, y + r];
+      /* the red phone on the wall beside it */
+      const [px, py, ps] = P(HW - 0.72, 0.1, VZ - 1.2), pw = 0.5 * ps;
+      c.fillStyle = shade([176, 18, 23], k); c.beginPath(); c.roundRect(px - pw / 2, py - pw * 0.25, pw, pw * 0.55, pw * 0.1); c.fill();
+      c.fillStyle = shade([196, 22, 28], k); c.beginPath(); c.ellipse(px, py - pw * 0.32, pw * 0.58, pw * 0.16, 0, Math.PI, 0); c.fill(); c.fillRect(px - pw * 0.58, py - pw * 0.34, pw * 0.2, pw * 0.14); c.fillRect(px + pw * 0.38, py - pw * 0.34, pw * 0.2, pw * 0.14);
+      c.fillStyle = shade([244, 237, 224], k); c.beginPath(); c.arc(px, py + pw * 0.02, pw * 0.16, 0, 7); c.fill();
+      c.font = `500 ${Math.max(9, pw * 0.13)}px "Instrument Sans", system-ui`; c.textAlign = "center"; c.fillStyle = shade([233, 207, 143], k); c.fillText("RED PHONE", px, py + pw * 0.55);
+      hit.phone = [px - pw * 0.7, py - pw * 0.6, px + pw * 0.7, py + pw * 0.65];
+    }
+    /* the shell, segment by segment, far to near, with the cases in between */
+    const z0 = Math.floor((cz - SEG) / SEG) * SEG;
+    const segs = []; for (let z = z0; z < far; z += SEG * 0.5) segs.push(z);
+    segs.reverse().forEach((za) => {
+      const zb = za + SEG * 0.5; if (zb < near) return; const zA = Math.max(za, near), zB = Math.min(zb, VZ); if (zB <= zA) return;
+      const k = fog((zA + zB) / 2), odd = Math.round(za / (SEG * 0.5)) % 2;
+      quad(P(-HW, CE, zA), P(-HW, CE, zB), P(-HW, FL, zB), P(-HW, FL, zA), shade(odd ? [62, 54, 41] : [58, 50, 38], k));
+      quad(P(HW, CE, zA), P(HW, CE, zB), P(HW, FL, zB), P(HW, FL, zA), shade(odd ? [62, 54, 41] : [58, 50, 38], k));
+      quad(P(-HW, FL, zA), P(HW, FL, zA), P(HW, FL, zB), P(-HW, FL, zB), shade(odd ? [44, 38, 29] : [40, 35, 27], k));
+      quad(P(-HW, CE, zA), P(HW, CE, zA), P(HW, CE, zB), P(-HW, CE, zB), shade([30, 26, 20], k));
+      /* stone courses */
+      c.strokeStyle = `rgba(0,0,0,${0.35 * k})`; c.lineWidth = 1;
+      for (let y = CE + 0.3; y < FL; y += 0.3) [-HW, HW].forEach((x) => { const a = P(x, y, zA), b = P(x, y, zB); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); });
+      for (let x = -HW + 0.52; x < HW; x += 0.52) { const a = P(x, FL, zA), b = P(x, FL, zB); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); }
+      /* the arch rib at every full segment */
+      if (Math.abs(za / SEG - Math.round(za / SEG)) < 1e-6 && za >= near) {
+        const [x, y, s] = P(0, 0, za), w = HW * s, t = 0.14 * s, top = VY + CE * s, bot = VY + FL * s;
+        c.fillStyle = shade([84, 72, 55], k); c.beginPath(); c.moveTo(VX - w, bot); c.lineTo(VX - w, top + w * 0.35); c.ellipse(VX, top + w * 0.35, w, w * 0.5, 0, Math.PI, 0); c.lineTo(VX + w, bot); c.lineTo(VX + w - t, bot); c.lineTo(VX + w - t, top + w * 0.35); c.ellipse(VX, top + w * 0.35, w - t, w * 0.5 - t, 0, 0, Math.PI, true); c.lineTo(VX - w + t, bot); c.closePath(); c.fill();
+        /* caged lamps either side */
+        [-1, 1].forEach((sd) => { const [lx, ly, ls] = P(sd * (HW - 0.06), -0.95, za + 0.05), rr = 0.5 * ls; const g = c.createRadialGradient(lx, ly, 0, lx, ly, rr); g.addColorStop(0, `rgba(255,236,190,${0.95 * k})`); g.addColorStop(0.15, `rgba(255,200,110,${0.7 * k})`); g.addColorStop(1, "rgba(255,170,60,0)"); c.fillStyle = g; c.fillRect(lx - rr, ly - rr, rr * 2, rr * 2); });
+      }
+      /* things that live in this slice */
+      [...cases, door].filter((o) => o.z >= za && o.z < zb && o.z > near + 0.2).forEach((o) => {
+        const kk = fog(o.z);
+        if (o === door) {
+          const a = P(o.side * HW, -0.55, o.z - 0.45), b = P(o.side * HW, -0.55, o.z + 0.45), cc = P(o.side * HW, FL, o.z + 0.45), d = P(o.side * HW, FL, o.z - 0.45);
+          quad(a, b, cc, d, shade([92, 30, 24], kk)); c.strokeStyle = shade([150, 120, 70], kk); c.lineWidth = Math.max(1, a[2] * 0.03); c.stroke();
+          const [sx, sy, ss] = P(o.side * (HW - 0.02), -0.15, o.z);
+          c.save(); c.globalAlpha = kk; c.fillStyle = "#e9d9a8"; const sw = 0.62 * ss, sh = 0.2 * ss; c.fillRect(sx - (o.side > 0 ? sw * 0.85 : sw * 0.15), sy - sh / 2, sw, sh);
+          c.fillStyle = "#3a1a10"; c.font = `600 ${sh * 0.3}px "Instrument Sans", system-ui`; c.textAlign = "center"; c.fillText("AUTHORIZED", sx - (o.side > 0 ? sw * 0.35 : -sw * 0.35), sy - sh * 0.04); c.fillText("PERSONNEL ONLY", sx - (o.side > 0 ? sw * 0.35 : -sw * 0.35), sy + sh * 0.3); c.restore();
+          hit.door = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(cc[0], d[0]), Math.max(cc[1], d[1])];
+          return;
+        }
+        const x = o.side * (HW - 0.42), [px, py, ps] = P(x, -0.15, o.z), w = 0.78 * ps, h = 0.98 * ps;
+        if (px + w < -50 || px - w > W + 50) return;
+        c.save(); c.globalAlpha = kk;
+        c.fillStyle = "#2a2219"; c.fillRect(px - w / 2 - w * 0.06, py - h / 2 - w * 0.06, w * 1.12, h + w * 0.12);
+        const g = c.createRadialGradient(px, py - h * 0.2, 0, px, py, h * 0.8); g.addColorStop(0, "#fbf6ea"); g.addColorStop(1, "#cdbd99"); c.fillStyle = g; c.fillRect(px - w / 2, py - h / 2, w, h);
+        c.strokeStyle = "#8a7448"; c.lineWidth = Math.max(1, w * 0.012); c.strokeRect(px - w / 2, py - h / 2, w, h);
+        if (o.im.complete && o.im.naturalWidth) { const r = Math.min((w * 0.72) / o.im.naturalWidth, (h * 0.5) / o.im.naturalHeight); const iw = o.im.naturalWidth * r, ih = o.im.naturalHeight * r; c.drawImage(o.im, px - iw / 2, py - ih / 2, iw, ih); }
+        c.fillStyle = "rgba(255,255,255,.18)"; c.beginPath(); c.moveTo(px - w / 2, py - h / 2); c.lineTo(px - w * 0.1, py - h / 2); c.lineTo(px - w / 2, py + h * 0.1); c.fill();
+        const pw = w * 0.42, ph = w * 0.11, plY = py + h / 2 + w * 0.14; const pg = c.createLinearGradient(0, plY, 0, plY + ph); pg.addColorStop(0, "#d9b866"); pg.addColorStop(1, "#9b7a35"); c.fillStyle = pg; c.fillRect(px - pw / 2, plY, pw, ph);
+        c.fillStyle = "#2a1f0c"; c.font = `500 ${ph * 0.55}px "Instrument Sans", system-ui`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("No. " + o.no, px, plY + ph / 2); c.textBaseline = "alphabetic";
+        c.restore();
+      });
+    });
+    /* the name over the entrance */
+    if (cz < START) { const [x, y, s] = P(0, -1.2, START - 0.6); c.globalAlpha = Math.max(0, Math.min(1, (START - 0.9 - cz) / 1.2)); c.textAlign = "center"; c.fillStyle = "#e9cf8f"; c.font = `400 ${0.42 * s}px "Instrument Serif", Georgia, serif`; c.fillText("The Archive", x, y); c.fillStyle = "rgba(243,234,215,.7)"; c.font = `400 ${0.11 * s}px "Instrument Sans", system-ui`; c.fillText("Below the house", x, y + 0.2 * s); c.globalAlpha = 1; }
+    const v = c.createRadialGradient(VX, VY, Math.min(W, H) * 0.25, VX, VY, Math.max(W, H) * 0.75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.6)"); c.fillStyle = v; c.fillRect(0, 0, W, H);
   };
-  sizes(); addEventListener("resize", () => ARCH.open && sizes());
-  let cz = 0;
+  size(); addEventListener("resize", () => { if (ARCH.open) size(); });
+  let lastP = -1;
   const tick = () => {
     if (!ARCH.open) return;
-    const max = el.scrollHeight - el.clientHeight, p = max > 0 ? el.scrollTop / max : 0, tz = p * (L + SEG * 0.05);
-    cz += (tz - cz) * (reduce ? 1 : 0.14);
-    world.style.transform = `translate3d(0,0,${cz.toFixed(1)}px)`;
-    for (const o of items) { const d = -(o.z + cz); const v = d < -ARCH.SEG ? 0 : d > 2600 ? 0 : Math.min(1, 1 - (d - 900) / 1700); if (o.v !== v) { o.v = v; o.d.style.opacity = v.toFixed(2); o.d.style.visibility = v <= 0 ? "hidden" : "visible"; } }
+    const max = el.scrollHeight - el.clientHeight, p = max > 0 ? el.scrollTop / max : 0, tz = p * L;
+    const moved = Math.abs(tz - cz) > 0.0005; cz += (tz - cz) * (reduce ? 1 : 0.16);
+    if (moved || lastP < 0) draw(); lastP = p;
     el.classList.toggle("at-end", p > 0.94);
     requestAnimationFrame(tick);
   };
-  ARCH.tick = tick;
-  el.querySelector(".arch-back").addEventListener("click", closeArchive);
-  el.querySelector(".arch-req").addEventListener("click", (e) => { e.preventDefault(); closeArchive(true); setTimeout(() => (location.hash = "contact"), 450); });
+  ARCH.tick = tick; ARCH.redraw = () => { size(); draw(); };
+  const toast = el.querySelector(".arch-toast"); let tT = 0;
+  const say = (t) => { toast.innerHTML = t; toast.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => toast.classList.remove("on"), 3600); };
+  const inR = (r, x, y) => r && x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3];
   const dial = el.querySelector(".arch-dial");
   const openDial = () => { dial.hidden = false; requestAnimationFrame(() => dial.classList.add("on")); };
+  const toContact = () => { closeArchive(true); setTimeout(() => (location.hash = "contact"), 450); };
+  cv.addEventListener("click", (e) => {
+    if (inR(hit.phone, e.clientX, e.clientY)) return openDial();
+    if (inR(hit.vault, e.clientX, e.clientY)) return toContact();
+    if (inR(hit.door, e.clientX, e.clientY)) return say('Clearance pending. <a href="#contact" data-arch-contact>Request clearance</a>');
+  });
+  toast.addEventListener("click", (e) => { if (e.target.closest("[data-arch-contact]")) { e.preventDefault(); e.stopPropagation(); toContact(); } }, true);
+  el.querySelector(".arch-back").addEventListener("click", () => closeArchive());
+  el.querySelector(".arch-req").addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); toContact(); }, true);
   el.querySelector(".arch-call").addEventListener("click", openDial);
-  el.querySelector(".aphone").addEventListener("click", openDial);
-  el.querySelector(".avault").addEventListener("click", () => el.querySelector(".arch-req").click());
   dial.addEventListener("click", (e) => { if (e.target.closest("[data-dx]")) { dial.classList.remove("on"); setTimeout(() => (dial.hidden = true), 350); } });
   dial.querySelector(".ad-go").addEventListener("click", (e) => { const rot = dial.querySelector(".ad-rot"); rot.classList.remove("spin"); void rot.offsetWidth; rot.classList.add("spin"); e.preventDefault(); setTimeout(() => { location.href = "tel:" + ARCH_PHONE; }, reduce ? 0 : 1200); });
   ARCH.el = el;
@@ -4097,7 +4175,7 @@ function openArchive() {
   el.classList.add("open", "dropping"); el.setAttribute("aria-hidden", "false");
   document.documentElement.classList.add("arch-on"); lenis && lenis.stop();
   setTimeout(() => el.classList.remove("dropping"), 1400);
-  requestAnimationFrame(ARCH.tick);
+  ARCH.redraw(); requestAnimationFrame(ARCH.tick);
 }
 function closeArchive(keepPlace) {
   if (!ARCH.open) return;
@@ -4112,11 +4190,13 @@ function closeArchive(keepPlace) {
   const hint = document.querySelector(".f-below");
   let pull = 0, ty = null, fadeT = 0;
   const atBottom = () => !state.page && state.open < 0 && !ARCH.open && (scrollY + innerHeight >= document.documentElement.scrollHeight - 4);
-  const show = (k) => { if (!hint) return; hint.style.setProperty("--pull", Math.min(1, k).toFixed(3)); hint.classList.toggle("pulling", k > 0.02); };
-  const bump = (d) => { pull = Math.max(0, pull + d); show(pull); clearTimeout(fadeT); fadeT = setTimeout(() => { pull = 0; show(0); }, 900); if (pull >= 1) { pull = 0; show(0); openArchive(); } };
-  addEventListener("touchstart", (e) => { ty = atBottom() ? e.touches[0].clientY : null; }, { passive: true });
-  addEventListener("touchmove", (e) => { if (ty === null || !atBottom()) return; const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0) bump(d / 150); }, { passive: true });
-  addEventListener("touchend", () => { ty = null; }, { passive: true });
+  const foot = document.getElementById("footer");
+  /* the footer stretches up under your finger like a rubber band, and settles back if you let go early */
+  const show = (k) => { if (!hint) return; const v = Math.min(1, k); hint.style.setProperty("--pull", v.toFixed(3)); hint.classList.toggle("pulling", v > 0.02); if (foot) foot.style.setProperty("--pull", (1 - Math.pow(1 - v, 2)).toFixed(3)); };
+  const bump = (d) => { pull = Math.max(0, pull + d); show(pull); clearTimeout(fadeT); fadeT = setTimeout(() => { pull = 0; show(0); }, 900); if (pull >= 1) { pull = 0; if (foot) { foot.classList.remove("pull-live"); foot.classList.add("pull-go"); } setTimeout(() => { show(0); if (foot) foot.classList.remove("pull-go"); }, 900); openArchive(); } };
+  addEventListener("touchstart", (e) => { ty = atBottom() ? e.touches[0].clientY : null; if (ty !== null && foot) foot.classList.add("pull-live"); }, { passive: true });
+  addEventListener("touchmove", (e) => { if (ty === null || !atBottom()) return; const y = e.touches[0].clientY, d = ty - y; ty = y; if (d > 0) bump(d / 220); else if (d < 0 && pull > 0) bump(d / 220); }, { passive: true });
+  addEventListener("touchend", () => { ty = null; if (foot) foot.classList.remove("pull-live"); if (pull < 1) { pull = 0; show(0); } }, { passive: true });
   addEventListener("wheel", (e) => { if (e.deltaY > 0 && atBottom()) bump(e.deltaY / 700); }, { passive: true });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && ARCH.open) closeArchive(); });
 }
@@ -4191,7 +4271,7 @@ sub((t, dt) => {
 
   /* 3D */
   if (!G || document.hidden) return;
-  const covered = (state.open >= 0 && pj.classList.contains("open") && view.k >= 1) || (!!state.page && siteEl.classList.contains("open"));
+  const covered = (state.open >= 0 && pj.classList.contains("open") && view.k >= 1) || (!!state.page && siteEl.classList.contains("open")) || ARCH.open;
   if (tr.bottom <= 0 || covered) return;
   view.mx += (view.tmx - view.mx) * 0.06; view.my += (view.tmy - view.my) * 0.06;
   const ins = Math.min(1, span(p, [0.2026, 0.2414]) * (1 - span(p, [0.8638, 0.8776])) + span(p, [0.9181, 0.9353]));
