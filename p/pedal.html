@@ -4201,13 +4201,33 @@ ${cta("Are you ready to realize your vision?", "Work with us")}
 </div>`;
 
 /* the Rose Garden, built in 3D and run through as the page scrolls */
+/* warm the Presidential Run in the background: once the home page has settled, the browser quietly
+   fetches the garden's images into its cache, so opening the Method page builds from memory, not the network */
+function prefetchGarden() {
+  if (prefetchGarden.done) return; prefetchGarden.done = true;
+  const small = innerWidth < 768, dark = root.dataset.mode === "dark", sfx = small ? "_s.jpg" : ".jpg";
+  const sky = dark ? "qwantani_dusk_2_puresky" : "kloofendal_48d_partly_cloudy_puresky";
+  const files = [sky + "_env.png", sky + (small ? "_bg_s.jpg" : "_bg.jpg")];
+  ["grass_ground", "stone_pavers", "farm_soil", "bark_platanus", "white_stucco"].forEach((n) => { files.push(n + "_diff" + sfx, n + "_nor" + sfx); if (!small) files.push(n + "_rough.jpg"); });
+  let k = 0;
+  const next = () => { if (k >= files.length) return; const f = files[k++]; fetch("garden/" + f, { priority: "low" }).catch(() => {}).finally(() => setTimeout(next, 120)); };
+  next();
+}
+{
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1));
+  const warm = () => setTimeout(() => idle(prefetchGarden, { timeout: 4000 }), 6000);
+  if (document.readyState === "complete") warm(); else addEventListener("load", warm, { once: true });
+  /* and straight away if someone heads for the Method page */
+  document.addEventListener("pointerdown", (e) => { const l = e.target.closest && e.target.closest('a[href*="method"],[data-page="method"]'); if (l) prefetchGarden(); }, { capture: true, passive: true });
+}
+
 function startGarden(canvas, keysFn) {
   if (!THREE) return null;
   const T = THREE;
   const small = innerWidth < 768, dark = root.dataset.mode === "dark";
   let R;
   try { R = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" }); } catch (e) { return null; }
-  const PR = Math.min(devicePixelRatio, 1.5);
+  const PR = Math.min(devicePixelRatio, small ? 1.25 : 1.5);
   R.setPixelRatio(PR); R.setSize(innerWidth, innerHeight, false);
   R.outputColorSpace = T.SRGBColorSpace; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = dark ? 0.95 : 0.92;
   R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
@@ -4215,8 +4235,18 @@ function startGarden(canvas, keysFn) {
   const rnd = (() => { let seed = 11; return () => ((seed = (seed * 16807) % 2147483647) / 2147483647); })();
   const G = "garden/", TL = new T.TextureLoader(), aniso = Math.min(8, R.capabilities.getMaxAnisotropy());
   let shadowDirty = 2;
-  const tex = (f, srgb, rep) => { const t = TL.load(G + f); t.wrapS = t.wrapT = T.RepeatWrapping; if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.repeat.set(rep[0], rep[1]); t.anisotropy = aniso; return t; };
-  const pbr = (name, rep, o = {}) => new T.MeshStandardMaterial({ map: tex(name + "_diff.jpg", true, rep), normalMap: tex(name + "_nor.jpg", false, rep), roughnessMap: tex(name + "_rough.jpg", false, rep), ...o });
+  /* each image loads once and goes to the GPU as soon as it arrives, so nothing new is uploaded mid-run;
+     materials that need a different tiling share the same image through a clone */
+  const texBase = {}, texAll = [];
+  const tex = (f, srgb, rep) => {
+    let b = texBase[f];
+    if (!b) { b = texBase[f] = TL.load(G + f, (t) => { texAll.forEach((x) => { if (x !== t && x.source === t.source) x.needsUpdate = true; }); try { R.initTexture(t); } catch (e) { /* uploads on first draw instead */ } }); b.wrapS = b.wrapT = T.RepeatWrapping; if (srgb) b.colorSpace = T.SRGBColorSpace; b.anisotropy = aniso; texAll.push(b); }
+    if (!rep) return b;
+    const t = b.clone(); t.repeat.set(rep[0], rep[1]); texAll.push(t); return t;
+  };
+  /* phones get half-size images and no roughness maps, which keeps the run inside Safari's memory */
+  const sfx = small ? "_s.jpg" : ".jpg";
+  const pbr = (name, rep, o = {}) => new T.MeshStandardMaterial({ map: tex(name + "_diff" + sfx, true, rep), normalMap: tex(name + "_nor" + sfx, false, rep), ...(small ? {} : { roughnessMap: tex(name + "_rough.jpg", false, rep) }), ...o });
   const ctex = (w, h, fn, srgb = true) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = aniso; return t; };
   /* a normal map from a height function drawn on a canvas */
   const nmap = (w, h, hf, k) => ctex(w, h, (c) => { const d = c.createImageData(w, h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const dx = (hf((x + 1) % w, y) - hf((x + w - 1) % w, y)) * k, dy = (hf(x, (y + 1) % h) - hf(x, (y + h - 1) % h)) * k, l = Math.hypot(dx, dy, 1), i = (y * w + x) * 4; d.data[i] = (-dx / l * 0.5 + 0.5) * 255; d.data[i + 1] = (dy / l * 0.5 + 0.5) * 255; d.data[i + 2] = (1 / l * 0.5 + 0.5) * 255; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); }, false);
@@ -4245,7 +4275,7 @@ function startGarden(canvas, keysFn) {
   S.add(new T.HemisphereLight(dark ? 0x9a9ac8 : 0xdce9ff, 0x3b4a2a, dark ? 0.25 : 0.3));
   const E = (SKY.e * Math.PI) / 180, sunDir = new T.Vector3(Math.cos(E) * Math.cos(SKY.A), Math.sin(E), Math.cos(E) * Math.sin(SKY.A));
   const sun = new T.DirectionalLight(SKY.sun, SKY.si);
-  sun.position.copy(sunDir).multiplyScalar(90); sun.castShadow = true; sun.shadow.mapSize.set(small ? 2048 : 4096, small ? 2048 : 4096);
+  sun.position.copy(sunDir).multiplyScalar(90); sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 4096, small ? 1024 : 4096);
   Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 1, far: 220 }); sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3; S.add(sun); S.add(sun.target);
 
   /* wind: one shader hook for grass, flowers and leaves */
@@ -4525,6 +4555,7 @@ gl_Position = projectionMatrix * mvPosition;`;
   const dispose = () => {
     alive = false; removeEventListener("resize", resize);
     S.traverse((o) => { if (o.geometry) o.geometry.dispose(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach((x) => { ["map", "normalMap", "roughnessMap"].forEach((k) => x[k] && x[k].dispose()); x.dispose(); }); });
+    texAll.forEach((x) => x.dispose());
     if (S.background && S.background.dispose) S.background.dispose(); if (S.environment) S.environment.dispose();
     if (composer) composer.dispose(); R.dispose(); siteEl.classList.remove("mr-immersive");
   };
@@ -4539,7 +4570,7 @@ gl_Position = projectionMatrix * mvPosition;`;
     if (composer) { if (grainPass) grainPass.uniforms.uT.value = t % 10; composer.render(); } else R.render(S, cam);
     requestAnimationFrame(loop);
   };
-  place(cur); R.shadowMap.needsUpdate = true; R.render(S, cam); requestAnimationFrame(loop);
+  place(cur); try { R.compile(S, cam); } catch (e) { /* compiles on first draw instead */ } R.shadowMap.needsUpdate = true; R.render(S, cam); requestAnimationFrame(loop);
   return { refresh: () => { keys = keysFn(); } };
 }
 
