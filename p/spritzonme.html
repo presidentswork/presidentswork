@@ -1691,7 +1691,7 @@ html.arch-on,html.arch-on body{overflow:hidden}
     <nav class="f-nav" aria-label="Footer"><ul><li><a href="#top">Work</a></li><li><a href="#programs">Programs</a></li><li><a href="#about">About</a></li><li><a href="#method">Method</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   </div>
   <p class="wordmark"><span class="sr-only">Presidents Work</span><span class="wm" id="wm" aria-hidden="true"></span></p>
-  <a class="f-below" href="#archive"><span class="fb-ring" aria-hidden="true"><i></i></span><span class="fb-t">Keep pulling to go below the house</span></a>
+  <a class="f-below" href="#archive"><span class="fb-ring" aria-hidden="true"><i></i></span><span class="fb-t">Dig deeper</span></a>
 </footer>
 <span id="page-end" aria-hidden="true"></span>
 
@@ -4004,6 +4004,9 @@ function openOrder() {
     secs.push(...eoPick(EO_LINES[ans.why] || EO_LINES.general, 1, used), ...eoPick(EO_TRAITS[ans.trait] || EO_LINES.general, 1, used), ...eoPick(EO_LINES.general, 1, used));
     const o = { no: (14000 + Math.floor(Math.random() * 900)).toLocaleString("en-US"), title: EO_TITLES[Math.floor(Math.random() * EO_TITLES.length)].replace("{b}", eoBrand), secs, stamp: { now: ["EFFECTIVE", "IMMEDIATELY"], quarter: ["EFFECTIVE", "THIS QUARTER"], year: ["EFFECTIVE", "THIS YEAR"] }[ans.when] };
     eoCanvas = eoDraw(eoBrand, o);
+    /* keep a copy for the studio: the answers and the signed order go to Airtable */
+    try { const lab = (k) => { const q = EO_Q.find((x) => x.k === k), op = q && q.opts && q.opts.find((x) => x[0] === ans[k]); return op ? op[1] : ""; };
+      fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: false, body: JSON.stringify({ brand: eoBrand, no: o.no, why: lab("why"), feel: lab("trait"), when: lab("when"), title: o.title, secs: o.secs, image: eoCanvas.toDataURL("image/jpeg", 0.82) }) }).catch(() => {}); } catch (err) { /* the order still shows */ }
     stepEl.textContent = "Executive order · signed"; bar.style.width = "100%";
     body.classList.remove("in");
     body.innerHTML = `<h2>Signed and sealed</h2><img class="eo-img" alt="Your executive order for ${eoBrand.replace(/[<>"&]/g, "")}" src="${eoCanvas.toDataURL("image/jpeg", 0.9)}"><div class="eoq-acts"><button type="button" data-act="share">Share</button><button type="button" data-act="save">Download</button></div><button class="eoq-back eoq-again" type="button">Issue another</button>`;
