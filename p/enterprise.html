@@ -1615,6 +1615,14 @@ html.arch-on,html.arch-on body{overflow:hidden}
 #footer .f-grid,#footer .wordmark,#footer .f-below{transition:transform .55s cubic-bezier(.2,1.3,.4,1);transform:translateY(calc(var(--pull)*-4.5rem))}
 #footer.pull-live .f-grid,#footer.pull-live .wordmark,#footer.pull-live .f-below{transition:none}
 #footer.pull-go .f-grid,#footer.pull-go .wordmark,#footer.pull-go .f-below{transition:transform .35s ease-in;transform:translateY(-40vh)}
+
+/* Secret Service earpiece */
+.ss{position:fixed;left:50%;top:calc(.9rem + env(safe-area-inset-top,0px));z-index:440;translate:-50% -1.2rem;opacity:0;pointer-events:none;display:flex;align-items:center;gap:.65rem;max-width:calc(100% - 2rem);padding:.6rem 1rem .6rem .65rem;border-radius:999px;background:rgba(12,13,16,.78);color:#fff;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:"Instrument Sans",system-ui,sans-serif;font-size:.88rem;line-height:1.3;transition:opacity .35s,translate .5s cubic-bezier(.2,1.3,.4,1)}
+.ss.on{opacity:1;translate:-50% 0;pointer-events:auto}
+.ss .ss-ic{flex:none;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.ss .ss-ic svg{width:1.1rem;height:1.1rem}
+.ss .ss-t b{display:block;font-weight:500;font-size:.72rem;color:rgba(255,255,255,.6)}
+.ss a{color:#e9cf8f}
 </style>
 </head>
 <body>
@@ -1702,7 +1710,7 @@ html.arch-on,html.arch-on body{overflow:hidden}
     <nav class="f-nav" aria-label="Footer"><ul><li><a href="#top">Work</a></li><li><a href="#programs">Programs</a></li><li><a href="#about">About</a></li><li><a href="#method">Method</a></li><li><a href="#contact">Contact</a></li></ul></nav>
   </div>
   <p class="wordmark"><span class="sr-only">Presidents Work</span><span class="wm" id="wm" aria-hidden="true"></span></p>
-  <a class="f-below" href="#archive"><span class="fb-ring" aria-hidden="true"><i></i></span><span class="fb-t">Dig deeper</span></a>
+  <a class="f-below" href="#archive"><span class="fb-ring" aria-hidden="true"><i></i></span><span class="fb-t">Off the record</span></a>
 </footer>
 <span id="page-end" aria-hidden="true"></span>
 
@@ -3428,6 +3436,27 @@ async function build() {
     put(new THREE.PlaneGeometry(2, 3), M.white, 43, 1.5, -32.903, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(2, 3), M.white, 46.4, 1.5, -32.903, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(1.4, 0.5), M.white, 44.7, 2.75, -32.903, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(5.4, 3), M.white, 44.7, 1.5, -35.097, { cast: false });
     const ol = new THREE.PointLight(0xffe2bf, 0, 14, 1.6); ol.position.set(cx, 4.6, cz); scene.add(ol); lamps.push(ol);
     for (let z = -28; z >= -40; z -= 2.2) bush(39.5, z, 0.8);
+    /* ── two Secret Service agents in the Entrance Hall, sunglasses on, heads following you ── */
+    {
+      const suit = std({ color: 0x15171c, roughness: 0.75 }), shirt = std({ color: 0xf2f0ea, roughness: 0.8 }), tie = std({ color: 0x0c0d10, roughness: 0.5 }), shoe = std({ color: 0x0a0a0a, roughness: 0.3, metalness: 0.2 });
+      const skin = new THREE.MeshStandardMaterial({ color: 0xc89a7c, roughness: 0.7 }), hair = new THREE.MeshStandardMaterial({ color: 0x241c16, roughness: 0.9 }), glass = new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.08, metalness: 0.6 });
+      const heads = [];
+      [[-0.95, -10.6], [0.95, -10.6]].forEach(([ax, az]) => {
+        [-0.11, 0.11].forEach((dx) => { put(rbox(0.17, 0.86, 0.21, 0.05), suit, ax + dx, 0.47, az); put(rbox(0.15, 0.07, 0.3, 0.03), shoe, ax + dx, 0.035, az + 0.04); });
+        put(rbox(0.52, 0.72, 0.3, 0.1), suit, ax, 1.24, az);
+        put(rbox(0.14, 0.42, 0.02, 0.01), shirt, ax, 1.38, az + 0.152, { cast: false }); put(rbox(0.05, 0.36, 0.02, 0.01), tie, ax, 1.36, az + 0.163, { cast: false });
+        [-1, 1].forEach((sd) => { put(rbox(0.12, 0.62, 0.14, 0.05), suit, ax + sd * 0.31, 1.22, az + 0.04, { rz: sd * 0.06 }); put(new THREE.SphereGeometry(0.05, 12, 8), skin, ax + sd * 0.33, 0.88, az + 0.05, { sy: 1.3 }); });
+        put(rbox(0.3, 0.1, 0.12, 0.04), suit, ax, 0.93, az + 0.15);
+        put(new THREE.CylinderGeometry(0.055, 0.06, 0.1, 12), skin, ax, 1.64, az);
+        const h = new THREE.Group(); h.position.set(ax, 1.76, az); scene.add(h);
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), skin); head.scale.set(0.92, 1.18, 1); h.add(head);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.113, 24, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), hair); cap.position.y = 0.025; h.add(cap);
+        const sg = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.045, 0.03), glass); sg.position.set(0, 0.02, 0.1); h.add(sg);
+        const ear = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.004, 6, 14), new THREE.MeshStandardMaterial({ color: 0xdedede, roughness: 0.4 })); ear.position.set(-0.1, -0.05, 0.0); ear.rotation.y = Math.PI / 2; h.add(ear);
+        heads.push(h);
+      });
+      window.__pwAgents = heads;
+    }
     /* ── the Press Briefing Room, through a door off the West Wing corridor: a podium where visitors issue an executive order ── */
     {
       const bx = 44.7, z0 = -32.9, z1 = -28.4, x0 = 42.3, x1 = 47.1, H = 3.6, zc = (z0 + z1) / 2, D = z1 - z0, W = x1 - x0;
@@ -3865,7 +3894,7 @@ addEventListener("popstate", () => routeAll());
 
 /* station caption */
 const caption = $("#caption"), capTitle = $("#capTitle");
-let capJ = -1, capTO = 0;
+let capJ = -1, capTO = 0, ovalSince = 0;
 const POD = { 1: ["Watch the latest episode", "aRQXtUITtBc"], 2: ["Watch the previous episode", "o6xShvRWhTg"] };
 let podEl = null, podOn = 0;
 function podCap(v) {
@@ -4201,6 +4230,37 @@ function closeArchive(keepPlace) {
   addEventListener("keydown", (e) => { if (e.key === "Escape" && ARCH.open) closeArchive(); });
 }
 
+
+/* ───────────────────────── Secret Service: an earpiece that talks now and then ───────────────────────── */
+const SS = (() => {
+  const el = document.createElement("div"); el.className = "ss"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el);
+  let tT = 0; const said = {};
+  const ok = () => state.introReady && !ARCH.open && !(eoEl && eoEl.classList.contains("open")) && !chooserOpen;
+  const say = (key, html, once = true) => {
+    if (once && said[key]) return; if (!ok()) return; said[key] = Date.now();
+    el.innerHTML = `<span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 14a4 4 0 1 1 8 0v2a3 3 0 0 1-3 3h-1"/><path d="M16 15c2 0 3-1 3-3"/><circle cx="12" cy="10" r="1.2" fill="currentColor"/></svg></span><span class="ss-t"><b>Secret Service</b>${html}</span>`;
+    el.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => el.classList.remove("on"), 4600);
+  };
+  el.addEventListener("click", () => el.classList.remove("on"));
+  /* scrolling through the house too fast */
+  let ly = scrollY, lt = performance.now(), fast = 0, warns = 0;
+  addEventListener("scroll", () => {
+    const now = performance.now(), dt = Math.max(1, now - lt), v = Math.abs(scrollY - ly) / dt; ly = scrollY; lt = now;
+    if (state.page || state.open >= 0) return;
+    fast = v > 3.2 ? fast + 1 : 0;
+    if (fast > 3 && warns < 2 && (!said.fast || Date.now() - said.fast > 45000)) { warns++; said.fast = 0; say("fast", "Eagle is moving too fast. Slow down, sir.", false); fast = 0; }
+  }, { passive: true });
+  /* leaving the page on a computer */
+  document.addEventListener("mouseout", (e) => { if (!e.relatedTarget && e.clientY <= 0 && innerWidth >= 900) say("leave", "Sir, the motorcade isn’t ready yet."); });
+  /* a codename for the night shift */
+  const NAMES = ["Renegade", "Falcon", "Eagle", "Timberwolf", "Lancer", "Searchlight", "Trailblazer", "Sundance", "Hawkeye", "Night Owl"];
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".mode-btn")) return;
+    setTimeout(() => { if (root.dataset.mode !== "dark") return; let n = ""; try { n = localStorage.getItem("pw-codename") || ""; } catch (err) { /* storage off */ } if (!n) { n = NAMES[Math.floor(Math.random() * NAMES.length)]; try { localStorage.setItem("pw-codename", n); } catch (err) { /* storage off */ } } say("code", `Night shift. Your codename is <i>${n}</i>.`); }, 60);
+  });
+  return { say, ok };
+})();
+window.__pwSS = SS;
 /* ───────────────────────── the frame loop ───────────────────────── */
 const ROOMS = [[0, "Entrance Hall"], [0.3402, "East Room"], [0.4574, "Cross Hall"], [0.511, "Green Room"], [0.56, "Blue Room"], [0.636, "Cross Hall"], [0.684, "Red Room"], [0.72, "Cross Hall"], [0.775, "State Dining Room"], [0.869, "The West Colonnade"], [0.921, "Press Briefing Room"], [0.952, "The Oval Office"]];
 const roomAt = (p) => { let n = ""; ROOMS.forEach(([a, name]) => { if (p >= a) n = name; }); return n; };
@@ -4246,6 +4306,7 @@ sub((t, dt) => {
   let act = -1;
   if (inTrack && state.open < 0 && view.k === 0) { PROJECTS.forEach((_, j) => { const k = KF[STATION[j]]; if (p >= k.t - 0.022 && p <= k.t + k.d + 0.003) act = j; }); const kp = KF.findIndex((k) => k.press); if (kp >= 0 && p >= KF[kp].t - 0.008 && p <= KF[kp].t + KF[kp].d + 0.003) act = -3; const ks = KF[KF.length - 1]; if (p >= ks.t - 0.004) act = -2; }
   setCaption(act);
+  { const inOval = inTrack && p >= 0.952 && state.open < 0 && !state.page; const now = performance.now(); if (!inOval) ovalSince = 0; else if (!ovalSince) ovalSince = now; else if (now - ovalSince > 45000) { ovalSince = Infinity; SS.say("oval", 'Sir, you’ve been in the Oval a while. <a href="#contact">Shall we set up a meeting?</a>'); } }
   { const pk = KF.findIndex((k) => k.pod === 1), qk = KF.findIndex((k) => k.pod === 2); let pv = 0; if (inTrack && state.open < 0 && view.k === 0) { if (pk >= 0 && p >= KF[pk].t - 0.006 && p <= KF[pk].t + KF[pk].d + 0.003) pv = 1; else if (qk >= 0 && p >= KF[qk].t - 0.006 && p <= KF[qk].t + KF[qk].d + 0.003) pv = 2; } podCap(pv); }
 
   /* footer */
@@ -4279,6 +4340,7 @@ sub((t, dt) => {
   G.scene.environmentIntensity = lerp(0.65, 0.45, ins);
   G.renderer.toneMappingExposure = lerp(1.0, 0.92, ins);
   G.lamps.forEach((l) => (l.intensity = lerp(18, 30, ins)));
+  if (window.__pwAgents) { const c = G.camera.position; window.__pwAgents.forEach((h) => { const dx = c.x - h.position.x, dz = c.z - h.position.z, near = dx * dx + dz * dz < 260; const tgt = near ? Math.max(-1.1, Math.min(1.1, Math.atan2(dx, dz))) : 0; h.rotation.y += (tgt - h.rotation.y) * 0.06; }); }
   { const pr = window.__pwPress, c = G.camera.position; if (pr) { const inRoom = c.x > pr.x0 && c.x < pr.x1 && c.z > pr.z0 - 0.4 && c.z < pr.z1; const now = performance.now(); if (inRoom && !reduce && now > pr.next) { pr.t0 = now; pr.next = now + 900 + Math.random() * 2600; pr.fl.position.set(pr.x0 + 0.4 + Math.random() * (pr.x1 - pr.x0 - 0.8), 1.5 + Math.random() * 0.6, pr.z0 + 0.3 + Math.random() * 1.2); } const k = inRoom && pr.t0 ? Math.max(0, 1 - (now - pr.t0) / 140) : 0; pr.fl.intensity = 60 * k * k; } }
   if (!reduce) {
     if (window.__pwBust) { const b = window.__pwBust; b.userData.t = (b.userData.t || 0) + dt; b.rotation.y = b.userData.base + Math.sin(b.userData.t * 0.00035) * 0.45; }
