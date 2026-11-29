@@ -397,6 +397,17 @@ footer .gridlines{z-index:2}
 .wx .cta .body{color:rgba(255,255,255,.75)}
 /* programs list */
 .wx .prog{display:grid;gap:0}
+/* Programs: a tab bar that rides along at the top and jumps to each audience */
+.wx .pg-tabs{position:sticky;top:.75rem;z-index:5;display:flex;gap:.25rem;width:max-content;max-width:calc(100% - 2*var(--m));margin:1.5rem auto 0;padding:.3rem;border-radius:999px;
+  background:color-mix(in srgb,var(--pbg) 72%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);border:1px solid var(--pline);box-shadow:0 8px 28px rgba(0,0,0,.1)}
+.wx .pg-tabs button{appearance:none;border:0;background:none;color:var(--pmut);font:inherit;font-size:.9rem;padding:.6rem 1rem;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color .3s,color .3s}
+.wx .pg-tabs button.on{background:var(--pfg);color:var(--pbg)}
+@media(max-width:420px){.wx .pg-tabs button{font-size:.8rem;padding:.55rem .7rem}}
+@media(min-width:900px){.wx .pg-tabs{top:5.25rem}}
+.wx .pg-grp{scroll-margin-top:5rem}
+.wx .pg-k{font-size:1rem;color:var(--pmut);margin:0 0 .75rem}
+.wx .pg-lede{max-width:36rem;margin:1rem 0 0}
+.wx .pg-yanky .prog{margin-top:1rem}
 .wx .prog article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem 1.5rem;padding:2.5rem 0;border-top:1px solid var(--pline)}
 .wx .prog .pn{font-size:1.75rem;line-height:1.15;color:var(--pmut);margin:0}
 .wx .prog .pn b{display:block;font-weight:400;color:var(--pfg)}
@@ -3922,13 +3933,18 @@ const PAGES = {
 ${mq("What we do")}
 <section class="p-hero"><div class="wrap"><div><h1 class="st-xl rv">Your secret power to weaponize creative capital</h1><p class="lede fx">Whether you're deciding what to build, launching a new venture, creating your brand, scaling your company, or leading what's next, Presidents Work provides the programs designed for that stage.</p></div></div></section>
 <figure class="paint fx"><img src="img/paint-direction.jpg" alt="An eagle above a city skyline among green hills" loading="lazy"></figure>
-<section><div class="wrap"><h2 class="disp rv">6 ways to build your brand</h2><div class="prog">
-${progRow(1, "Launch", "launch", "Go from idea to market", "For founders who need to launch something quickly.")}
-${progRow(2, "Boardroom", "boardroom", "Clarify your next move", "Strategic sessions for founders and leadership teams.")}
-${progRow(3, "Formation", "formation", "Turn your idea into a brand that stands out", "Designed to help new brands find their calling, launch with impact, and secure early success. We shape identities, create bold stories, and build the foundation for a brand that leads.")}
-${progRow(4, "Elevation", "elevation", "Expand, reposition, and lead your industry", "For established brands, Presidents propels your growth. We refresh identities, expand into new markets, and position you to own your category and achieve sustainable success.")}
-${progRow(5, "Direction", "direction", "Creative firepower for those who don’t stand still", "Strategy. Sounding board. Senior-level support. Whether it’s campaign work, fractional creative leadership, or go-to-market thinking, we’re in your corner.")}
-${progRow(6, "Enterprise", "enterprise", "Organization-wide brand transformation", "For organizations with multiple brands, divisions, locations or complex growth ahead.")}
+<nav class="pg-tabs" aria-label="Programs by audience"><button type="button" data-to="pg-founders" class="on">Founders</button><button type="button" data-to="pg-leaders">Leadership teams</button><button type="button" data-to="pg-yanky">Work with Yanky</button></nav>
+<section class="pg-grp" id="pg-founders"><div class="wrap"><p class="pg-k fx">For founders</p><h2 class="disp rv">Start it, then build the brand</h2><div class="prog">
+${progRow(1, "Launch", "launch", "Go from idea to market", "A strategic one-page website, built and launched in one week. For founders who need to get to market fast without skipping the thinking.")}
+${progRow(2, "Formation", "formation", "Turn your idea into a brand that stands out", "Strategy, positioning, messaging and visual identity, built together in six weeks. The foundation for a brand that leads.")}
+</div></div></section>
+<section class="pg-grp" id="pg-leaders"><div class="wrap"><p class="pg-k fx">For leadership teams</p><h2 class="disp rv">Lead what comes next</h2><div class="prog">
+${progRow(1, "Elevation", "elevation", "Expand, reposition, and lead your industry", "For established brands that have outgrown their brand. We reposition, refresh the identity and set you up to own your category.")}
+${progRow(2, "Enterprise", "enterprise", "Organization-wide brand transformation", "For organizations with multiple brands, divisions, locations or complex growth ahead.")}
+</div></div></section>
+<section class="pg-grp pg-yanky" id="pg-yanky"><div class="wrap"><p class="pg-k fx">Work with Yanky</p><h2 class="disp rv">Prefer to work with Yanky directly?</h2><p class="body fx pg-lede">Advisory for founders and leadership teams alike, when you need a senior brand partner in the room rather than a full program.</p><div class="prog">
+${progRow(1, "Boardroom", "boardroom", "One focused working session", "Find the real problem, align your team and make the decisions that matter, in a single session.")}
+${progRow(2, "Direction", "direction", "Ongoing senior brand guidance", "Strategy, sounding board and senior-level support alongside your team, without hiring a full-time brand leader.")}
 </div></div></section>
 <section><div class="wrap"><h2 class="disp rv">It starts with a groundbreaking foundation</h2><div class="two"><p class="lbl fx">What we do</p><div><p class="st-l rv">First Impressions matter, so do lasting appearances</p><p class="body fx">We work closely with you to create your story and build your company leading to maximize and cultivate your impact on your audiences.</p><p class="body fx">With a diverse creative background, we work to create brands and experiences, both in the physical and digital world, that transport brands in original &amp; appealing ways, as well as implementation for a vast variety of design categories.</p></div></div></div></section>
 ${quote(...Q.nathan)}
@@ -4046,11 +4062,11 @@ const CHOOSE = {
   founders: { title: "For founders", lede: "Launch the business, build the brand, or reposition what you already have.", items: [
     ["launch", "Launch", "Go from idea to market with a strategic one-page website, launched in one week."],
     ["formation", "Formation", "Turn your idea into a brand that stands out, with strategy and identity in six weeks."],
-    ["elevation", "Elevation", "Your business changed and the brand needs to catch up: expand, reposition, and lead."]] },
+    ["boardroom", "Boardroom", "Work with Yanky directly: one focused session to decide your next move."]] },
   leadership: { title: "For leadership teams", lede: "Strategic brand work for established companies entering their next stage.", items: [
     ["elevation", "Elevation", "Strategic brand transformation for companies entering their next chapter."],
     ["enterprise", "Enterprise", "Organization-wide transformation across brands, divisions or locations."],
-    ["direction", "Direction", "Ongoing senior brand and marketing direction alongside your team."]] },
+    ["direction", "Direction", "Work with Yanky directly: ongoing senior brand guidance alongside your team."]] },
 };
 const chooser = document.createElement("div");
 chooser.className = "chooser"; chooser.id = "chooser"; chooser.setAttribute("aria-hidden", "true");
@@ -4587,6 +4603,19 @@ gl_Position = projectionMatrix * mvPosition;`;
   return { refresh: () => { keys = keysFn(); } };
 }
 
+/* Programs tabs: tap to glide to a section; the tab follows whichever section you are reading */
+function wirePrograms() {
+  const bar = siteMain.querySelector(".pg-tabs"); if (!bar) return;
+  const tabs = [...bar.querySelectorAll("button")], secs = tabs.map((b) => siteMain.querySelector("#" + b.dataset.to));
+  const setOn = (k) => tabs.forEach((b, i) => b.classList.toggle("on", i === k));
+  tabs.forEach((b, k) => b.addEventListener("click", () => { const el = secs[k]; if (!el) return; setOn(k); siteEl.scrollTo({ top: el.getBoundingClientRect().top - siteEl.getBoundingClientRect().top + siteEl.scrollTop - 70, behavior: reduce ? "auto" : "smooth" }); }));
+  const spy = () => { if (!document.body.contains(bar)) { siteEl.removeEventListener("scroll", spy); return; } let k = 0; secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < innerHeight * 0.45) k = i; }); setOn(k); };
+  siteEl.addEventListener("scroll", spy, { passive: true });
+  /* arriving from "For leadership teams" lands on that section */
+  const want = wirePrograms.start; wirePrograms.start = null;
+  if (want) { const k = want === "leadership" ? 1 : want === "yanky" ? 2 : 0; setTimeout(() => tabs[k].click(), 350); }
+}
+
 function wireMethod() {
   const imm = siteMain.querySelector(".mr-imm"); if (!imm) return;
   siteEl.classList.add("mr-immersive");
@@ -4758,6 +4787,7 @@ function openPage(id) {
   wireReveal(siteMain);
   if (id === "contact") wireContact();
   if (id === "method") wireMethod();
+  if (id === "programs") wirePrograms();
   syncFootBg(); resetFoot();
   setTimeout(() => siteMain.querySelector("h1")?.focus?.({ preventScroll: true }), 50);
 }
