@@ -1650,6 +1650,10 @@ html.arch-on,html.arch-on body{overflow:hidden}
 #footer.pull-live .f-below,.site footer.f-page.pull-live .f-below{transition:opacity .6s,translate .6s}
 
 .pw-flash{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 35%,#f3f6ff 70%,#dfe8ff 100%)}
+
+.arch-up{position:fixed;left:50%;top:calc(1.2rem + env(safe-area-inset-top,0px));z-index:4;translate:-50% -.5rem;display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 0;border:0;border-bottom:1px solid rgba(255,235,220,.6);background:none;color:rgba(255,240,225,.92);font:inherit;font-size:.9rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s,translate .6s;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.arch-up svg{width:.95rem;height:.95rem}
+.arch-up.on{opacity:1;translate:-50% 0;pointer-events:auto}
 </style>
 </head>
 <body>
@@ -2498,11 +2502,11 @@ const KF = [
   { t: 0.9138, d: 0.006, pos: [38.5, 2, -34], tgt: [52, 2.3, -34], stop: 1, anchor: "oval-office" },
   /* a turn off the corridor into the Press Briefing Room, then back out to the Oval Office */
   { t: 0.924, d: 0.0, pos: [43.9, 1.8, -34.05], tgt: [44.7, 1.7, -29] },
-  { t: 0.9275, d: 0.0, pos: [44.7, 1.75, -32.7], tgt: [44.7, 1.6, -28.5], flash: 1 },
-  { t: 0.9305, d: 0.0, pos: [120, -38.15, -52.4], tgt: [120, -38.6, -66], flash: 1 },
-  { t: 0.934, d: 0.011, pos: [120, -38.25, -56.2], tgt: [120, -38.75, -68], stop: 1, press: 1, anchor: "press-room" },
-  { t: 0.9465, d: 0.0, pos: [120, -38.2, -53.2], tgt: [120, -38.4, -60], flash: 1 },
-  { t: 0.9495, d: 0.0, pos: [45.0, 1.8, -33.6], tgt: [52, 1.7, -34.4], flash: 1 },
+  { t: 0.9275, d: 0.0, pos: [44.7, 1.75, -31.2], tgt: [45.6, 1.7, -20] },
+  { t: 0.9305, d: 0.0, pos: [46.9, 1.75, -27.0], tgt: [48.8, 1.6, -12] },
+  { t: 0.934, d: 0.011, pos: [48.8, 1.75, -24.6], tgt: [48.8, 1.5, -12.6], stop: 1, press: 1, anchor: "press-room" },
+  { t: 0.9465, d: 0.0, pos: [46.4, 1.75, -27.6], tgt: [44.7, 1.7, -34] },
+  { t: 0.9495, d: 0.0, pos: [44.7, 1.75, -31.0], tgt: [45.2, 1.7, -36] },
   { t: 0.9525, d: 0.0, pos: [46.2, 1.8, -34.0], tgt: [52, 1.7, -34.4] },
   { t: 0.959, d: 0.006, pos: [50.2, 1.9, -30.2], tgt: [52, 1.55, -38.6] },
   { t: 0.969, d: 0.006, pos: [50.6, 1.8, -35.1], tgt: [55.4, 2.55, -37.1], pod: 2 },
@@ -3510,70 +3514,21 @@ async function build() {
       put(new THREE.PlaneGeometry(W, D), M.ceiling, bx, H - 0.01, zc, { rx: Math.PI / 2, cast: false });
       put(new THREE.PlaneGeometry(D, H), wall, x0 + 0.01, H / 2, zc, { ry: Math.PI / 2, cast: false });
       put(new THREE.PlaneGeometry(D, H), wall, x1 - 0.01, H / 2, zc, { ry: -Math.PI / 2, cast: false });
-      put(new THREE.PlaneGeometry(W, H), blue, bx, H / 2, z1 - 0.01, { ry: Math.PI, cast: false });
       put(new THREE.PlaneGeometry(44 - x0, H), wall, (x0 + 44) / 2, H / 2, z0 + 0.004, { cast: false });
       put(new THREE.PlaneGeometry(x1 - 45.4, H), wall, (45.4 + x1) / 2, H / 2, z0 + 0.004, { cast: false });
       put(new THREE.PlaneGeometry(1.4, H - 2.5), wall, bx, (H + 2.5) / 2, z0 + 0.004, { cast: false });
       [[43.92, 44.02], [45.38, 45.48]].forEach(([a, b]) => box(a, b, 0, 2.58, z0 - 0.12, z0 + 0.12, M.white)); box(43.92, 45.48, 2.5, 2.6, z0 - 0.12, z0 + 0.12, M.white);
       box(x0, x1, 0, 0.12, z0 + 0.01, z0 + 0.04, M.white); box(x0 + 0.01, x0 + 0.04, 0, 0.12, z0, z1, M.white); box(x1 - 0.04, x1 - 0.01, 0, 0.12, z0, z1, M.white);
-      /* the backdrop: navy, with the seal and the name */
-      const bd = ctex(1024, 640, (c, w, h) => {
-        const g = c.createRadialGradient(w / 2, h * 0.42, 40, w / 2, h * 0.5, w * 0.62); g.addColorStop(0, "#2c4a86"); g.addColorStop(1, "#15264a"); c.fillStyle = g; c.fillRect(0, 0, w, h);
-        c.strokeStyle = "rgba(233,185,74,.85)"; c.lineWidth = 5; c.beginPath(); c.ellipse(w / 2, h * 0.44, 330, 230, 0, 0, Math.PI * 2); c.stroke();
-        c.lineWidth = 2; c.beginPath(); c.ellipse(w / 2, h * 0.44, 316, 216, 0, 0, Math.PI * 2); c.stroke();
-        if (sealImg) c.drawImage(sealImg, w / 2 - 125, h * 0.44 - 160, 250, 250);
-        c.fillStyle = "#f4ecd8"; c.textAlign = "center"; c.font = "500 40px 'Instrument Sans', system-ui, sans-serif";
-        c.save(); c.letterSpacing = "10px"; c.fillText("PRESIDENTS WORK", w / 2, h * 0.44 + 150); c.font = "400 24px 'Instrument Sans', system-ui, sans-serif"; c.letterSpacing = "8px"; c.fillText("BRIEFING ROOM", w / 2, h * 0.44 + 192); c.restore();
-      });
-      put(new THREE.PlaneGeometry(3.4, 2.125), std({ map: bd, roughness: 0.7 }), bx, 2.05, z1 - 0.02, { ry: Math.PI, cast: false });
-      box(bx - 1.75, bx + 1.75, 0.92, 0.98, z1 - 0.06, z1 - 0.01, M.gold); box(bx - 1.75, bx + 1.75, 3.12, 3.18, z1 - 0.06, z1 - 0.01, M.gold);
-      /* the podium, with the seal on its face and two microphones */
-      const wood = std({ color: 0x5b3a20, roughness: 0.45 }), pz = z1 - 1.05;
-      put(rbox(0.78, 1.12, 0.52, 0.03), wood, bx, 0.56, pz);
-      put(rbox(0.86, 0.05, 0.6, 0.015), wood, bx, 1.14, pz, { rx: -0.12 });
-      box(bx - 0.42, bx + 0.42, 0, 0.06, pz - 0.3, pz + 0.3, wood);
-      put(new THREE.CircleGeometry(0.19, 48), std({ map: sealImg ? new THREE.CanvasTexture((() => { const cv = document.createElement("canvas"); cv.width = cv.height = 256; cv.getContext("2d").drawImage(sealImg, 0, 0, 256, 256); return cv; })()) : null, color: sealImg ? 0xffffff : 0xe9b94a, roughness: 0.5 }), bx, 0.72, pz - 0.265, { ry: Math.PI, cast: false });
-      put(new THREE.TorusGeometry(0.2, 0.012, 8, 48), M.gold, bx, 0.72, pz - 0.27, { cast: false });
-      const mic = std({ color: 0x151515, metalness: 0.5, roughness: 0.4 });
-      [-0.09, 0.09].forEach((dx) => {
-        const g = grp(bx + dx, 1.16, pz - 0.18, 0);
-        put(new THREE.CylinderGeometry(0.007, 0.007, 0.36, 6), mic, 0, 0.13, -0.06, { parent: g, rx: -0.45 - Math.abs(dx), rz: -dx * 2, cast: false });
-        put(new THREE.SphereGeometry(0.028, 12, 8), mic, dx * -0.6, 0.29, -0.15, { parent: g, sx: 0.9, sy: 1.5, sz: 0.9, cast: false });
-      });
-      /* flags either side of the backdrop */
-      const flagT = (us) => ctex(256, 160, (c, w, h) => {
-        if (us) { for (let i = 0; i < 13; i++) { c.fillStyle = i % 2 ? "#f4f1ea" : "#b22234"; c.fillRect(0, (i * h) / 13, w, h / 13 + 1); } c.fillStyle = "#3c3b6e"; c.fillRect(0, 0, w * 0.42, h * 0.54); }
-        else { c.fillStyle = "#1b2a5c"; c.fillRect(0, 0, w, h); c.fillStyle = "#e9b94a"; c.beginPath(); c.arc(w / 2, h / 2, 26, 0, Math.PI * 2); c.fill(); }
-      });
-      [[-1.95, true], [1.95, false]].forEach(([fx, us]) => {
-        const pole = grp(bx + fx, 0, z1 - 0.45, 0);
-        put(new THREE.CylinderGeometry(0.018, 0.02, 2.5, 10), M.gold, 0, 1.25, 0, { parent: pole });
-        put(new THREE.CylinderGeometry(0.14, 0.18, 0.07, 16), M.gold, 0, 0.035, 0, { parent: pole });
-        put(BEAD, M.gold, 0, 2.58, 0, { parent: pole, sx: 0.06, sy: 0.08, sz: 0.06 });
-        const fg = new THREE.PlaneGeometry(0.55, 1.1, 8, 16), fp = fg.attributes.position;
-        for (let i = 0; i < fp.count; i++) { const y = fp.getY(i), x = fp.getX(i); fp.setZ(i, Math.sin(y * 7 + x * 3) * 0.05); fp.setX(i, x * (1 - Math.max(0, -y) * 0.25)); }
-        fg.computeVertexNormals();
-        put(fg, std({ map: flagT(us), roughness: 0.85, side: THREE.DoubleSide }), fx > 0 ? -0.29 : 0.29, 1.78, 0.02, { parent: pole, ry: Math.PI + (fx > 0 ? -0.35 : 0.35) });
-      });
-      /* press seats either side of the aisle */
-      const seat = std({ color: 0x24325a, roughness: 0.9 }), leg = std({ color: 0x2a2a2a, metalness: 0.5, roughness: 0.4 });
-      [-31.95, -31.15].forEach((sz) => [42.75, 43.35, 46.05, 46.65].forEach((sx) => {
-        const g = grp(sx, 0, sz, 0);
-        put(rbox(0.46, 0.08, 0.44, 0.03), seat, 0, 0.46, 0, { parent: g });
-        put(rbox(0.46, 0.46, 0.07, 0.03), seat, 0, 0.74, -0.2, { parent: g });
-        [[-0.19, -0.17], [0.19, -0.17], [-0.19, 0.17], [0.19, 0.17]].forEach(([a, b]) => put(new THREE.CylinderGeometry(0.012, 0.012, 0.44, 6), leg, a, 0.22, b, { parent: g, cast: false }));
-      }));
+      void blue; void zc;
       /* recessed lights in the ceiling */
       const glow = new THREE.MeshBasicMaterial({ color: 0xfff1d6, toneMapped: false });
       [[43.5, -31.6], [45.9, -31.6], [43.5, -29.6], [45.9, -29.6]].forEach(([x, z]) => put(new THREE.CircleGeometry(0.09, 20), glow, x, H - 0.02, z, { rx: Math.PI / 2, cast: false }));
       const pl = new THREE.PointLight(0xfff0d8, 0, 9, 1.6); pl.position.set(bx, H - 0.4, zc + 0.4); scene.add(pl); lamps.push(pl);
-      /* press cameras going off now and then while you stand at the podium */
-      const fl = new THREE.PointLight(0xffffff, 0, 7, 1.8); fl.position.set(bx, 1.9, z0 + 0.5); scene.add(fl);
-      void fl;
     }
     /* ── the full-size Press Briefing Room: the door off the corridor opens into it in a burst of camera flashes ── */
     {
-      const cx = 120, cz = -60, y0 = -40, W = 13, D = 17, H = 5.2, zN = cz - D / 2, zS = cz + D / 2;
+      const cx = 48.8, cz = -19.9, y0 = 0, W = 13, D = 17, H = 5.2, zN = cz - D / 2, zS = cz + D / 2;
+      const S0 = S.children.length, SC0 = scene.children.length; /* everything added below is turned 180° about the room's centre at the end */
       const navy = std({ color: 0x15306a, roughness: 0.85 }), wallM = std({ color: 0xc9d3de, roughness: 0.9 }), white = std({ color: 0xf2f2ee, roughness: 0.6 });
       const starCarpet = std({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = "#1b2a52"; c.fillRect(0, 0, w, h); const r = mulberry(17); c.fillStyle = "rgba(233,190,90,.55)"; for (let i = 0; i < 14; i++) { const x = r() * w, y = r() * h, R = 5; c.beginPath(); for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2 - Math.PI / 2, rr = k % 2 ? R * 0.45 : R; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.fill(); } for (let i = 0; i < 2200; i++) { c.fillStyle = `rgba(255,255,255,${r() * 0.04})`; c.fillRect(r() * w, r() * h, 2, 2); } }, { repeat: [8, 10] }), roughness: 1 });
       put(new THREE.PlaneGeometry(W, D), starCarpet, cx, y0 + 0.005, cz, { rx: -Math.PI / 2, cast: false });
@@ -3594,7 +3549,8 @@ async function build() {
         });
         box(cx + sd * (W / 2 - 0.05) - 0.03, cx + sd * (W / 2 - 0.05) + 0.03, y0, y0 + 0.25, zN, zS, white);
       });
-      put(new THREE.PlaneGeometry(W, H), wallM, cx, y0 + H / 2, zS, { ry: Math.PI, cast: false });
+      /* the entrance wall, open where the vestibule from the corridor comes in (x 42.3–47.1 once turned) */
+      { const gx0 = 2 * cx - 47.1, gx1 = 2 * cx - 42.3; put(new THREE.PlaneGeometry(gx0 - (cx - W / 2), H), wallM, (cx - W / 2 + gx0) / 2, y0 + H / 2, zS, { ry: Math.PI, cast: false }); put(new THREE.PlaneGeometry(gx1 - gx0, H - 3.6), wallM, (gx0 + gx1) / 2, y0 + 3.6 + (H - 3.6) / 2, zS, { ry: Math.PI, cast: false }); }
       /* the stage: navy drapes, two fluted columns, a glowing blue centre panel with the seal */
       box(cx - W / 2, cx + W / 2, y0, y0 + 0.28, zN, zN + 3.4, std({ color: 0x1b2a52, roughness: 0.95 }));
       const drape = std({ map: ctex(512, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, 0); for (let i = 0; i <= 16; i++) g.addColorStop(i / 16, i % 2 ? "#0f2a66" : "#1c3d86"); c.fillStyle = g; c.fillRect(0, 0, w, h); }, { repeat: [3, 1] }), roughness: 0.9 });
@@ -3627,7 +3583,7 @@ async function build() {
         put(rbox(0.56, 0.1, 0.5, 0.03), cush, 0, 0.46, 0, { parent: g }); put(rbox(0.08, 0.5, 0.5, 0.02), std({ color: 0x3a3d44, roughness: 0.6 }), 0.33, 0.3, 0, { parent: g }); } }); }
       /* details: TV cameras on tripods at the back, framed photos and a clock on the walls, seal plaques by the doors */
       const camM = std({ color: 0x1b1c20, roughness: 0.45, metalness: 0.3 }), lensM = std({ color: 0x0a0a0c, roughness: 0.1, metalness: 0.6 }), legM = std({ color: 0x2b2c30, metalness: 0.6, roughness: 0.4 });
-      [-3.6, -1.2, 1.2, 3.6].forEach((dx, i) => { const g = grp(cx + dx, y0, zS - 1.1, Math.PI + (dx < 0 ? 0.12 : -0.12));
+      [-3.6, -1.2].forEach((dx, i) => { const g = grp(cx + dx, y0, zS - 1.6, Math.PI + (dx < 0 ? 0.12 : -0.12));
         [0, 2.1, 4.2].forEach((a) => put(new THREE.CylinderGeometry(0.015, 0.015, 1.55, 6), legM, Math.sin(a) * 0.28, 0.72, Math.cos(a) * 0.28, { parent: g, rz: -Math.sin(a) * 0.36, rx: Math.cos(a) * 0.36, cast: false }));
         put(rbox(0.26, 0.26, 0.55, 0.03), camM, 0, 1.62, 0, { parent: g }); put(new THREE.CylinderGeometry(0.075, 0.09, 0.22, 16), lensM, 0, 1.62, 0.36, { parent: g, rx: Math.PI / 2 }); put(rbox(0.16, 0.12, 0.02, 0.01), std({ color: 0x1a2a3a, emissive: 0x2a5a8a, emissiveIntensity: 0.6 }), 0, 1.66, -0.29, { parent: g, cast: false });
         if (i % 2) put(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2a2a }), 0.1, 1.77, 0.2, { parent: g, cast: false }); });
@@ -3641,7 +3597,11 @@ async function build() {
       [[-3, zS - 3], [3, zS - 3], [-3, cz], [3, cz], [0, zN + 4]].forEach(([dx, z]) => { const l = new THREE.PointLight(0xfff6ea, 0, 12, 1.4); l.position.set(cx + dx, y0 + H - 0.6, z); scene.add(l); lamps.push(l); });
       const bl = new THREE.PointLight(0x6fc3ff, 0, 7, 1.6); bl.position.set(cx, y0 + 2.4, zN + 0.8); scene.add(bl); lamps.push(bl);
       const fl = new THREE.PointLight(0xffffff, 0, 9, 1.8); fl.position.set(cx, y0 + 1.9, zS - 1); scene.add(fl);
-      window.__pwPress = { fl, x0: cx - W / 2, x1: cx + W / 2, z0: zN, z1: zS, y0, next: 0, cx, zN, zS };
+      /* turn the room around its centre so the stage is at the far (north) end */
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI);
+      const turn = (o) => { o.position.set(2 * cx - o.position.x, o.position.y, 2 * cz - o.position.z); o.quaternion.premultiply(q); };
+      S.children.slice(S0).forEach(turn); scene.children.slice(SC0).forEach((o) => { if (o !== S) turn(o); });
+      window.__pwPress = { fl, x0: cx - W / 2, x1: cx + W / 2, z0: zN, z1: zS, y0, next: 0, fz0: zN + 1, fz1: zN + 9 };
     }
     /* a portrait bust on a marble plinth at the back of the room, slowly turning */
     {
@@ -4208,6 +4168,7 @@ function buildArchive() {
   el.innerHTML = `<div class="arch-drop" aria-hidden="true"></div><div class="arch-gl"></div>
   <h2 class="arch-intro"><span>For your</span><span>eyes only</span></h2>
   <p class="arch-hint">Pick up the phone</p>
+  <button class="arch-up" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Back to the surface</button>
   <div class="arch-dial" hidden><div class="ad-back" data-dx></div><div class="ad-card" role="dialog" aria-label="The red phone"><button class="ad-x" type="button" data-dx aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><p class="arch-k">The Situation Room</p><h3>A direct line to Yanky</h3><div class="ad-wheel" aria-hidden="true"><div class="ad-rot">${"1234567890".split("").map((n, i) => `<span style="--a:${-60 - i * 28}deg"><b>${n}</b></span>`).join("")}</div><i class="ad-hub"></i><i class="ad-stop"></i></div><a class="ad-go" href="tel:${ARCH_PHONE}">Dial</a></div></div>
   <div class="arch-scroll"></div>`;
   document.body.appendChild(el);
@@ -4395,7 +4356,9 @@ function buildArchive() {
     phoneGlow.material.opacity = p > 0.97 ? 0.35 + Math.sin(t * 0.004) * 0.25 : 0;
   };
   const near = []; const sortLamps = () => { near.length = 0; lamps.forEach((l) => { const d = l.g.position.distanceToSquared(cam.position); near.push([d, l]); }); near.sort((a, b) => a[0] - b[0]); };
-  const intro = el.querySelector(".arch-intro"), hint = el.querySelector(".arch-hint");
+  const intro = el.querySelector(".arch-intro"), hint = el.querySelector(".arch-hint"), upBtn = el.querySelector(".arch-up");
+  /* back up to where they came down: the footer of the home page */
+  upBtn.addEventListener("click", (e) => { e.stopPropagation(); closeArchive(true); requestAnimationFrame(() => { const y = document.documentElement.scrollHeight; if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); }); });
   const tick = (t) => {
     if (!ARCH.open) return;
     const max = el.scrollHeight - el.clientHeight, p = max > 0 ? el.scrollTop / max : 0;
@@ -4406,7 +4369,7 @@ function buildArchive() {
     dust.rotation.y = Math.sin((t || 0) * 0.00005) * 0.01; dust.position.y = Math.sin((t || 0) * 0.0004) * 0.05;
     shafts.forEach((g, i) => (g.children.forEach((m) => (m.material.opacity = 0.45 + Math.sin((t || 0) * 0.001 + i) * 0.15))));
     intro.style.opacity = String(Math.max(0, 1 - cur / 0.045)); intro.style.transform = `translateY(${-cur * 900}px)`;
-    hint.classList.toggle("on", cur > 0.975);
+    hint.classList.toggle("on", cur > 0.975); upBtn.classList.toggle("on", cur > 0.975);
     const R2 = G.renderer; R2.toneMappingExposure = 1.05 + 0.45 * Math.max(0, (cur - 0.9) / 0.1); R2.render(S, cam);
     requestAnimationFrame(tick);
   };
@@ -4571,7 +4534,7 @@ sub((t, dt) => {
 
   /* station caption */
   let act = -1;
-  if (inTrack && state.open < 0 && view.k === 0) { PROJECTS.forEach((P, j) => { const k = KF[STATION[j]], lead = P.id === "x-brandorder" || P.id === "x-book" ? 0.036 : 0.022; if (p >= k.t - lead && p <= k.t + k.d + 0.003) act = j; }); const kp = KF.findIndex((k) => k.press); if (kp >= 0 && p >= KF[kp].t - 0.008 && p <= KF[kp].t + KF[kp].d + 0.003) act = -3; const ks = KF[KF.length - 1]; if (p >= ks.t - 0.004) act = -2; }
+  if (inTrack && state.open < 0 && view.k === 0) { let atStop = -1, soon = -1, soonD = 1; PROJECTS.forEach((P, j) => { const k = KF[STATION[j]], lead = P.id === "x-brandorder" || P.id === "x-book" ? 0.036 : 0.022; if (p >= k.t - 0.004 && p <= k.t + k.d + 0.003) atStop = j; else if (p < k.t && p >= k.t - lead && k.t - p < soonD) { soonD = k.t - p; soon = j; } }); act = atStop >= 0 ? atStop : soon; const kp = KF.findIndex((k) => k.press); if (kp >= 0 && p >= KF[kp].t - 0.008 && p <= KF[kp].t + KF[kp].d + 0.003) act = -3; const ks = KF[KF.length - 1]; if (p >= ks.t - 0.004) act = -2; }
   setCaption(act);
   { const FK = KF.filter((k) => k.flash); let f = 0; for (let i = 0; i + 1 < FK.length; i += 2) { const a = FK[i].t, b = FK[i + 1].t; if (p >= a && p <= b) f = 1; else f = Math.max(f, 1 - Math.min(Math.abs(p - a), Math.abs(p - b)) / 0.0025); } if (!flashEl) { flashEl = document.createElement("div"); flashEl.className = "pw-flash"; document.body.appendChild(flashEl); } const v = inTrack && state.open < 0 ? Math.max(0, f) : 0; if (Math.abs(v - (flashEl._v || 0)) > 0.01) { flashEl._v = v; flashEl.style.opacity = v.toFixed(3); } }
   { const inOval = inTrack && p >= 0.952 && state.open < 0 && !state.page; const now = performance.now(); if (!inOval) ovalSince = 0; else if (!ovalSince) ovalSince = now; else if (now - ovalSince > 45000) { ovalSince = Infinity; SS.say("oval", 'Sir, you’ve been in the Oval a while. <a href="#contact">Shall we set up a meeting?</a>'); } }
@@ -4618,7 +4581,7 @@ sub((t, dt) => {
   G.lamps.forEach((l) => (l.intensity = lerp(18, 30, ins) * (1 + 0.45 * nk) * (1 - 0.92 * lateOval)));
   if (window.__pwDesk) { const d = window.__pwDesk; d.dl.intensity = 2 + 14 * Math.max(nk * 0.4, lateOval); d.shadeM.emissiveIntensity = 0.2 + 1.4 * Math.max(nk * 0.5, lateOval); }
   if (window.__pwAgents) { const c = G.camera.position; window.__pwAgents.forEach((h) => { const dx = c.x - h.position.x, dz = c.z - h.position.z, near = dx * dx + dz * dz < 260; const tgt = near ? Math.max(-1.1, Math.min(1.1, Math.atan2(dx, dz))) : 0; h.rotation.y += (tgt - h.rotation.y) * 0.06; }); }
-  { const pr = window.__pwPress, c = G.camera.position; if (pr) { const inRoom = c.x > pr.x0 && c.x < pr.x1 && c.z > pr.z0 && c.z < pr.z1 && c.y < (pr.y0 || 0) + 6; const now = performance.now(); if (inRoom && !reduce && now > pr.next) { pr.t0 = now; pr.next = now + 900 + Math.random() * 2600; pr.fl.position.set(pr.x0 + 1 + Math.random() * (pr.x1 - pr.x0 - 2), (pr.y0 || 0) + 1.5 + Math.random() * 0.8, pr.z1 - 1 - Math.random() * 6); } const k = inRoom && pr.t0 ? Math.max(0, 1 - (now - pr.t0) / 140) : 0; pr.fl.intensity = 60 * k * k; } }
+  { const pr = window.__pwPress, c = G.camera.position; if (pr) { const inRoom = c.x > pr.x0 && c.x < pr.x1 && c.z > pr.z0 - 4 && c.z < pr.z1; const now = performance.now(); if (inRoom && !reduce && now > pr.next) { pr.t0 = now; pr.next = now + 900 + Math.random() * 2600; pr.fl.position.set(pr.x0 + 1 + Math.random() * (pr.x1 - pr.x0 - 2), (pr.y0 || 0) + 1.5 + Math.random() * 0.8, pr.fz0 + Math.random() * (pr.fz1 - pr.fz0)); } const k = inRoom && pr.t0 ? Math.max(0, 1 - (now - pr.t0) / 140) : 0; pr.fl.intensity = 60 * k * k; } }
   if (!reduce) {
     if (window.__pwBust) { const b = window.__pwBust; b.userData.t = (b.userData.t || 0) + dt; b.rotation.y = b.userData.base + Math.sin(b.userData.t * 0.00035) * 0.45; }
     G.EX.forEach((e) => { if (e.spin) { e.spin.rotation.y += dt * 0.00034; if (e.clouds) e.clouds.rotation.y += dt * 0.00046; } });
