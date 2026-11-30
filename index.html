@@ -1647,6 +1647,8 @@ html.arch-on,html.arch-on body{overflow:hidden}
 
 #footer .f-below,.site footer.f-page .f-below{transition:opacity .6s,translate .6s,transform .55s cubic-bezier(.2,1.3,.4,1)}
 #footer.pull-live .f-below,.site footer.f-page.pull-live .f-below{transition:opacity .6s,translate .6s}
+
+.pw-flash{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 45%,#fff 0,#fff 35%,#f3f6ff 70%,#dfe8ff 100%)}
 </style>
 </head>
 <body>
@@ -2492,9 +2494,13 @@ const KF = [
   { t: 0.8922, d: 0.0, pos: [36, 8, -21], tgt: [48, 2.5, -34] },
   { t: 0.9138, d: 0.006, pos: [38.5, 2, -34], tgt: [52, 2.3, -34], stop: 1, anchor: "oval-office" },
   /* a turn off the corridor into the Press Briefing Room, then back out to the Oval Office */
-  { t: 0.926, d: 0.0, pos: [43.9, 1.8, -34.05], tgt: [44.7, 1.7, -29] },
-  { t: 0.933, d: 0.011, pos: [44.7, 1.72, -32.45], tgt: [44.7, 1.5, -29.2], stop: 1, press: 1, anchor: "press-room" },
-  { t: 0.951, d: 0.0, pos: [45.6, 1.8, -34.0], tgt: [52, 1.7, -34.4] },
+  { t: 0.924, d: 0.0, pos: [43.9, 1.8, -34.05], tgt: [44.7, 1.7, -29] },
+  { t: 0.9275, d: 0.0, pos: [44.7, 1.75, -32.7], tgt: [44.7, 1.6, -28.5], flash: 1 },
+  { t: 0.9305, d: 0.0, pos: [120, -38.15, -52.4], tgt: [120, -38.6, -66], flash: 1 },
+  { t: 0.934, d: 0.011, pos: [120, -38.25, -56.2], tgt: [120, -38.75, -68], stop: 1, press: 1, anchor: "press-room" },
+  { t: 0.9465, d: 0.0, pos: [120, -38.2, -53.2], tgt: [120, -38.4, -60], flash: 1 },
+  { t: 0.9495, d: 0.0, pos: [45.0, 1.8, -33.6], tgt: [52, 1.7, -34.4], flash: 1 },
+  { t: 0.9525, d: 0.0, pos: [46.2, 1.8, -34.0], tgt: [52, 1.7, -34.4] },
   { t: 0.959, d: 0.006, pos: [50.2, 1.9, -30.2], tgt: [52, 1.55, -38.6] },
   { t: 0.969, d: 0.006, pos: [50.6, 1.8, -35.1], tgt: [55.4, 2.55, -37.1], pod: 2 },
   { t: 0.979, d: 0.006, pos: [50.6, 1.8, -32.9], tgt: [55.4, 2.55, -30.9], pod: 1 },
@@ -3560,7 +3566,79 @@ async function build() {
       const pl = new THREE.PointLight(0xfff0d8, 0, 9, 1.6); pl.position.set(bx, H - 0.4, zc + 0.4); scene.add(pl); lamps.push(pl);
       /* press cameras going off now and then while you stand at the podium */
       const fl = new THREE.PointLight(0xffffff, 0, 7, 1.8); fl.position.set(bx, 1.9, z0 + 0.5); scene.add(fl);
-      window.__pwPress = { fl, x0, x1, z0, z1, next: 0 };
+      void fl;
+    }
+    /* ── the full-size Press Briefing Room: the door off the corridor opens into it in a burst of camera flashes ── */
+    {
+      const cx = 120, cz = -60, y0 = -40, W = 13, D = 17, H = 5.2, zN = cz - D / 2, zS = cz + D / 2;
+      const navy = std({ color: 0x15306a, roughness: 0.85 }), wallM = std({ color: 0xc9d3de, roughness: 0.9 }), white = std({ color: 0xf2f2ee, roughness: 0.6 });
+      const starCarpet = std({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = "#1b2a52"; c.fillRect(0, 0, w, h); const r = mulberry(17); c.fillStyle = "rgba(233,190,90,.55)"; for (let i = 0; i < 14; i++) { const x = r() * w, y = r() * h, R = 5; c.beginPath(); for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2 - Math.PI / 2, rr = k % 2 ? R * 0.45 : R; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.fill(); } for (let i = 0; i < 2200; i++) { c.fillStyle = `rgba(255,255,255,${r() * 0.04})`; c.fillRect(r() * w, r() * h, 2, 2); } }, { repeat: [8, 10] }), roughness: 1 });
+      put(new THREE.PlaneGeometry(W, D), starCarpet, cx, y0 + 0.005, cz, { rx: -Math.PI / 2, cast: false });
+      /* ceiling: a grid of glowing panels between beams */
+      put(new THREE.PlaneGeometry(W, D), std({ color: 0xdfe4ea, roughness: 0.9 }), cx, y0 + H, cz, { rx: Math.PI / 2, cast: false });
+      const panelM = new THREE.MeshBasicMaterial({ color: 0xf4f7ff, toneMapped: false });
+      for (let i = -2; i <= 2; i++) for (let j = 0; j < 6; j++) put(new THREE.PlaneGeometry(1.1, 0.7), panelM, cx + i * 2.3, y0 + H - 0.02, zS - 1.8 - j * 2.4, { rx: Math.PI / 2, cast: false });
+      for (let j = 0; j < 7; j++) box(cx - W / 2, cx + W / 2, y0 + H - 0.35, y0 + H, zS - 0.6 - j * 2.4, zS - 0.4 - j * 2.4, white, { cast: false });
+      /* side walls with arched white doors, back wall */
+      [-1, 1].forEach((sd) => {
+        put(new THREE.PlaneGeometry(D, H), wallM, cx + sd * W / 2, y0 + H / 2, cz, { ry: -sd * Math.PI / 2, cast: false });
+        [cz + 4.5, cz - 1.5].forEach((dz) => {
+          const g = grp(cx + sd * (W / 2 - 0.02), y0, dz, -sd * Math.PI / 2);
+          lbox(g, -0.75, 0.75, 0, 2.6, 0, 0.04, white); put(new THREE.TorusGeometry(0.85, 0.08, 8, 24, Math.PI), white, 0, 2.6, 0.05, { parent: g, cast: false });
+          put(new THREE.CircleGeometry(0.75, 24, 0, Math.PI), std({ color: 0xe9eef3, roughness: 0.4 }), 0, 2.6, 0.045, { parent: g, cast: false });
+          [-0.36, 0.36].forEach((x) => lbox(g, x - 0.34, x + 0.34, 0.05, 2.5, 0.05, 0.08, std({ color: 0xf7f7f4, roughness: 0.5 }))); lbox(g, -0.02, 0.02, 0.05, 2.5, 0.08, 0.1, navy);
+          [-0.08, 0.08].forEach((x) => lbox(g, x - 0.015, x + 0.015, 1.0, 1.4, 0.09, 0.12, std({ color: 0x333333, metalness: 0.6 })));
+        });
+        box(cx + sd * (W / 2 - 0.05) - 0.03, cx + sd * (W / 2 - 0.05) + 0.03, y0, y0 + 0.25, zN, zS, white);
+      });
+      put(new THREE.PlaneGeometry(W, H), wallM, cx, y0 + H / 2, zS, { ry: Math.PI, cast: false });
+      /* the stage: navy drapes, two fluted columns, a glowing blue centre panel with the seal */
+      box(cx - W / 2, cx + W / 2, y0, y0 + 0.28, zN, zN + 3.4, std({ color: 0x1b2a52, roughness: 0.95 }));
+      const drape = std({ map: ctex(512, 256, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, 0); for (let i = 0; i <= 16; i++) g.addColorStop(i / 16, i % 2 ? "#0f2a66" : "#1c3d86"); c.fillStyle = g; c.fillRect(0, 0, w, h); }, { repeat: [3, 1] }), roughness: 0.9 });
+      put(new THREE.PlaneGeometry(W, H), drape, cx, y0 + H / 2, zN + 0.01, { cast: false });
+      const glow = new THREE.MeshBasicMaterial({ toneMapped: false, map: ctex(512, 640, (c, w, h) => {
+        const g = c.createRadialGradient(w / 2, h * 0.55, 20, w / 2, h * 0.5, h * 0.75); g.addColorStop(0, "#d7f3ff"); g.addColorStop(0.45, "#6fc3ea"); g.addColorStop(1, "#1d6fae"); c.fillStyle = g; c.fillRect(0, 0, w, h);
+        c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 3; [70, w - 70].forEach((x) => { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); for (let y = 30; y < h; y += 70) { c.strokeRect(x - 20, y, 40, 44); } });
+        c.save(); c.translate(w / 2, h * 0.2); c.fillStyle = "#1b5f9a"; c.beginPath(); c.ellipse(0, 0, 150, 95, 0, 0, Math.PI * 2); c.fill(); c.strokeStyle = "#e9f6ff"; c.lineWidth = 5; c.stroke();
+        if (sealImg) c.drawImage(sealImg, -52, -84, 104, 104);
+        c.fillStyle = "#eaf6ff"; c.textAlign = "center"; c.font = "600 26px 'Instrument Sans', system-ui, sans-serif"; c.letterSpacing = "4px"; c.fillText("PRESIDENTS WORK", 0, 50); c.font = "500 15px 'Instrument Sans', system-ui, sans-serif"; c.fillText("BRIEFING ROOM", 0, 74); c.restore();
+      }) });
+      put(new THREE.PlaneGeometry(3.4, 4.25), glow, cx, y0 + 0.28 + 2.12, zN + 0.03, { cast: false });
+      [-3.0, 3.0].forEach((dx) => { put(new THREE.CylinderGeometry(0.26, 0.28, H - 0.6, 32), std({ color: 0xf6f4ee, roughness: 0.5 }), cx + dx, y0 + 0.28 + (H - 0.6) / 2, zN + 0.5); put(new THREE.CylinderGeometry(0.36, 0.36, 0.2, 32), white, cx + dx, y0 + 0.38, zN + 0.5); put(new THREE.BoxGeometry(0.7, 0.18, 0.7), white, cx + dx, y0 + H - 0.4, zN + 0.5); });
+      /* the podium: a dark angled top on a splayed walnut pedestal, two mics */
+      const walnut = std({ color: 0x7a4422, roughness: 0.45 }), dark = std({ color: 0x1d2433, roughness: 0.5 }), pz = zN + 1.6, sy = y0 + 0.28;
+      [-1, 1].forEach((sd) => { const g = grp(cx + sd * 0.14, sy, pz, 0); put(new THREE.BoxGeometry(0.22, 1.0, 0.36), walnut, 0, 0.5, 0, { parent: g, rz: sd * 0.1 }); });
+      put(new THREE.BoxGeometry(0.7, 0.05, 0.5), walnut, cx, sy + 0.03, pz);
+      put(new THREE.BoxGeometry(1.0, 0.32, 0.62), dark, cx, sy + 1.12, pz, { rx: -0.1 });
+      put(new THREE.BoxGeometry(1.04, 0.04, 0.66), std({ color: 0x5a3820, roughness: 0.4 }), cx, sy + 1.29, pz + 0.01, { rx: -0.1 });
+      [-0.16, 0.16].forEach((dx) => { put(new THREE.CylinderGeometry(0.006, 0.006, 0.42, 6), dark, cx + dx, sy + 1.48, pz + 0.12, { rx: -0.35, rz: -dx * 1.5, cast: false }); put(new THREE.SphereGeometry(0.022, 10, 8), dark, cx + dx * 1.25, sy + 1.68, pz + 0.04, { sy: 1.6, cast: false }); });
+      /* flag on the left of the stage, a cream armchair on the right */
+      { const pole = grp(cx - 2.2, sy, zN + 1.0, 0); put(new THREE.CylinderGeometry(0.022, 0.024, 2.9, 10), M.gold, 0, 1.45, 0, { parent: pole }); put(BEAD, M.gold, 0, 3.0, 0, { parent: pole, sx: 0.07, sy: 0.1, sz: 0.07 });
+        const fg = new THREE.PlaneGeometry(0.75, 1.45, 8, 16), fp = fg.attributes.position; for (let i = 0; i < fp.count; i++) { const y = fp.getY(i), x = fp.getX(i); fp.setZ(i, Math.sin(y * 7 + x * 3) * 0.06); fp.setX(i, x * (1 - Math.max(0, -y) * 0.22)); } fg.computeVertexNormals();
+        put(fg, std({ map: ctex(256, 160, (c, w, h) => { for (let i = 0; i < 13; i++) { c.fillStyle = i % 2 ? "#f4f1ea" : "#b22234"; c.fillRect(0, (i * h) / 13, w, h / 13 + 1); } c.fillStyle = "#3c3b6e"; c.fillRect(0, 0, w * 0.42, h * 0.54); }), roughness: 0.85, side: THREE.DoubleSide }), 0.38, 2.1, 0.02, { parent: pole, ry: -0.3 }); }
+      { const g = grp(cx + 3.9, sy, zN + 1.4, -0.3), cream = std({ color: 0xd9cbb2, roughness: 0.8 }), mah = std({ color: 0x3a1612, roughness: 0.4 }); put(rbox(0.72, 0.16, 0.66, 0.04), cream, 0, 0.5, 0, { parent: g }); put(rbox(0.72, 0.7, 0.12, 0.05), cream, 0, 0.92, -0.3, { parent: g }); [-0.38, 0.38].forEach((x) => { put(rbox(0.06, 0.06, 0.6, 0.02), mah, x, 0.7, 0, { parent: g }); [-0.25, 0.25].forEach((z) => put(new THREE.CylinderGeometry(0.02, 0.018, 0.45, 8), mah, x, 0.22, z, { parent: g })); }); }
+      /* seven rows of press seats: walnut backs, striped grey headrests, a centre aisle */
+      const seatWood = std({ color: 0x5a2f18, roughness: 0.45 }), stripe = std({ map: ctex(128, 64, (c, w, h) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? "#5d6068" : "#8a8d94"; c.fillRect((i * w) / 8, 0, w / 8 + 1, h); } }), roughness: 0.8 }), cush = std({ color: 0x2c3e6a, roughness: 0.9 });
+      for (let r = 0; r < 7; r++) { const z = zN + 5.2 + r * 1.3; [-1, 1].forEach((sd) => { for (let k = 0; k < 4; k++) { const x = cx + sd * (0.95 + k * 0.72), g = grp(x, y0, z, 0);
+        put(rbox(0.62, 0.84, 0.08, 0.02), seatWood, 0, 0.88, 0.26, { parent: g }); put(new THREE.PlaneGeometry(0.3, 0.26), stripe, 0, 1.12, 0.305, { parent: g, cast: false });
+        put(rbox(0.56, 0.1, 0.5, 0.03), cush, 0, 0.46, 0, { parent: g }); put(rbox(0.08, 0.5, 0.5, 0.02), std({ color: 0x3a3d44, roughness: 0.6 }), 0.33, 0.3, 0, { parent: g }); } }); }
+      /* details: TV cameras on tripods at the back, framed photos and a clock on the walls, seal plaques by the doors */
+      const camM = std({ color: 0x1b1c20, roughness: 0.45, metalness: 0.3 }), lensM = std({ color: 0x0a0a0c, roughness: 0.1, metalness: 0.6 }), legM = std({ color: 0x2b2c30, metalness: 0.6, roughness: 0.4 });
+      [-3.6, -1.2, 1.2, 3.6].forEach((dx, i) => { const g = grp(cx + dx, y0, zS - 1.1, Math.PI + (dx < 0 ? 0.12 : -0.12));
+        [0, 2.1, 4.2].forEach((a) => put(new THREE.CylinderGeometry(0.015, 0.015, 1.55, 6), legM, Math.sin(a) * 0.28, 0.72, Math.cos(a) * 0.28, { parent: g, rz: -Math.sin(a) * 0.36, rx: Math.cos(a) * 0.36, cast: false }));
+        put(rbox(0.26, 0.26, 0.55, 0.03), camM, 0, 1.62, 0, { parent: g }); put(new THREE.CylinderGeometry(0.075, 0.09, 0.22, 16), lensM, 0, 1.62, 0.36, { parent: g, rx: Math.PI / 2 }); put(rbox(0.16, 0.12, 0.02, 0.01), std({ color: 0x1a2a3a, emissive: 0x2a5a8a, emissiveIntensity: 0.6 }), 0, 1.66, -0.29, { parent: g, cast: false });
+        if (i % 2) put(new THREE.SphereGeometry(0.02, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2a2a }), 0.1, 1.77, 0.2, { parent: g, cast: false }); });
+      const photoT = (k) => ctex(256, 192, (c, w, h) => { const r = mulberry(40 + k); const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, ["#3b4b63", "#55483a", "#2f4a3f", "#4a3f55"][k % 4]); g.addColorStop(1, "#1a1d24"); c.fillStyle = g; c.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) { c.fillStyle = `rgba(255,255,255,${0.05 + r() * 0.12})`; c.beginPath(); c.arc(r() * w, h * (0.4 + r() * 0.4), 14 + r() * 26, 0, Math.PI * 2); c.fill(); } });
+      [-1, 1].forEach((sd) => [cz + 1.5, cz - 4.5, cz + 7].forEach((z, k) => { const g = grp(cx + sd * (W / 2 - 0.03), y0 + 1.85, z, -sd * Math.PI / 2); lbox(g, -0.62, 0.62, -0.47, 0.47, 0, 0.04, std({ color: 0x1b1b1d, roughness: 0.4 })); put(new THREE.PlaneGeometry(1.1, 0.82), std({ map: photoT(k + (sd > 0 ? 3 : 0)), roughness: 0.6 }), 0, 0, 0.045, { parent: g, cast: false }); }));
+      { const g = grp(cx - W / 2 + 0.03, y0 + 3.6, cz - 1.5, Math.PI / 2); put(new THREE.CylinderGeometry(0.26, 0.26, 0.05, 32), std({ color: 0xf4f4f0, roughness: 0.5 }), 0, 0, 0.03, { parent: g, rx: Math.PI / 2 }); put(new THREE.TorusGeometry(0.26, 0.02, 8, 32), M.gold, 0, 0, 0.06, { parent: g }); [[0, 0.16, 0.012], [0.7, 0.11, 0.02]].forEach(([a, l, w]) => put(new THREE.BoxGeometry(w, l, 0.01), std({ color: 0x111111 }), Math.sin(a) * l / 2, Math.cos(a) * l / 2, 0.065, { parent: g, rz: -a, cast: false })); }
+      [-1, 1].forEach((sd) => { const g = grp(cx + sd * (W / 2 - 0.03), y0 + 3.4, cz + 4.5, -sd * Math.PI / 2); put(new THREE.CircleGeometry(0.28, 40), std({ map: ctex(256, 256, (c, w, h) => { c.fillStyle = "#123a6e"; c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, Math.PI * 2); c.fill(); if (sealImg) c.drawImage(sealImg, 28, 28, w - 56, h - 56); }), roughness: 0.5 }), 0, 0, 0.03, { parent: g, cast: false }); });
+      /* armrests between the press seats */
+      for (let r = 0; r < 7; r++) { const z = zN + 5.2 + r * 1.3; [-1, 1].forEach((sd) => { for (let k = 0; k <= 4; k++) box(cx + sd * (0.95 + k * 0.72 - 0.36) - 0.03, cx + sd * (0.95 + k * 0.72 - 0.36) + 0.03, y0 + 0.55, y0 + 0.62, z - 0.25, z + 0.2, std({ color: 0x2a2c31, roughness: 0.5 })); }); }
+      /* light: the stage lit bright, a blue glow behind the podium, the room evenly lit */
+      [[-3, zS - 3], [3, zS - 3], [-3, cz], [3, cz], [0, zN + 4]].forEach(([dx, z]) => { const l = new THREE.PointLight(0xfff6ea, 0, 12, 1.4); l.position.set(cx + dx, y0 + H - 0.6, z); scene.add(l); lamps.push(l); });
+      const bl = new THREE.PointLight(0x6fc3ff, 0, 7, 1.6); bl.position.set(cx, y0 + 2.4, zN + 0.8); scene.add(bl); lamps.push(bl);
+      const fl = new THREE.PointLight(0xffffff, 0, 9, 1.8); fl.position.set(cx, y0 + 1.9, zS - 1); scene.add(fl);
+      window.__pwPress = { fl, x0: cx - W / 2, x1: cx + W / 2, z0: zN, z1: zS, y0, next: 0, cx, zN, zS };
     }
     /* a portrait bust on a marble plinth at the back of the room, slowly turning */
     {
@@ -3945,7 +4023,7 @@ addEventListener("popstate", () => routeAll());
 
 /* station caption */
 const caption = $("#caption"), capTitle = $("#capTitle");
-let capJ = -1, capTO = 0, ovalSince = 0;
+let capJ = -1, capTO = 0, ovalSince = 0, flashEl = null;
 const POD = { 1: ["Watch the latest episode", "aRQXtUITtBc"], 2: ["Watch the previous episode", "o6xShvRWhTg"] };
 let podEl = null, podOn = 0;
 function podCap(v) {
@@ -4490,6 +4568,7 @@ sub((t, dt) => {
   let act = -1;
   if (inTrack && state.open < 0 && view.k === 0) { PROJECTS.forEach((P, j) => { const k = KF[STATION[j]], lead = P.id === "x-brandorder" || P.id === "x-book" ? 0.036 : 0.022; if (p >= k.t - lead && p <= k.t + k.d + 0.003) act = j; }); const kp = KF.findIndex((k) => k.press); if (kp >= 0 && p >= KF[kp].t - 0.008 && p <= KF[kp].t + KF[kp].d + 0.003) act = -3; const ks = KF[KF.length - 1]; if (p >= ks.t - 0.004) act = -2; }
   setCaption(act);
+  { const FK = KF.filter((k) => k.flash); let f = 0; for (let i = 0; i + 1 < FK.length; i += 2) { const a = FK[i].t, b = FK[i + 1].t; if (p >= a && p <= b) f = 1; else f = Math.max(f, 1 - Math.min(Math.abs(p - a), Math.abs(p - b)) / 0.0025); } if (!flashEl) { flashEl = document.createElement("div"); flashEl.className = "pw-flash"; document.body.appendChild(flashEl); } const v = inTrack && state.open < 0 ? Math.max(0, f) : 0; if (Math.abs(v - (flashEl._v || 0)) > 0.01) { flashEl._v = v; flashEl.style.opacity = v.toFixed(3); } }
   { const inOval = inTrack && p >= 0.952 && state.open < 0 && !state.page; const now = performance.now(); if (!inOval) ovalSince = 0; else if (!ovalSince) ovalSince = now; else if (now - ovalSince > 45000) { ovalSince = Infinity; SS.say("oval", 'Sir, you’ve been in the Oval a while. <a href="#contact">Shall we set up a meeting?</a>'); } }
   { const pk = KF.findIndex((k) => k.pod === 1), qk = KF.findIndex((k) => k.pod === 2); let pv = 0; if (inTrack && state.open < 0 && view.k === 0) { if (pk >= 0 && p >= KF[pk].t - 0.006 && p <= KF[pk].t + KF[pk].d + 0.003) pv = 1; else if (qk >= 0 && p >= KF[qk].t - 0.006 && p <= KF[qk].t + KF[qk].d + 0.003) pv = 2; } podCap(pv); }
 
@@ -4534,7 +4613,7 @@ sub((t, dt) => {
   G.lamps.forEach((l) => (l.intensity = lerp(18, 30, ins) * (1 + 0.45 * nk) * (1 - 0.92 * lateOval)));
   if (window.__pwDesk) { const d = window.__pwDesk; d.dl.intensity = 2 + 14 * Math.max(nk * 0.4, lateOval); d.shadeM.emissiveIntensity = 0.2 + 1.4 * Math.max(nk * 0.5, lateOval); }
   if (window.__pwAgents) { const c = G.camera.position; window.__pwAgents.forEach((h) => { const dx = c.x - h.position.x, dz = c.z - h.position.z, near = dx * dx + dz * dz < 260; const tgt = near ? Math.max(-1.1, Math.min(1.1, Math.atan2(dx, dz))) : 0; h.rotation.y += (tgt - h.rotation.y) * 0.06; }); }
-  { const pr = window.__pwPress, c = G.camera.position; if (pr) { const inRoom = c.x > pr.x0 && c.x < pr.x1 && c.z > pr.z0 - 0.4 && c.z < pr.z1; const now = performance.now(); if (inRoom && !reduce && now > pr.next) { pr.t0 = now; pr.next = now + 900 + Math.random() * 2600; pr.fl.position.set(pr.x0 + 0.4 + Math.random() * (pr.x1 - pr.x0 - 0.8), 1.5 + Math.random() * 0.6, pr.z0 + 0.3 + Math.random() * 1.2); } const k = inRoom && pr.t0 ? Math.max(0, 1 - (now - pr.t0) / 140) : 0; pr.fl.intensity = 60 * k * k; } }
+  { const pr = window.__pwPress, c = G.camera.position; if (pr) { const inRoom = c.x > pr.x0 && c.x < pr.x1 && c.z > pr.z0 && c.z < pr.z1 && c.y < (pr.y0 || 0) + 6; const now = performance.now(); if (inRoom && !reduce && now > pr.next) { pr.t0 = now; pr.next = now + 900 + Math.random() * 2600; pr.fl.position.set(pr.x0 + 1 + Math.random() * (pr.x1 - pr.x0 - 2), (pr.y0 || 0) + 1.5 + Math.random() * 0.8, pr.z1 - 1 - Math.random() * 6); } const k = inRoom && pr.t0 ? Math.max(0, 1 - (now - pr.t0) / 140) : 0; pr.fl.intensity = 60 * k * k; } }
   if (!reduce) {
     if (window.__pwBust) { const b = window.__pwBust; b.userData.t = (b.userData.t || 0) + dt; b.rotation.y = b.userData.base + Math.sin(b.userData.t * 0.00035) * 0.45; }
     G.EX.forEach((e) => { if (e.spin) { e.spin.rotation.y += dt * 0.00034; if (e.clouds) e.clouds.rotation.y += dt * 0.00046; } });
