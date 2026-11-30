@@ -30,11 +30,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="modulepreload" href="/vendor/three/three.module.min.js">
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-  "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.mjs"
+  "three": "/vendor/three/three.module.min.js",
+  "three/addons/": "/vendor/three/jsm/",
+  "lenis": "/vendor/lenis.mjs"
 } }
 </script>
 <style>
@@ -1788,7 +1789,6 @@ html.arch-on,html.arch-on body{overflow:hidden}
   </button>
 </article>
 
-<script src="js/lottie_svg.min.js" defer></script>
 <script type="module">
 /* ambient sound: harp, strings, cello and a soft high line, made live with Web Audio; on by default, starts with the first touch */
 const SND = (() => {
@@ -2368,6 +2368,8 @@ trav.innerHTML = COLS.map((f) => `<span class="col"><span class="strip">${Array.
 const strips = [...trav.querySelectorAll(".strip")], ruleFill = $("#pre .rule b");
 const pre = { t0: performance.now(), share: 0, load: new Spring(0, { prec: 0.001 }), exiting: false };
 const state = { introReady: false, open: -1 };
+/* never leave the loading screen up: if the house is still building after 18s, open the page anyway */
+setTimeout(() => { if (pre.share < 1) { console.warn("house still loading, opening the page"); pre.share = 1; } }, 18000);
 const offPre = sub((t, dt) => {
   const clock = easeOutQuart(Math.min(1, (t - pre.t0) / 2800));
   pre.load.to = pre.share; pre.load.step(dt);
@@ -2534,7 +2536,7 @@ const stationScrollY = (j) => { const k = KF[STATION[j]]; return track.offsetTop
 let G = null; /* everything three.js lives here once built */
 
 async function build() {
-  const step = async (share) => { pre.share = Math.max(pre.share, share); await new Promise((r) => requestAnimationFrame(() => r())); };
+  const step = async (share) => { pre.share = Math.max(pre.share, share); await new Promise((r) => { requestAnimationFrame(() => r()); setTimeout(r, 60); }); };
   try {
     await Promise.race([
       Promise.all(["400", "500", "600"].map((w) => document.fonts.load(`${w} 64px "Instrument Sans"`))),
@@ -3645,14 +3647,15 @@ async function build() {
     {
       const px = cx + 3.25, pz = cz; /* straight ahead as you come through the door */
       put(CYL, M.marble, px, 0.55, pz, { sx: 0.32, sy: 1.1, sz: 0.32 }); put(BOX, M.marble, px, 1.13, pz, { sx: 0.75, sy: 0.06, sz: 0.75 }); put(BOX, M.marble, px, 0.04, pz, { sx: 0.8, sy: 0.08, sz: 0.8 });
-      import("three/addons/loaders/GLTFLoader.js").then(({ GLTFLoader }) => new GLTFLoader().load("models/bust.glb", (gl) => {
+      const whenIdle = (fn) => { const go = () => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(fn, { timeout: 3000 }); const w = () => (state.introReady ? setTimeout(go, 1500) : setTimeout(w, 400)); w(); };
+      whenIdle(() => Promise.all([import("three/addons/loaders/GLTFLoader.js"), import("three/addons/libs/meshopt_decoder.module.js")]).then(([{ GLTFLoader }, { MeshoptDecoder }]) => new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load("models/bust.glb", (gl) => {
         const m = gl.scene; const rm = []; m.traverse((o) => { if (o.isLight) rm.push(o); if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; const nm = o.name || ""; if (/^Lens|flyaways/i.test(nm) || /^Lens|flyaways/i.test((o.parent && o.parent.name) || "")) rm.push(o); else if (o.material && /Head|Neck|Jacket|ear/i.test(o.material.name || "")) { o.material.polygonOffset = true; o.material.polygonOffsetFactor = 2; o.material.polygonOffsetUnits = 2; } } }); rm.forEach((o) => o.parent && o.parent.remove(o));
         const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(V(0, 0, 0)), k = 0.9 / Math.max(sz.y, 0.001);
         const pivot = new THREE.Group(); pivot.position.set(px, 1.16, pz); scene.add(pivot);
         m.scale.setScalar(k); const c2 = bb.getCenter(V(0, 0, 0)); m.position.set(-c2.x * k, -bb.min.y * k, -c2.z * k); pivot.add(m);
         pivot.rotation.y = -Math.PI / 2; pivot.userData.base = -Math.PI / 2; window.__pwBust = pivot;
         const sl = new THREE.SpotLight(0xfff0dc, 3.2, 6, 0.5, 0.8, 1.2); sl.position.set(px - 2.4, 3.4, pz + 1.1); const fl = new THREE.PointLight(0xdfe8ff, 1.2, 4, 1.6); fl.position.set(px - 1.6, 1.9, pz - 1.4); scene.add(fl); sl.target = pivot; scene.add(sl); scene.add(sl.target);
-      }, undefined, () => {})).catch(() => {});
+      }, undefined, () => {})).catch(() => {}));
     }
   }
   /* visitors, for scale */
@@ -3675,13 +3678,14 @@ async function build() {
     const lip = new THREE.Mesh(BOX, M.goldDark); lip.scale.set(aw + 0.1, ah + 0.1, 0.13); lip.position.z = 0.065; g.add(lip);
     let tex = new THREE.CanvasTexture(makeArt(i)); artTexs[i] = tex; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = aniso;
     if (vid) {
-      const v = document.createElement("video"); v.src = vid; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto"; v.crossOrigin = "anonymous"; v.setAttribute("autoplay", ""); v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1"; document.body.appendChild(v); (window.__pwVids = window.__pwVids || []).push(v);
+      const v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto"; v.crossOrigin = "anonymous"; v.setAttribute("autoplay", ""); v.style.cssText = "position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none;z-index:-1"; document.body.appendChild(v); (window.__pwVids = window.__pwVids || []).push(v);
       const vt = new THREE.VideoTexture(v); vt.colorSpace = THREE.SRGBColorSpace;
-      const go = () => { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
+      const go = () => { if (!v.src) return; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); };
       v.addEventListener("canplay", () => { if (art) { art.material.map = vt; art.material.needsUpdate = true; } go(); }, { once: true });
       ["pointerdown", "touchstart", "touchend", "click", "scroll", "wheel", "keydown"].forEach((ev) => addEventListener(ev, () => { if (v.paused) go(); }, { passive: true, capture: true }));
       setInterval(() => { if (v.paused && !document.hidden) go(); }, 1500);
-      go();
+      /* the films only start downloading once the house is open, so they never hold up the first screen */
+      const arm = () => (state.introReady ? setTimeout(() => { v.preload = "auto"; v.src = vid; v.load(); go(); }, 2500) : setTimeout(arm, 400)); arm();
     }
     if (land) new THREE.TextureLoader().load(land, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(0.97, 0.97); t.offset.set(0.015, 0.015); t.anisotropy = aniso; if (art) { art.material.map = t; art.material.needsUpdate = true; } });
     const art = new THREE.Mesh(new THREE.PlaneGeometry(aw, ah), std({ map: tex, roughness: 0.5 })); art.position.z = 0.132; g.add(art);
@@ -3708,7 +3712,7 @@ async function build() {
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.05, 40), M.gold); ped.position.y = 0.025; stand.add(ped);
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.03, 0.16, 16), M.gold); stem.position.y = 0.13; stand.add(stem);
     const tilt = new THREE.Group(); tilt.position.y = 0.2 + R + 0.05; tilt.rotation.z = -0.409; stand.add(tilt);
-    const earth = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), new THREE.MeshStandardMaterial({ map: tx("earth_atmos_2048.jpg", true), normalMap: tx("earth_normal_2048.jpg"), normalScale: new THREE.Vector2(0.85, 0.85), roughnessMap: tx("earth_specular_2048.jpg"), roughness: 0.75, metalness: 0.05, emissive: 0x0a1630, emissiveIntensity: 0.25 }));
+    const earth = new THREE.Mesh(new THREE.SphereGeometry(R, 96, 64), new THREE.MeshStandardMaterial({ map: tx(small ? "earth_atmos_1k.jpg" : "earth_atmos_2048.jpg", true), normalMap: tx(small ? "earth_normal_1k.jpg" : "earth_normal_2048.jpg"), normalScale: new THREE.Vector2(0.85, 0.85), roughnessMap: tx(small ? "earth_specular_1k.jpg" : "earth_specular_2048.jpg"), roughness: 0.75, metalness: 0.05, emissive: 0x0a1630, emissiveIntensity: 0.25 }));
     earth.material.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <roughnessmap_fragment>", "float roughnessFactor = roughness;\n#ifdef USE_ROUGHNESSMAP\nvec4 texelRoughness = texture2D( roughnessMap, vRoughnessMapUv );\nroughnessFactor = mix( 0.85, 0.28, texelRoughness.g );\n#endif"); };
     earth.castShadow = true; tilt.add(earth);
     const clouds = new THREE.Mesh(new THREE.SphereGeometry(R * 1.012, 96, 64), new THREE.MeshStandardMaterial({ alphaMap: tx("earth_clouds.jpg"), color: 0xffffff, transparent: true, opacity: 0.9, depthWrite: false, roughness: 1 }));
@@ -5492,6 +5496,8 @@ function wirePrograms() {
 }
 
 function wireMethod() {
+  /* the wheel animation library only loads when the Method page is opened */
+  if (!window.lottie && !document.getElementById("lottieJs")) { const sc = document.createElement("script"); sc.id = "lottieJs"; sc.src = "js/lottie_svg.min.js"; sc.async = true; document.head.appendChild(sc); }
   const imm = siteMain.querySelector(".mr-imm"); if (!imm) return;
   siteEl.classList.add("mr-immersive");
   imm.querySelectorAll(".mr-fig .draw").forEach((el) => el.style.setProperty("--len", Math.ceil(el.getTotalLength())));
