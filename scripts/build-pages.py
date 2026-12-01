@@ -23,7 +23,7 @@ def llms_section(head):
 PAGES = {  # slug in the URL -> (SEO key, llms.txt section to include)
     "programs": ("programs", "How to choose a program"), "boardroom": ("boardroom", "Boardroom"), "launch": ("launch", "Launch"),
     "formation": ("formation", "Formation"), "elevation": ("elevation", "Elevation"), "direction": ("direction", "Direction"),
-    "enterprise": ("enterprise", "Enterprise"), "method": ("method", "Method: The Presidential Run©"), "about": ("about", "Company and founder"),
+    "enterprise": ("enterprise", "Enterprise"), "refresh": ("refresh", "Refresh"), "method": ("method", "Method: The Presidential Run©"), "about": ("about", "Company and founder"),
     "contact": ("contact", "Company and founder"), "work": ("index", "Selected work"), "yankyperl": ("yankyperl", "Company and founder"),
 }
 

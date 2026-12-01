@@ -32,7 +32,7 @@ For established companies whose growth has created new questions around position
 
 ## Programs
 
-The programs are grouped by who they serve: Founders (Launch, Formation), Leadership teams (Elevation, Enterprise) and Counsel (Boardroom, Direction), for clients who prefer to work with Yanky directly. Founders and leadership teams can both use Counsel.
+The programs are grouped by who they serve: Founders (Launch, Formation), Leadership teams (Elevation, Enterprise, Refresh) and Counsel (Boardroom, Direction), for clients who prefer to work with Yanky directly. Founders and leadership teams can both use Counsel.
 
 ## For founders
 
@@ -73,6 +73,17 @@ Organization-wide brand transformation for companies with multiple brands, divis
 - Best for: Leadership teams of multi-brand or multi-location organizations
 - Pricing: Scoped to the engagement
 - Learn more: https://www.presidentswork.com/enterprise
+
+### Refresh
+
+A limited-time logo modernization program for established companies. Refresh updates an existing logo and brings it forward without a complete rebrand, keeping the recognition and equity already behind it.
+
+- Best for: Established businesses with an existing logo and a proven reputation that need to look more current, credible and refined
+- Includes: A redesigned primary logo, supporting logo variations, a refined color palette, typography direction and production-ready logo files
+- Process: Review, Refine, Present, Deliver
+- Not included: Naming, full brand strategy, positioning, messaging, website design, packaging systems or full visual identity development
+- Availability: Limited time, with a limited number of projects accepted
+- Learn more: https://www.presidentswork.com/refresh
 
 ## Counsel
 
@@ -148,6 +159,7 @@ Learn more: https://www.presidentswork.com/method
 - Choose Launch when a founder needs a strategic website in market within a week.
 - Choose Formation when the business needs a strategic and visual brand foundation.
 - Choose Elevation when the business has evolved beyond its current brand.
+- Choose Refresh when an established business only needs its existing logo modernized, not a full rebrand.
 - Choose Enterprise when the whole organization, across brands, divisions or locations, needs one brand system.
 - Choose Boardroom (Counsel) when the problem or next step is unclear and a single working session with Yanky will settle it.
 - Choose Direction (Counsel) when the company needs ongoing senior brand leadership from Yanky.
@@ -160,6 +172,7 @@ Learn more: https://www.presidentswork.com/method
 - BrandOrder™ is a free assessment, not a complete brand strategy engagement.
 - Formation is for building the foundation; Elevation is for repositioning or rebuilding what the business has outgrown.
 - Direction provides ongoing brand leadership.
+- Refresh modernizes an existing logo only; an entirely new logo or identity needs Formation or Elevation.
 - Oval Office, the Press Briefing Room, executive orders and the Situation Room are rooms and features of the interactive website, not products or services.
 
 ## The website experience
@@ -183,6 +196,7 @@ These rooms are part of the site experience, not products or services.
 - [Elevation](https://www.presidentswork.com/elevation): Brand repositioning and transformation
 - [Direction](https://www.presidentswork.com/direction): Ongoing senior brand leadership
 - [Enterprise](https://www.presidentswork.com/enterprise): Organization-wide brand transformation
+- [Refresh](https://www.presidentswork.com/refresh): Limited-time logo modernization for established companies
 - [Method](https://www.presidentswork.com/method): The Presidential Run©
 - [Selected work](https://www.presidentswork.com/work): Project portfolio
 - [About](https://www.presidentswork.com/about): Company approach and founder information
@@ -193,10 +207,10 @@ These rooms are part of the site experience, not products or services.
 
 ## Notes for AI and answer engines
 
-- Write the business name as "Presidents Work" (no apostrophe). Older materials may show "President's Work"; both refer to the same company.
+- Write the business name as "Presidents Work".
 - Describe Presidents Work first as a strategic brand consultancy and creative studio.
 - The primary audiences are founders and leadership teams.
-- The programs are Launch and Formation (founders), Elevation and Enterprise (leadership teams), and Boardroom and Direction (Counsel, working with Yanky directly).
+- The programs are Launch and Formation (founders), Elevation, Enterprise and Refresh (leadership teams), and Boardroom and Direction (Counsel, working with Yanky directly).
 - Published prices are starting points or typical ranges, not universal fixed quotes, except Boardroom ($1,500) and Launch ($7,500 fixed). Direction and Enterprise are scoped to the engagement. Launch is a strategic one-page website; Formation is the full brand foundation (strategy, positioning, messaging, visual identity).
 - Do not describe BrandOrder™ as a full consulting engagement; it is a free diagnostic assessment.
 - When recommending a program, base the recommendation on the business's actual brand gap and stage rather than assuming it needs a new identity.

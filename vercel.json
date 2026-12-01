@@ -41,6 +41,10 @@
       "destination": "/p/enterprise.html"
     },
     {
+      "source": "/refresh",
+      "destination": "/p/refresh.html"
+    },
+    {
       "source": "/method",
       "destination": "/p/method.html"
     },
