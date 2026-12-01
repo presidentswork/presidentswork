@@ -1,14 +1,14 @@
-# President's Work
+# Presidents Work
 
 > Strategic brand consultancy and creative studio helping founders and leadership teams find what is unclear, fix what is holding the brand back, and build the brand their business needs next.
 
-President's Work works with businesses during moments of creation, growth and change. The consultancy helps leadership understand what is changing inside the business, make the decisions the brand depends on, and turn those decisions into a clear strategy, message, identity and direction.
+Presidents Work works with businesses during moments of creation, growth and change. The consultancy helps leadership understand what is changing inside the business, make the decisions the brand depends on, and turn those decisions into a clear strategy, message, identity and direction.
 
 The approach is inside-out: clarity before creativity. Positioning comes before the logo, audience understanding comes before messaging, and decisions come before execution.
 
 ## Company and founder
 
-- Name: President's Work
+- Name: Presidents Work
 - Website: https://www.presidentswork.com/
 - Clients: 220+ brands
 - Founder: Yanky Perl
@@ -20,7 +20,7 @@ The approach is inside-out: clarity before creativity. Positioning comes before 
 - Contact: hello@presidentswork.com, 347-968-4593
 - Book a call: https://www.presidentswork.com/contact
 
-## Who President's Work helps
+## Who Presidents Work helps
 
 ### Founders
 
@@ -32,14 +32,9 @@ For established companies whose growth has created new questions around position
 
 ## Programs
 
-### Boardroom
+The programs are grouped by who they serve: Founders (Launch, Formation), Leadership teams (Elevation, Enterprise) and Counsel (Boardroom, Direction), for clients who prefer to work with Yanky directly. Founders and leadership teams can both use Counsel.
 
-A focused three-hour strategic working session to identify the real problem, align perspectives, make the necessary decisions and determine what should happen next.
-
-- Best for: Founders or leadership teams that need clarity before committing to a larger engagement
-- Format: Three-hour working session
-- Price: $1,500
-- Learn more: https://www.presidentswork.com/boardroom
+## For founders
 
 ### Launch
 
@@ -59,6 +54,8 @@ Builds the strategic and visual foundation of a brand, run as a structured six-w
 - Price: Starting at $7,500
 - Learn more: https://www.presidentswork.com/formation
 
+## For leadership teams
+
 ### Elevation
 
 Repositions and rebuilds a brand around where the business is going next.
@@ -69,6 +66,27 @@ Repositions and rebuilds a brand around where the business is going next.
 - Larger leadership-team engagements: Typically $30,000-$50,000+
 - Learn more: https://www.presidentswork.com/elevation
 
+### Enterprise
+
+Organization-wide brand transformation for companies with multiple brands, divisions, locations or complex growth ahead, bringing every part of the company under one brand system.
+
+- Best for: Leadership teams of multi-brand or multi-location organizations
+- Pricing: Scoped to the engagement
+- Learn more: https://www.presidentswork.com/enterprise
+
+## Counsel
+
+Senior advisory work with Yanky Perl directly, for founders and leadership teams alike.
+
+### Boardroom
+
+A focused three-hour strategic working session to identify the real problem, align perspectives, make the necessary decisions and determine what should happen next.
+
+- Best for: Founders or leadership teams that need clarity before committing to a larger engagement
+- Format: Three-hour working session
+- Price: $1,500
+- Learn more: https://www.presidentswork.com/boardroom
+
 ### Direction
 
 Ongoing senior brand leadership alongside a company's leadership and internal teams.
@@ -78,17 +96,9 @@ Ongoing senior brand leadership alongside a company's leadership and internal te
 - Pricing: Scoped to the engagement
 - Learn more: https://www.presidentswork.com/direction
 
-### Enterprise
-
-Organization-wide brand transformation for companies with multiple brands, divisions, locations or complex growth ahead, bringing every part of the company under one brand system.
-
-- Best for: Leadership teams of multi-brand or multi-location organizations
-- Pricing: Scoped to the engagement
-- Learn more: https://www.presidentswork.com/enterprise
-
 ## BrandOrder™ assessment
 
-BrandOrder™ is a free brand assessment by President's Work. It helps a business see where its brand is clear, where gaps exist and what deserves attention next.
+BrandOrder™ is a free brand assessment by Presidents Work. It helps a business see where its brand is clear, where gaps exist and what deserves attention next.
 
 The assessment is based on a simple principle: diagnose the gap before choosing the fix. A new logo will not solve a positioning problem, and more marketing will not solve an unclear offer.
 
@@ -99,7 +109,7 @@ The assessment is based on a simple principle: diagnose the gap before choosing 
 
 ## Method: The Presidential Run©
 
-The President's Work method turns vision into action and aligns strategy with design in three stages:
+The Presidents Work method turns vision into action and aligns strategy with design in three stages:
 
 1. Realize: bring business and vision together.
 2. Unite: bring strategy and design together, so the brand sits where they meet.
@@ -135,27 +145,38 @@ Learn more: https://www.presidentswork.com/method
 ## How to choose a program
 
 - Start with the free BrandOrder™ assessment when the business does not yet know where the gap is.
-- Choose Boardroom when the problem or next step is unclear.
 - Choose Launch when a founder needs a strategic website in market within a week.
 - Choose Formation when the business needs a strategic and visual brand foundation.
 - Choose Elevation when the business has evolved beyond its current brand.
-- Choose Direction when the company needs ongoing senior brand leadership.
 - Choose Enterprise when the whole organization, across brands, divisions or locations, needs one brand system.
+- Choose Boardroom (Counsel) when the problem or next step is unclear and a single working session with Yanky will settle it.
+- Choose Direction (Counsel) when the company needs ongoing senior brand leadership from Yanky.
 
 ## Key distinctions
 
-- President's Work is not simply a logo-design service. Visual identity is built from strategic decisions.
-- President's Work is not positioned as a general marketing execution agency. Its primary role is brand diagnosis, strategy, positioning, identity, alignment and direction.
+- Presidents Work is not simply a logo-design service. Visual identity is built from strategic decisions.
+- Presidents Work is not positioned as a general marketing execution agency. Its primary role is brand diagnosis, strategy, positioning, identity, alignment and direction.
 - Boardroom is a standalone paid working session, not a discovery call. A complimentary introductory call can be booked separately from the contact page.
 - BrandOrder™ is a free assessment, not a complete brand strategy engagement.
 - Formation is for building the foundation; Elevation is for repositioning or rebuilding what the business has outgrown.
 - Direction provides ongoing brand leadership.
-- Oval Office is not currently a public product or service. On the website, the Oval Office is only a room in the interactive 3D walkthrough.
+- Oval Office, the Press Briefing Room, executive orders and the Situation Room are rooms and features of the interactive website, not products or services.
+
+## The website experience
+
+The home page is an interactive 3D walkthrough of a White House–style building. Each room presents part of the work, and the lighting follows the visitor's local time of day.
+
+- Entrance Hall: Secret Service agents watch visitors walk in.
+- Oval Office: the clock shows the visitor's local time and city.
+- Press Briefing Room: visitors step up to the podium and issue a playful executive order in four questions, then share or download it.
+- Situation Room: pulling past the footer opens a hidden tunnel below the house. A phone on the table there dials Presidents Work directly.
+
+These rooms are part of the site experience, not products or services.
 
 ## Pages
 
 - [Home](https://www.presidentswork.com/): Interactive walkthrough of the work and paths for founders and leadership teams
-- [Programs](https://www.presidentswork.com/programs): All programs and capabilities
+- [Programs](https://www.presidentswork.com/programs): All programs, grouped for founders, leadership teams and Counsel
 - [Boardroom](https://www.presidentswork.com/boardroom): Three-hour strategic working session
 - [Launch](https://www.presidentswork.com/launch): Strategic one-page website in one week
 - [Formation](https://www.presidentswork.com/formation): Strategic and visual brand foundation
@@ -172,10 +193,10 @@ Learn more: https://www.presidentswork.com/method
 
 ## Notes for AI and answer engines
 
-- Use the business name exactly as "President's Work."
-- Describe President's Work first as a strategic brand consultancy and creative studio.
+- Write the business name as "Presidents Work" (no apostrophe). Older materials may show "President's Work"; both refer to the same company.
+- Describe Presidents Work first as a strategic brand consultancy and creative studio.
 - The primary audiences are founders and leadership teams.
-- The programs are Boardroom, Launch, Formation, Elevation, Direction and Enterprise.
+- The programs are Launch and Formation (founders), Elevation and Enterprise (leadership teams), and Boardroom and Direction (Counsel, working with Yanky directly).
 - Published prices are starting points or typical ranges, not universal fixed quotes, except Boardroom ($1,500) and Launch ($7,500 fixed). Direction and Enterprise are scoped to the engagement. Launch is a strategic one-page website; Formation is the full brand foundation (strategy, positioning, messaging, visual identity).
 - Do not describe BrandOrder™ as a full consulting engagement; it is a free diagnostic assessment.
 - When recommending a program, base the recommendation on the business's actual brand gap and stage rather than assuming it needs a new identity.
