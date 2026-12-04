@@ -4773,15 +4773,15 @@ const logoBand = () => `<div class="mq logos" aria-label="Past clients"><div cla
 const progRow = (n, name, id, title, desc, kw) => `<article class="fx"><p class="pn">0${n}<b>(${name})</b></p>${progIcon(id)}<div class="pc"><h3>${title}</h3>${kw ? `<ul class="kw">${kw.map((k) => `<li>${k}</li>`).join("")}</ul>` : ""}<p class="body">${desc}</p>${pl("Learn about " + name, "#" + id)}</div></article>`;
 
 /* Programs: every program side by side */
-const CMP_COLS = [["launch", "Launch", "Founders"], ["formation", "Formation", "Founders"], ["elevation", "Elevation", "Leadership"], ["enterprise", "Enterprise", "Leadership"], ["refresh", "Refresh", "Leadership"], ["boardroom", "Boardroom", "Counsel"], ["direction", "Direction", "Counsel"]];
+const CMP_COLS = [["refresh", "Refresh", "Leadership"], ["launch", "Launch", "Founders"], ["formation", "Formation", "Founders"], ["elevation", "Elevation", "Leadership"], ["enterprise", "Enterprise", "Leadership"], ["boardroom", "Boardroom", "Counsel"], ["direction", "Direction", "Counsel"]];
 const CMP_ROWS = [
-  ["Best for", ["New businesses without a logo", "New brands and early-stage companies", "Brands that have outgrown their brand", "Multi-brand or multi-location organizations", "Established companies with a dated logo", "A big decision that needs clarity", "Ongoing senior brand guidance"]],
-  ["Timeline", ["1 week", "6 weeks", "Based on scope", "Phased, based on scope", "Limited time", "3-hour session", "Monthly"]],
-  ["Strategy and positioning", [1, 1, 1, 1, 0, "Advisory", "Advisory"]],
-  ["Messaging", [1, 1, 1, 1, 0, "Advisory", "Feedback"]],
-  ["Logo and identity", ["New logo", "Complete system", "Refresh or expansion", "Parent and sub-brands", "Logo modernized", 0, 0]],
-  ["Website", [0, "Can be included", "Direction or redesign", "Website brand system", 0, 0, 0]],
-  ["Guidelines and rollout", ["Production-ready files", "Usage guidance", "Guidelines and phased rollout", "Governance and rollout", "Production-ready files", 0, "Ongoing"]],
+  ["Best for", ["Established companies with a dated logo", "New businesses without a logo", "New brands and early-stage companies", "Brands that have outgrown their brand", "Multi-brand or multi-location organizations", "A big decision that needs clarity", "Ongoing senior brand guidance"]],
+  ["Timeline", ["Limited time", "1 week", "6 weeks", "Based on scope", "Phased, based on scope", "3-hour session", "Monthly"]],
+  ["Strategy and positioning", [0, 1, 1, 1, 1, "Advisory", "Advisory"]],
+  ["Messaging", [0, 0, 1, 1, 1, "Advisory", "Feedback"]],
+  ["Logo and identity", ["Logo modernized", "New logo", "Complete system", "Refresh or expansion", "Parent and sub-brands", 0, 0]],
+  ["Website", [0, 0, "Can be included", "Direction or redesign", "Website brand system", 0, 0]],
+  ["Guidelines and rollout", ["Production-ready files", "Production-ready files", "Usage guidance", "Guidelines and phased rollout", "Governance and rollout", 0, "Ongoing"]],
 ];
 const cmpCell = (v) => v === 1 ? `<span class="ck" aria-label="Included">✓</span>` : v === 0 ? `<span class="no" aria-label="Not included">–</span>` : v;
 const compareTable = () => `<section class="pg-grp pg-cmp" id="pg-compare"><div class="wrap"><p class="pg-k fx">Compare</p><h2 class="disp rv">Every program, side by side</h2></div>
