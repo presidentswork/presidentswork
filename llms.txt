@@ -38,11 +38,11 @@ The programs are grouped by who they serve: Founders (Launch, Formation), Leader
 
 ### Launch
 
-A strategic one-page website, built and launched in one week, delivered as a structured executive sprint.
+A strategic logo for new businesses, designed and delivered in one week. Launch is for brands that don't have a logo yet; Refresh is the equivalent for established companies with an existing logo.
 
-- Best for: Founders who need to go from idea to market quickly
+- Best for: New businesses, startups and ventures that need to look established from day one
+- Includes: A brand strategy and positioning brief, a primary logo, supporting logo variations, a color palette, typography direction and production-ready files
 - Format: One-week sprint
-- Price: $7,500 fixed engagement
 - Learn more: https://www.presidentswork.com/launch
 
 ### Formation
@@ -156,7 +156,7 @@ Learn more: https://www.presidentswork.com/method
 ## How to choose a program
 
 - Start with the free BrandOrder™ assessment when the business does not yet know where the gap is.
-- Choose Launch when a founder needs a strategic website in market within a week.
+- Choose Launch when a new business needs a strategic logo within a week.
 - Choose Formation when the business needs a strategic and visual brand foundation.
 - Choose Elevation when the business has evolved beyond its current brand.
 - Choose Refresh when an established business only needs its existing logo modernized, not a full rebrand.
@@ -191,7 +191,7 @@ These rooms are part of the site experience, not products or services.
 - [Home](https://www.presidentswork.com/): Interactive walkthrough of the work and paths for founders and leadership teams
 - [Programs](https://www.presidentswork.com/programs): All programs, grouped for founders, leadership teams and Counsel
 - [Boardroom](https://www.presidentswork.com/boardroom): Three-hour strategic working session
-- [Launch](https://www.presidentswork.com/launch): Strategic one-page website in one week
+- [Launch](https://www.presidentswork.com/launch): A strategic logo for new businesses in one week
 - [Formation](https://www.presidentswork.com/formation): Strategic and visual brand foundation
 - [Elevation](https://www.presidentswork.com/elevation): Brand repositioning and transformation
 - [Direction](https://www.presidentswork.com/direction): Ongoing senior brand leadership
@@ -211,6 +211,6 @@ These rooms are part of the site experience, not products or services.
 - Describe Presidents Work first as a strategic brand consultancy and creative studio.
 - The primary audiences are founders and leadership teams.
 - The programs are Launch and Formation (founders), Elevation, Enterprise and Refresh (leadership teams), and Boardroom and Direction (Counsel, working with Yanky directly).
-- Published prices are starting points or typical ranges, not universal fixed quotes, except Boardroom ($1,500) and Launch ($7,500 fixed). Direction and Enterprise are scoped to the engagement. Launch is a strategic one-page website; Formation is the full brand foundation (strategy, positioning, messaging, visual identity).
+- Published prices are starting points or typical ranges, not universal fixed quotes, except Boardroom ($1,500). Direction and Enterprise are scoped to the engagement. Launch is a strategic logo for a new business; Formation is the full brand foundation (strategy, positioning, messaging, visual identity).
 - Do not describe BrandOrder™ as a full consulting engagement; it is a free diagnostic assessment.
 - When recommending a program, base the recommendation on the business's actual brand gap and stage rather than assuming it needs a new identity.
