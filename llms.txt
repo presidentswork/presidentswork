@@ -1,6 +1,6 @@
 # Presidents Work
 
-> Strategic brand consultancy and creative studio helping founders and leadership teams find what is unclear, fix what is holding the brand back, and build the brand their business needs next.
+> Strategic brand consultancy and creative studio helping founders and established companies find what is unclear, fix what is holding the brand back, and build the brand their business needs next.
 
 Presidents Work works with businesses during moments of creation, growth and change. The consultancy helps leadership understand what is changing inside the business, make the decisions the brand depends on, and turn those decisions into a clear strategy, message, identity and direction.
 
@@ -16,7 +16,7 @@ The approach is inside-out: clarity before creativity. Positioning comes before 
 - Positioning: Strategic brand consultancy and creative studio
 - Brand line: Leading brands into power©
 - Principle: Lead with intent, insight and purpose.
-- Audiences: Founders and leadership teams
+- Audiences: Founders and established companies
 - Contact: hello@presidentswork.com, 347-968-4593
 - Book a call: https://www.presidentswork.com/contact
 
@@ -26,13 +26,24 @@ The approach is inside-out: clarity before creativity. Positioning comes before 
 
 For founders who are launching something new, clarifying what they have built, changing direction, growing, or realizing that their current brand has fallen behind the vision.
 
-### Leadership teams
+### Established companies
 
 For established companies whose growth has created new questions around positioning, structure, brand architecture, messaging, identity, alignment or direction.
 
 ## Programs
 
-The programs are grouped by who they serve: Founders (Launch, Formation), Leadership teams (Elevation, Enterprise, Refresh) and Counsel (Boardroom, Direction), for clients who prefer to work with Yanky directly. Founders and leadership teams can both use Counsel.
+The programs are grouped by who they serve: Founders (Launch, Formation), Established companies (Elevation, Enterprise, Refresh) and Counsel (Boardroom, Direction), for clients who prefer to work with Yanky directly. Founders and established companies can both use Counsel.
+
+### Where to start
+
+- Launching and need to look real this month: start with Launch, then Formation when you raise or hire.
+- Building a new company and want the whole brand right: start with Formation, then Direction to keep decisions on course.
+- Established, but the logo looks dated: start with Refresh, then Elevation if positioning has drifted too.
+- Outgrown the brand: start with Elevation, then Direction, or Enterprise as brands multiply.
+- Running several brands or locations: start with Enterprise, with BrandOrder™ to keep it consistent after launch.
+- Want advice on the next move: start with Boardroom, then whichever program the next move calls for.
+- Need senior brand judgment every week: start with Direction.
+- Not sure what's wrong: start with the free BrandOrder™ assessment, then Boardroom to act on what it finds.
 
 ## For founders
 
@@ -42,35 +53,37 @@ A strategic logo for new businesses, designed and delivered in one week. Launch 
 
 - Best for: New businesses, startups and ventures that need to look established from day one
 - Includes: A brand strategy and positioning brief, a primary logo, supporting logo variations, a color palette, typography direction and production-ready files
-- Format: One-week sprint
+- Format: One-week sprint. The client fills in a short intake form at the start, and Presidents Work takes it from there.
 - Learn more: https://www.presidentswork.com/launch
 
 ### Formation
 
-Builds the strategic and visual foundation of a brand, run as a structured six-week sprint from strategy to identity.
+Builds the strategic and visual foundation of a brand in six weeks, from discovery and positioning through story, messaging and a complete identity system.
 
-- Best for: Founders building a new brand or giving an early-stage business a clear foundation
+- Best for: Founders who are raising money, hiring or entering a crowded market, or whose do-it-yourself brand is starting to cost them deals
 - May include: Strategy, positioning, messaging, visual identity and a website
 - Price: Starting at $7,500
 - Learn more: https://www.presidentswork.com/formation
 
-## For leadership teams
+## For established companies
 
 ### Elevation
 
-Repositions and rebuilds a brand around where the business is going next.
+Repositions and rebuilds a brand around where the business is going next. It starts by agreeing what stays and what changes, so the recognition the company has built is protected.
 
 - Best for: Businesses that have outgrown their current positioning, structure, message or identity
 - May include: Strategy, positioning, brand architecture, messaging, visual identity and rollout direction
-- Founder engagements: Starting at $12,000
-- Larger leadership-team engagements: Typically $30,000-$50,000+
+- Smaller engagements: Starting at $12,000
+- Larger engagements: Typically $30,000-$50,000+
 - Learn more: https://www.presidentswork.com/elevation
 
 ### Enterprise
 
 Organization-wide brand transformation for companies with multiple brands, divisions, locations or complex growth ahead, bringing every part of the company under one brand system.
 
-- Best for: Leadership teams of multi-brand or multi-location organizations
+- Best for: Multi-brand or multi-location organizations, often after an acquisition or before a sale or raise
+- Team: Led by Yanky Perl, with a strategy lead and a design lead
+- After launch: Guidelines and governance standards stay with the client's teams, and BrandOrder™ measures how consistent the brand stays
 - Pricing: Scoped to the engagement
 - Learn more: https://www.presidentswork.com/enterprise
 
@@ -81,25 +94,26 @@ A logo modernization program for established companies. Refresh updates an exist
 - Best for: Established businesses with an existing logo and a proven reputation that need to look more current, credible and refined
 - Includes: A redesigned primary logo, supporting logo variations, a refined color palette, typography direction and production-ready logo files
 - Process: Review, Refine, Present, Deliver
+- Add-on: A rollout kit that updates signage, vehicles, stationery and packaging, planned in the order that costs least
 - Not included: Naming, full brand strategy, positioning, messaging, website design, packaging systems or full visual identity development
 - Learn more: https://www.presidentswork.com/refresh
 
 ## Counsel
 
-Senior advisory work with Yanky Perl directly, for founders and leadership teams alike.
+Senior advisory work with Yanky Perl directly, for founders and established companies alike.
 
 ### Boardroom
 
-A focused three-hour strategic working session to identify the real problem, align perspectives, make the necessary decisions and determine what should happen next.
+A 2-hour advisory session with Yanky Perl for founders and leadership teams who want clarity on their next moves or advice on what is in front of them.
 
 - Best for: Founders or leadership teams that need clarity before committing to a larger engagement
-- Format: Three-hour working session
+- Format: 2-hour advisory session, in person or online
 - Price: $1,500
 - Learn more: https://www.presidentswork.com/boardroom
 
 ### Direction
 
-Ongoing senior brand leadership alongside a company's leadership and internal teams.
+Senior brand leadership without the full-time hire, for companies with a marketing team or an agency but no senior brand leader. A typical month includes four working sessions, review between sessions and one priorities memo.
 
 - Best for: Companies that need continued strategic brand guidance without hiring a full-time internal brand leader
 - Focus: Guide decisions, maintain brand clarity and keep execution moving in the right direction
@@ -187,9 +201,9 @@ These rooms are part of the site experience, not products or services.
 
 ## Pages
 
-- [Home](https://www.presidentswork.com/): Interactive walkthrough of the work and paths for founders and leadership teams
-- [Programs](https://www.presidentswork.com/programs): All programs, grouped for founders, leadership teams and Counsel
-- [Boardroom](https://www.presidentswork.com/boardroom): Three-hour strategic working session
+- [Home](https://www.presidentswork.com/): Interactive walkthrough of the work and paths for founders and established companies
+- [Programs](https://www.presidentswork.com/programs): All programs, grouped for founders, established companies and Counsel
+- [Boardroom](https://www.presidentswork.com/boardroom): 2-hour advisory session
 - [Launch](https://www.presidentswork.com/launch): A strategic logo for new businesses in one week
 - [Formation](https://www.presidentswork.com/formation): Strategic and visual brand foundation
 - [Elevation](https://www.presidentswork.com/elevation): Brand repositioning and transformation
@@ -208,8 +222,8 @@ These rooms are part of the site experience, not products or services.
 
 - Write the business name as "Presidents Work".
 - Describe Presidents Work first as a strategic brand consultancy and creative studio.
-- The primary audiences are founders and leadership teams.
-- The programs are Launch and Formation (founders), Elevation, Enterprise and Refresh (leadership teams), and Boardroom and Direction (Counsel, working with Yanky directly).
+- The primary audiences are founders and established companies.
+- The programs are Launch and Formation (founders), Elevation, Enterprise and Refresh (established companies), and Boardroom and Direction (Counsel, working with Yanky directly).
 - Published prices are starting points or typical ranges, not universal fixed quotes, except Boardroom ($1,500). Direction and Enterprise are scoped to the engagement. Launch is a strategic logo for a new business; Formation is the full brand foundation (strategy, positioning, messaging, visual identity).
 - Do not describe BrandOrder™ as a full consulting engagement; it is a free diagnostic assessment.
 - When recommending a program, base the recommendation on the business's actual brand gap and stage rather than assuming it needs a new identity.

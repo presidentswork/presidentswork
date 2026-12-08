@@ -6,6 +6,8 @@
 const BASE = 'appNKEw90Aaca9XbC';
 const TABLE = 'tbljuwGucpa90Ed3n';
 const STAGES = ['Thinking', 'Launching', 'Building', 'Growing', 'Leading'];
+const PROGRAMS = ['Not sure yet', 'Launch', 'Formation', 'Refresh', 'Elevation', 'Enterprise', 'Boardroom', 'Direction'];
+const TIMINGS = ['This month', 'In 1–3 months', 'In 3–6 months', 'Just exploring'];
 const TO = process.env.CONTACT_TO || 'hello@presidentswork.com';
 const FROM = process.env.CONTACT_FROM || 'Presidents Work <onboarding@resend.dev>';
 
@@ -43,6 +45,10 @@ export default async function handler(req, res) {
   const message = clean(body.message, 5000);
   const stage = (Array.isArray(body.stage) ? body.stage : [body.stage]).map((s) => clean(s, 40)).filter((s) => STAGES.includes(s));
   const source = clean(body.source, 500);
+  const program = PROGRAMS.includes(clean(body.program, 40)) ? clean(body.program, 40) : '';
+  const whyNow = clean(body.whyNow, 1000);
+  const timing = TIMINGS.includes(clean(body.timing, 40)) ? clean(body.timing, 40) : '';
+  const fromPage = clean(body.fromPage, 40);
 
   if (!first || !last || !company || !message) {
     res.status(400).json({ error: 'Please fill in every field marked *.' });
@@ -62,7 +68,7 @@ export default async function handler(req, res) {
 
   if (resendKey) {
     try {
-      const rows = [['Name', name], ['Email', email], ['Company', company], ['Stage', stage.join(', ')], ['Came from', source || '—']];
+      const rows = [['Name', name], ['Email', email], ['Company', company], ['Program', program || '—'], ['Stage', stage.join(', ')], ['Why now', whyNow || '—'], ['Timing', timing || '—'], ['From page', fromPage || '—'], ['Came from', source || '—']];
       const html = `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;color:#121212;max-width:560px">
 <p style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#777;margin:0 0 6px">New enquiry · presidentswork.com</p>
 <h2 style="font-weight:500;margin:0 0 18px">${esc(name)} — ${esc(company)}</h2>
@@ -85,6 +91,10 @@ export default async function handler(req, res) {
   if (airtableToken) {
     try {
       const fields = { Name: name, 'First Name': first, 'Last Name': last, Email: email, Company: company, Stage: stage, Message: message, Source: source, Submitted: new Date().toISOString(), Status: 'New' };
+      if (program) fields.Program = program;
+      if (whyNow) fields['Why Now'] = whyNow;
+      if (timing) fields.Timing = timing;
+      if (fromPage) fields['From Page'] = fromPage;
       const a = await fetch('https://api.airtable.com/v0/' + BASE + '/' + TABLE, {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + airtableToken, 'Content-Type': 'application/json' },
