@@ -304,9 +304,14 @@ footer .gridlines{z-index:2}
 @font-face{font-family:"Freigeist";src:url(fonts/freigeist-con-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"NHG Display";src:url(fonts/nhg-display-55.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"NHG Display";src:url(fonts/nhg-display-65.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Calibre";src:url(fonts/calibre-light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}@font-face{font-family:"Calibre";src:url(fonts/calibre-regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Calibre";src:url(fonts/calibre-regularitalic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}@font-face{font-family:"Calibre";src:url(fonts/calibre-medium.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}@font-face{font-family:"Calibre";src:url(fonts/calibre-semibold.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
 :root{--pbg:#ffffff;--pfg:#0b0b0b;--pmut:rgba(11,11,11,.56);--pline:rgba(11,11,11,.16);--b21:#f3f8f0;--b26:#e2e1dc;--b12:#eeeeee;--b28:#ffca6e;--b29:#0d1932;--purple:#6b61ab;--ygrey:#e2e1dc;--yel:#ffca6e;--tA:#e9e8e4;--tB:#fdf5d9;--tBh:#ffe08a;--tile:#ffffff}
 :root[data-mode=dark]{--pbg:#0c0d0f;--pfg:#f1efe9;--pmut:rgba(241,239,233,.6);--pline:rgba(241,239,233,.16);--b21:#131812;--b26:#1a1a19;--b12:#151516;--ygrey:#2b2b2a;--tA:#1c1c1e;--tB:#29230f;--tBh:#5d4b16;--tile:#f1efe9}
 .wx{font-family:"NHG Display","Instrument Sans",system-ui,sans-serif;background:var(--pbg);color:var(--pfg);font-weight:400;letter-spacing:-.01em;transition:background-color .4s,color .4s}
+/* running text: Calibre, sized to match the x-height of the NHG headlines */
+.wx p:not(.st-l):not(.st-m):not(.st-xl):not(.lbl):not(.pn):not(.pg-k):not(.capx-k),.wx li,.wx .cform label,.wx .cform input,.wx .cform textarea,.wx .cform select,.wx .cform legend{font-family:"Calibre","NHG Display",system-ui,sans-serif;font-size-adjust:.5;letter-spacing:0}
+.wx p b,.wx li b{font-weight:500}
+
 .wx a{color:inherit}
 .wx .wrap{padding:4.5rem var(--m);max-width:100rem;margin:0 auto}
 .wx .two{display:grid;gap:2.25rem}
