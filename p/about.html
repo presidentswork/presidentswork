@@ -4776,7 +4776,7 @@ const progRow = (n, name, id, title, desc, kw) => `<article class="fx"><p class=
 const CMP_COLS = [["refresh", "Refresh", "Leadership"], ["launch", "Launch", "Founders"], ["formation", "Formation", "Founders"], ["elevation", "Elevation", "Leadership"], ["enterprise", "Enterprise", "Leadership"], ["boardroom", "Boardroom", "Counsel"], ["direction", "Direction", "Counsel"]];
 const CMP_ROWS = [
   ["Best for", ["Established companies with a dated logo", "New businesses without a logo", "New brands and early-stage companies", "Brands that have outgrown their brand", "Multi-brand or multi-location organizations", "A big decision that needs clarity", "Ongoing senior brand guidance"]],
-  ["Timeline", ["Limited time", "1 week", "6 weeks", "Based on scope", "Phased, based on scope", "3-hour session", "Monthly"]],
+  ["Timeline", ["Depends on schedule", "1 week", "6 weeks", "Based on scope", "Phased, based on scope", "3-hour session", "Monthly"]],
   ["Strategy and positioning", [0, 1, 1, 1, 1, "Advisory", "Advisory"]],
   ["Messaging", [0, 0, 1, 1, 1, "Advisory", "Feedback"]],
   ["Logo and identity", ["Logo modernized", "New logo", "Complete system", "Refresh or expansion", "Parent and sub-brands", 0, 0]],
@@ -4803,7 +4803,7 @@ ${progRow(2, "Formation", "formation", "Turn your idea into a brand that stands 
 <section class="pg-grp" id="pg-leaders"><div class="wrap"><p class="pg-k fx">For leadership teams</p><h2 class="disp rv">Lead what comes next</h2><div class="prog">
 ${progRow(1, "Elevation", "elevation", "Expand, reposition, and lead your industry", "For established brands that have outgrown their brand. We reposition, refresh the identity and set you up to own your category.")}
 ${progRow(2, "Enterprise", "enterprise", "Organization-wide brand transformation", "For organizations with multiple brands, divisions, locations or complex growth ahead.")}
-${progRow(3, "Refresh", "refresh", "Bring your logo into 2027", "A focused logo redesign for established companies, without a complete rebrand. Available for a limited time.")}
+${progRow(3, "Refresh", "refresh", "Bring your logo into 2027", "A focused logo redesign for established companies, without a complete rebrand.")}
 </div></div></section>
 <section class="pg-grp pg-yanky" id="pg-yanky"><div class="wrap"><p class="pg-k fx">Counsel</p><h2 class="disp rv">Prefer to work with Yanky directly?</h2><div class="prog">
 ${progRow(1, "Boardroom", "boardroom", "One focused working session", "Find the real problem, align your team and make the decisions that matter, in a single session.")}
@@ -5056,7 +5056,7 @@ PROGRAMS.enterprise = {
   ctaTitle: "Ready to transform your organization?", ctaBtn: "Contact us about Enterprise",
 };
 PAGES.enterprise = () => program(PROGRAMS.enterprise);
-/* Refresh: a limited-time logo modernization program for established companies */
+/* Refresh: a logo modernization program for established companies */
 const REFRESH_FAQ = [
   ["Is this a full rebrand?", "No. Refresh is a focused logo modernization program. It improves your existing logo design without rebuilding your entire brand strategy, messaging or visual system."],
   ["Will the new logo still look recognizable?", "Yes. The goal is to preserve valuable recognition while making the identity cleaner, stronger and more current."],
@@ -5065,12 +5065,12 @@ const REFRESH_FAQ = [
   ["Can you update our colors and typography?", "Yes. Relevant refinements to color and typography are included when they support the updated logo."],
   ["Can you also redesign our website?", `Website design is not included in Refresh. <a href="#contact">Contact us</a> and tell us what you are looking for. <a href="#formation">Formation</a> and <a href="#elevation">Elevation</a> can include a website.`],
   ["How many concepts will we receive?", "The process centers on one carefully considered strategic direction, supported by relevant exploration and refinement, not a collection of disconnected logo options."],
-  ["How quickly can we begin?", "Availability depends on the current project schedule. Refresh is a limited-time program, and we accept only a select number of projects."],
+  ["How quickly can we begin?", "Availability depends on the current project schedule. Contact us and we'll tell you when we can start."],
 ];
 PROGRAMS.refresh = {
   id: "refresh", name: "Refresh", word: "Refresh", paint: "paint-method",
   hero: "Bring your brand into 2027.", heroCta: "Start your Refresh",
-  lede: "A focused logo redesign for established companies ready to modernize their identity without a complete rebrand. Available for a limited time.",
+  lede: "A focused logo redesign for established companies ready to modernize their identity without a complete rebrand.",
   paintAlt: "A colonial figure looking out at tall ships from a flowering shore",
   about: "Your business has evolved. Your logo may not have.",
   aboutBody: ["Perhaps it was created when the company was smaller. Perhaps it no longer reflects the quality, scale or reputation you have built.", "Refresh updates your existing logo and brings it forward, without discarding the recognition and equity already behind it."],
@@ -5085,7 +5085,7 @@ PROGRAMS.refresh = {
   get: ["A redesigned primary logo, rebuilt for today", "Supporting variations for horizontal, vertical, compact and small-scale use", "A refined color palette for print and digital", "Typography direction that complements the refreshed logo", "Production-ready files for digital, print, signage, apparel and more"],
   after: `<section class="band-12"><div class="wrap two"><div><p class="lbl fx">Focused by design</p><p class="st-l rv">Refresh has one clear objective: update your logo, protect your recognition and elevate your brand instantly.</p></div><div><p class="body fx">Refresh is intentionally limited in scope. It does not include:</p>${ul(["Brand naming", "Full brand strategy", "Company positioning", "Comprehensive messaging", "Website design", "Packaging systems", "Full visual identity development"])}</div></div></section>
     <section><div class="wrap two"><h2 class="disp rv">Questions</h2><div>${REFRESH_FAQ.map(([q, a], i) => `<details class="acc fx"${i === 0 ? " open" : ""}><summary>${q}<i></i></summary><p>${a}</p></details>`).join("")}</div></div></section>`,
-  sum: [["Focus", "Logo modernization for established companies"], ["Deliverables", "Primary logo, supporting variations, refined color palette, typography direction and production-ready files"], ["Not included", "Naming, strategy, positioning, messaging, website and packaging"], ["Availability", "Limited time, with a limited number of projects accepted"]],
+  sum: [["Focus", "Logo modernization for established companies"], ["Deliverables", "Primary logo, supporting variations, refined color palette, typography direction and production-ready files"], ["Not included", "Naming, strategy, positioning, messaging, website and packaging"]],
   ctaTitle: "Your company has grown. Let your identity show it.", ctaBtn: "Get started with Refresh",
 };
 PAGES.refresh = () => program(PROGRAMS.refresh);
@@ -5615,7 +5615,7 @@ const SEO = {
   formation: ["Formation - The foundation of your brand | President's Work", "Strategy, positioning, messaging and visual identity, built together in six weeks. For founders building a new brand or giving an early business a clear foundation."],
   elevation: ["Elevation - Rebuild the brand you have outgrown | President's Work", "Repositioning and rebuilding a brand around where the business is going next: strategy, architecture, messaging, identity and rollout direction."],
   direction: ["Direction - Senior brand leadership, ongoing | President's Work", "Continued strategic brand guidance alongside your leadership and teams, without hiring a full-time brand leader. Clear decisions, consistent brand, execution moving."],
-  refresh: ["Refresh - Logo modernization for established companies | Presidents Work", "A focused, limited-time logo redesign for established companies. Modernize your logo and keep the recognition behind it, without a complete rebrand."],
+  refresh: ["Refresh - Logo modernization for established companies | Presidents Work", "A focused logo redesign for established companies. Modernize your logo and keep the recognition behind it, without a complete rebrand."],
   enterprise: ["Enterprise - One brand across the whole organization | President's Work", "Organization-wide brand transformation for companies with multiple brands, divisions or locations, brought under one clear brand system."],
   method: ["The Presidential Run© - Our method | President's Work", "Realize, unite, nurture. Clarity before creativity: positioning before the logo, audience before messaging, decisions before execution."],
   about: ["About - Inside-out brand building | President's Work", "President's Work is a strategic brand consultancy and creative studio founded by Yanky Perl. We work with businesses in moments of creation, growth and change."],
