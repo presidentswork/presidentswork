@@ -2,6 +2,15 @@
 <html lang="en" class="locked">
 <head>
 <meta charset="utf-8">
+<!-- Google Analytics 4: Presidents Work (G-KJ86VSX5T5) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KJ86VSX5T5"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-KJ86VSX5T5", { send_page_view: false });
+window.pwTrack = function (name, params) { try { gtag("event", name, params || {}); } catch (e) { /* analytics only */ } };
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -4046,6 +4055,7 @@ function podCap(v) {
 }
 function setCaption(j) {
   if (j === capJ) return;
+  if (j >= 0 && PROJECTS[j]) window.pwTrack("stop_view", { stop: PROJECTS[j].name || PROJECTS[j].id }); else if (j === -3) window.pwTrack("stop_view", { stop: "Press Briefing Room" });
   capJ = j; clearTimeout(capTO);
   caption.classList.remove("show"); capTitle.classList.remove("in");
   if (j < 0 && j !== -2 && j !== -3) return;
@@ -4152,6 +4162,7 @@ const EO_Q = [
   { k: "when", q: "How soon do you need it fixed?", opts: [["now", "Yesterday", "This is urgent"], ["quarter", "This quarter", "Soon, and properly"], ["year", "This year", "We’re planning ahead"]] },
 ];
 function openOrder() {
+  window.pwTrack("order_start");
   if (!eoEl) {
     eoEl = document.createElement("div"); eoEl.className = "chooser eoq"; eoEl.setAttribute("aria-hidden", "true");
     eoEl.innerHTML = `<div class="ch-back" data-x></div><div class="ch-panel wx" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Issue an executive order" tabindex="-1">
@@ -4184,6 +4195,7 @@ function openOrder() {
     secs.push(...eoPick(EO_LINES[ans.why] || EO_LINES.general, 1, used), ...eoPick(EO_TRAITS[ans.trait] || EO_LINES.general, 1, used), ...eoPick(EO_LINES.general, 1, used));
     const o = { no: (14000 + Math.floor(Math.random() * 900)).toLocaleString("en-US"), title: EO_TITLES[Math.floor(Math.random() * EO_TITLES.length)].replace("{b}", eoBrand), secs, stamp: { now: ["EFFECTIVE", "IMMEDIATELY"], quarter: ["EFFECTIVE", "THIS QUARTER"], year: ["EFFECTIVE", "THIS YEAR"] }[ans.when] };
     eoCanvas = eoDraw(eoBrand, o);
+    window.pwTrack("order_complete", { order_title: o.title || "" });
     /* keep a copy for the studio: the answers and the signed order go to Airtable */
     try { const lab = (k) => { const q = EO_Q.find((x) => x.k === k), op = q && q.opts && q.opts.find((x) => x[0] === ans[k]); return op ? op[1] : ""; };
       fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: false, body: JSON.stringify({ brand: eoBrand, no: o.no, why: lab("why"), feel: lab("trait"), when: lab("when"), title: o.title, secs: o.secs, image: eoCanvas.toDataURL("image/jpeg", 0.82) }) }).catch(() => {}); } catch (err) { /* the order still shows */ }
@@ -4192,6 +4204,7 @@ function openOrder() {
     body.innerHTML = `<h2>Signed and sealed</h2><img class="eo-img" alt="Your executive order for ${eoBrand.replace(/[<>"&]/g, "")}" src="${eoCanvas.toDataURL("image/jpeg", 0.9)}"><div class="eoq-acts"><button type="button" data-act="share">Share</button><button type="button" data-act="save">Download</button></div><button class="eoq-back eoq-again" type="button">Issue another</button>`;
     requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add("in")));
     body.querySelector(".eoq-again").addEventListener("click", () => { Object.keys(ans).forEach((k) => delete ans[k]); at = 0; show(); });
+    body.querySelectorAll("[data-act]").forEach((a) => a.addEventListener("click", () => { window.pwTrack(a.dataset.act === "share" ? "order_share" : "order_download"); }));
     body.querySelectorAll("[data-act]").forEach((a) => a.addEventListener("click", () => eoCanvas.toBlob(async (b) => {
       const name = "executive-order-" + eoBrand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png", f = new File([b], name, { type: "image/png" });
       if (a.dataset.act === "share" && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: "Executive Order", text: `By executive order: ${eoBrand} is going places. presidentswork.com` }); } catch (err) { /* cancelled */ } return; }
@@ -4432,7 +4445,7 @@ function buildArchive() {
   });
   hint.addEventListener("click", openDial);
   dial.addEventListener("click", (e) => { if (e.target.closest("[data-dx]")) { dial.classList.remove("on"); setTimeout(() => (dial.hidden = true), 350); } });
-  dial.querySelector(".ad-go").addEventListener("click", (e) => { const rot = dial.querySelector(".ad-rot"); rot.classList.remove("spin"); void rot.offsetWidth; rot.classList.add("spin"); e.preventDefault(); setTimeout(() => { location.href = "tel:" + ARCH_PHONE; }, reduce ? 0 : 1200); });
+  dial.querySelector(".ad-go").addEventListener("click", (e) => { window.pwTrack("phone_call", { location: "situation_room" }); const rot = dial.querySelector(".ad-rot"); rot.classList.remove("spin"); void rot.offsetWidth; rot.classList.add("spin"); e.preventDefault(); setTimeout(() => { location.href = "tel:" + ARCH_PHONE; }, reduce ? 0 : 1200); });
   const lookStart = (x, y) => { if (cur < 0.95) return; LK.x = x; LK.y = y; };
   const lookMove = (x, y) => { if (LK.x === null) return; LK.ty = Math.max(-1.5, Math.min(1.5, LK.ty + (x - LK.x) * 0.006)); LK.tp = Math.max(-0.35, Math.min(0.35, LK.tp - (y - LK.y) * 0.002)); LK.x = x; LK.y = y; };
   el.addEventListener("touchstart", (e) => lookStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
@@ -4454,6 +4467,7 @@ function openArchive() {
   if (!ARCH.el) buildArchive();
   if (state.page) closePage(); if (state.open >= 0) closeProject();
   const el = ARCH.el, cv = G.renderer.domElement; ARCH.open = true;
+  window.pwTrack("underground_open"); sendPV("Situation Room | Presidents Work", "situation-room");
   ARCH.home = { parent: cv.parentNode, next: cv.nextSibling }; ARCH.holder.appendChild(cv);
   el.scrollTop = 0; ARCH.size();
   el.classList.add("open", "dropping"); el.setAttribute("aria-hidden", "false");
@@ -4576,7 +4590,7 @@ sub((t, dt) => {
   if (state.page) where = PAGE_TITLES[state.page];
   if (where !== lastDock && where) { lastDock = where; dockLbl.textContent = where; }
   const rl = inTrack && p >= 0.2241 ? roomAt(p) : "";
-  if (rl !== lastRoom) { lastRoom = rl; room.classList.toggle("show", !!rl); stage.classList.toggle("inside", !!rl); if (rl) room.textContent = rl; }
+  if (rl !== lastRoom) { lastRoom = rl; if (rl) window.pwTrack("room_view", { room: rl }); room.classList.toggle("show", !!rl); stage.classList.toggle("inside", !!rl); if (rl) room.textContent = rl; }
 
   /* station caption */
   let act = -1;
@@ -4990,6 +5004,7 @@ document.body.appendChild(chooser);
 let chooserOpen = false, chooserFrom = null;
 function openChooser(kind) {
   const c = CHOOSE[kind]; if (!c) return;
+  window.pwTrack("chooser_open", { audience: kind });
   $("#chTitle").textContent = c.title; $("#chLede").textContent = c.lede;
   $("#chList").innerHTML = c.items.map(([id, nm, d], i) => `<li style="--i:${i}"><a href="#${id}"><span class="n">${pad(i + 1)}</span><span class="nm">${nm}</span><span class="d">${d}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></li>`).join("");
   chooserFrom = document.activeElement; chooserOpen = true;
@@ -5787,8 +5802,16 @@ const SEO = {
 };
 const SITE_URL = "https://www.presidentswork.com";
 const SLUG_OUT = { index: "work" };
+let lastPV = null, pvTO = 0;
+const sendPV = (title, path) => {
+  const loc = SITE_URL + "/" + path;
+  if (!path && lastPV === null && location.hash.length > 1) { lastPV = "deep-link"; return; } /* landing on a page: skip the home view the page replaces */
+  if (loc === lastPV) return; lastPV = loc;
+  window.pwTrack("page_view", { page_title: title, page_location: loc, page_path: "/" + path });
+};
 const setMeta = (title, desc, path = "") => {
   document.title = title;
+  clearTimeout(pvTO); pvTO = setTimeout(() => sendPV(title, path), 350);
   { let l = document.head.querySelector('link[rel="canonical"]'); if (!l) { l = document.createElement("link"); l.rel = "canonical"; document.head.appendChild(l); } l.href = SITE_URL + "/" + path; }
   { let o = document.head.querySelector('meta[property="og:url"]'); if (!o) { o = document.createElement("meta"); o.setAttribute("property", "og:url"); document.head.appendChild(o); } o.setAttribute("content", SITE_URL + "/" + path); }
   const put = (sel, attr, val) => { let m = document.head.querySelector(sel); if (!m) { m = document.createElement("meta"); const [k, v] = attr; m.setAttribute(k, v); document.head.appendChild(m); } m.setAttribute("content", val); };
@@ -5887,6 +5910,23 @@ const routeAll = () => {
   if (state.page) closePage();
   routeHash();
 };
+/* analytics: what people click and open */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a, button"); if (!a) return;
+  const href = a.getAttribute("href") || "", text = (a.textContent || a.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 80);
+  const where = (typeof state !== "undefined" && state.page) || "home";
+  if (href === "#contact" || a.classList.contains("pb")) window.pwTrack("cta_click", { label: text, target: href.replace("#", ""), page: where });
+  else if (/^#/.test(href) && PROGRAMS[href.slice(1)]) window.pwTrack("program_click", { program: href.slice(1), label: text, page: where });
+  else if (/^tel:/.test(href)) window.pwTrack("phone_call", { location: where });
+  else if (/^mailto:/.test(href)) window.pwTrack("email_click", { page: where });
+  else if (/brandorder/i.test(href)) window.pwTrack("brandorder_click", { page: where });
+  if (a.classList.contains("mode-btn")) window.pwTrack("theme_toggle");
+}, true);
+document.addEventListener("click", (e) => {
+  const s = e.target.closest("summary"), d = s && s.parentElement; if (!(d instanceof HTMLDetailsElement) || d.open) return; /* only taps that open it */
+  const q = (d.querySelector("summary") || {}).textContent || "", where = (typeof state !== "undefined" && state.page) || "home";
+  window.pwTrack(d.closest(".pwhere") ? "selector_open" : "faq_open", { question: q.trim().slice(0, 100), page: where });
+}, true);
 /* every in-page link goes through here: pages and projects by hash, rooms and sections by smooth scroll */
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -5932,10 +5972,11 @@ function wireContact() {
       const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { if (r.status === 400 && j.error) { err.textContent = j.error; } else fallback(d, stages, j.error || "The form service didn't answer."); return; }
+      window.pwTrack("generate_lead", { form: "contact", program: d.get("program") || "", timing: d.get("timing") || "", from_page: LAST_PROG || "", stage: stages.join(", ") });
       [...f.children].forEach((n) => { if (n.id !== "csent") n.hidden = true; });
       const box = $("#csent"); box.hidden = false; box.className = "csent ok";
       box.innerHTML = `<p class="cs-h">Thank you, ${String(d.get("first")).replace(/[<>&]/g, "")}.</p><p>We have your message and will reply to ${String(d.get("email")).replace(/[<>&]/g, "")} within one business day.</p>`;
-    } catch (x) { fallback(d, stages, "The form service couldn't be reached from this page."); }
+    } catch (x) { window.pwTrack("form_error", { form: "contact" }); fallback(d, stages, "The form service couldn't be reached from this page."); }
     finally { btn.disabled = false; btn.textContent = label; }
   });
 }
