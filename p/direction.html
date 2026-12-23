@@ -1708,10 +1708,11 @@ html.arch-on,html.arch-on body{overflow:hidden}
 .arch-up{position:fixed;left:50%;top:calc(1.2rem + env(safe-area-inset-top,0px));z-index:4;translate:-50% -.5rem;display:inline-flex;align-items:center;gap:.4rem;padding:.35rem 0;border:0;border-bottom:1px solid rgba(255,235,220,.6);background:none;color:rgba(255,240,225,.92);font:inherit;font-size:.9rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s,translate .6s;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .arch-up svg{width:.95rem;height:.95rem}
 .arch-up.on{opacity:1;translate:-50% 0;pointer-events:auto}
+.p-avail{margin-top:14px;font-size:15px;opacity:.7}
 </style>
 </head>
 <body>
-<div class="seo-copy" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"><h1>Direction - Senior brand leadership, ongoing</h1><p>Continued strategic brand guidance alongside your leadership and teams, without hiring a full-time brand leader. Clear decisions, consistent brand, execution moving.</p><ul><li>Senior brand leadership without the full-time hire, for companies with a marketing team or an agency but no senior brand leader. A typical month includes four working sessions, review between sessions and one priorities memo.</li><li>Best for: Companies that need continued strategic brand guidance without hiring a full-time internal brand leader</li><li>Focus: Guide decisions, maintain brand clarity and keep execution moving in the right direction</li><li>Pricing: Scoped to the engagement</li><li>Learn more: https://www.presidentswork.com/direction</li></ul></div>
+<div class="seo-copy" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"><h1>Direction - Senior brand leadership, ongoing</h1><p>Continued strategic brand guidance alongside your leadership and teams, without hiring a full-time brand leader. Clear decisions, consistent brand, execution moving.</p><ul><li>Senior brand leadership without the full-time hire, for companies with a marketing team or an agency but no senior brand leader. A typical month includes four working sessions, review between sessions and one priorities memo.</li><li>Best for: Companies that need continued strategic brand guidance without hiring a full-time internal brand leader</li><li>Availability: Limited. Presidents Work takes only a few clients a year, so there are not always open spots.</li><li>Focus: Guide decisions, maintain brand clarity and keep execution moving in the right direction</li><li>Pricing: Scoped to the engagement</li><li>Learn more: https://www.presidentswork.com/direction</li></ul></div>
 
 <div id="pre" aria-hidden="true">
   <div class="cols"><i></i><i></i><i></i><i></i></div>
@@ -4696,7 +4697,7 @@ const faqBlock = (o) => o.faq ? `<section class="pfaq"><div class="wrap two"><h2
 const nextBlock = (o) => o.next ? `<section class="pnext"><div class="wrap two"><p class="lbl fx">What comes next</p><div>${o.next.map(([id, line]) => `<a class="pnext-r fx" href="#${id}"><span>${line}</span><b>${PROGRAMS[id] ? PROGRAMS[id].name : "See the programs"} <i aria-hidden="true">→</i></b></a>`).join("")}</div></div></section>` : "";
 const program = (o) => `
 ${mq(o.word)}
-<section class="p-hero"><div class="wrap"><div><h1 class="st-xl rv">${o.hero}</h1><p class="lede fx">${o.lede}</p>${pb(o.heroCta, "#contact")}</div></div></section>
+<section class="p-hero"><div class="wrap"><div><h1 class="st-xl rv">${o.hero}</h1><p class="lede fx">${o.lede}</p>${pb(o.heroCta, "#contact")}${o.avail ? `<p class="p-avail fx">${o.avail}</p>` : ""}</div></div></section>
 <figure class="paint fx pi-over"><img src="img/${o.paint || "paint-" + o.id}.jpg" alt="${o.paintAlt}" loading="lazy">${o.noIcon ? "" : progIcon(o.id, "pi-ov")}</figure>
 ${fitBlock(o)}
 <section class="p-about"><div class="wrap two"><p class="lbl fx">About</p><div>
@@ -4754,11 +4755,11 @@ const PROGRAMS = {
     why: [["Senior advice, no long contract", "Experienced brand and business thinking in one session."], ["Immediate clarity", "Work through your biggest challenges in real time and leave with clear next steps."], ["Unbiased perspective", "An outside viewpoint that challenges assumptions and uncovers opportunities."], ["Advice you can use", "You leave with next steps you can act on the same week."]],
     quote: "pearl", impTitle: "The Presidential Boardroom",
     imp: [["Before", "Complete a short questionnaire so we understand your business and objectives."], ["During", "2 focused hours with Yanky to talk through your questions and get advice."], ["After", "Leave with clarity on your next moves."]],
-    getLbl: "What we'll cover", getLede: "Some decisions shape the next quarter. Others shape the next decade.", getCta: "Book your Boardroom",
+    getLbl: "What we'll cover", getLede: "Some decisions shape the next quarter. Others shape the next decade.", getCta: "Request your Boardroom",
     get: ["Business strategy", "Brand positioning", "Market opportunities", "Messaging", "Offer strategy", "Pricing", "Growth planning", "Website direction", "Product strategy", "Customer experience", "Go-to-market planning", "Priority setting"],
     after: `<section class="band-12"><div class="wrap two"><div><p class="lbl fx">What you leave with</p><p class="st-l rv">By the end of the session you'll leave with alignment, confidence, and a practical direction to execute.</p></div>${ul(["Strategic recommendations", "Clear priorities", "Defined next steps", "Key risks and opportunities", "Decision framework"])}</div></section>`,
-    sum: [["Format", "2-hour advisory session, in person or online"], ["Involvement", "Collaborative strategy session with leadership"], ["Billing", "One-time investment"]],
-    ctaTitle: "Ready to move forward?", ctaBtn: "Book a Boardroom",
+    sum: [["Format", "2-hour advisory session, in person or online"], ["Involvement", "Collaborative strategy session with leadership"], ["Availability", "Limited. We open a few sessions at a time."], ["Billing", "One-time investment"]],
+    ctaTitle: "Ready to move forward?", ctaBtn: "Request a Boardroom",
   },
   formation: {
     id: "formation", name: "Formation", word: "Formation", hero: "Go from 0-to-1. Then go to 100, fast.", heroCta: "Inquire about Formation",
@@ -4818,7 +4819,7 @@ const PROGRAMS = {
       ["Phase 1: Brand Discovery", ["Align on key brand objectives through a kickoff session, strategic workshop, to gain brand clarity."]],
       ["Phase 2: Roadmapping &amp; Action Plan", ["Outline clear steps, roadmap, or creative direction, to achieve your strategic goals."]]],
       checks: ["Monthly engagement with weekly strategy sessions", "Each session focuses on real decisions and active priorities", "Live review of plans, assets, and opportunities", "Direction, challenge, and refinement in real time", "Action steps and priorities defined every week", "Between-session support for key questions and pivots", "Continuous adjustment as clarity increases"] },
-    sum: [["Format", "Primarily remote, with optional in-person sessions"], ["Timeline", "Monthly engagement"], ["Involvement", "Collaborative sessions with decision makers"], ["Deliverables", "Strategy, plans, roadmap and actionable insight"]],
+    sum: [["Format", "Primarily remote, with optional in-person sessions"], ["Timeline", "Monthly engagement"], ["Involvement", "Collaborative sessions with decision makers"], ["Deliverables", "Strategy, plans, roadmap and actionable insight"], ["Availability", "Limited. We take only a few clients a year."]],
     ctaTitle: "Want a senior brand leader on your side?", ctaBtn: "Contact us about Direction",
   },
 };
@@ -5232,6 +5233,7 @@ Object.assign(PROGRAMS.enterprise, {
 });
 Object.assign(PROGRAMS.boardroom, {
   hero: "Get 2 hours of clarity for your next move.",
+  avail: "Limited availability. We work with only a few clients a year.",
   lede: "An advisory session for founders and leadership teams. Bring your questions, talk through what’s in front of you, and leave knowing what to do next.",
   fit: [["You want a senior outside view on where to go next", "You have questions about your brand, offer or growth and want straight advice", "You want clarity before you commit money or time"],
     ["You want guidance every week (see <a href=\"#direction\">Direction</a>)", "You already know what you need and want the work done (see the <a href=\"#programs\">programs</a>)"]],
@@ -5243,11 +5245,13 @@ Object.assign(PROGRAMS.boardroom, {
     ["Where does it happen?", "In person or online, whichever suits you."],
     ["What should we prepare?", "Just a short questionnaire, which we send before the session."],
     ["How long is the session?", "2 hours."],
+    ["Is Boardroom always available?", "No. Yanky works with only a few clients a year, so there aren’t always open spots. Send a request, and we’ll tell you when the next one opens."],
     ["What if we need more than one session?", "You can book another Boardroom, move into a program, or choose <a href=\"#direction\">Direction</a> for ongoing guidance."]],
   next: [["programs", "Whichever program your next move calls for"]],
 });
 Object.assign(PROGRAMS.direction, {
   hero: "Senior brand leadership, without the full-time hire.",
+  avail: "Limited availability. We work with only a few clients a year.",
   lede: "For companies with a marketing team or an agency but no senior brand leader, where the owner ends up acting as the brand’s CMO. Direction puts Yanky Perl beside your team every week.",
   about: "Direction is a monthly partnership with Yanky Perl for companies that need senior brand judgment, not another full-time hire.",
   fit: [["You have a marketing team or agency, but no senior brand leader", "You’re the owner, and you’ve become the brand’s CMO by default", "You want a senior sounding board for the decisions in front of you"],
@@ -5261,6 +5265,7 @@ Object.assign(PROGRAMS.direction, {
     ["Monthly priorities memo", ["One page each month: what matters now, what to drop, and what comes next."]]],
     checks: PROGRAMS.direction.how.checks },
   faq: [["How much time does it take?", "A weekly session with you and the people you choose, plus review between sessions as work comes up."],
+    ["Is Direction always available?", "No. Yanky works with only a few clients a year, so there aren’t always open spots. Send a request, and we’ll tell you when the next one opens."],
     ["How long is the commitment?", "We suggest starting with three months, so the work has time to show results."],
     ["How does it fit with our agency?", "Direction works alongside your team or agency. We guide and review, and they keep producing."],
     ["Why not hire a brand leader?", "A senior hire takes months to find and costs a full salary. Direction gives you that judgment now, for as long as you need it."],
