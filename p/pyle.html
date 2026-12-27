@@ -3869,23 +3869,22 @@ async function build() {
   resize();
   placeCamera(0, 0, 0);
   await step(0.925); await catchUp(0.925);
-  /* compile shaders a few at a time where the browser allows it, so the screen keeps drawing */
-  try {
-    if (renderer.compileAsync) await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 8000))]);
-    else renderer.compile(scene, camera);
-  } catch (e) { /* warm-up only */ }
-  await step(0.93); await catchUp(0.93);
-  composer.render();
-  await step(0.96); await catchUp(0.96);
-  try {
-    const keep = camera.position.clone();
-    camera.position.set(-38, 16, 92); camera.lookAt(0, 8, -6); sky.position.copy(camera.position);
-    lamps.forEach((l) => (l.intensity = 30));
-    composer.render();
-    const img = $("#fbg"); img.src = canvas.toDataURL("image/jpeg", 0.86); img.onload = () => img.classList.add("ready");
-    camera.position.copy(keep);
-  } catch (e) { console.error(e); }
   await step(1);
+  /* the footer picture: drawn a few seconds after the page opens, when nobody is scrolling, instead of during the loader */
+  const snapFooter = () => {
+    try {
+      const keep = camera.position.clone();
+      camera.position.set(-38, 16, 92); camera.lookAt(0, 8, -6); sky.position.copy(camera.position);
+      lamps.forEach((l) => (l.intensity = 30));
+      composer.render();
+      const img = $("#fbg"); img.src = canvas.toDataURL("image/jpeg", 0.86); img.onload = () => img.classList.add("ready");
+      camera.position.copy(keep);
+    } catch (e) { console.error(e); }
+  };
+  /* also prepare every room's shaders now, so walking into a room later doesn't stutter */
+  const warm = async () => { try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera); } catch (e) { /* compiles on first draw instead */ } };
+  const trySnap = () => (lenis && Math.abs(lenis.velocity || 0) > 0.05 ? setTimeout(trySnap, 400) : warm().then(() => requestAnimationFrame(snapFooter)));
+  const armSnap = () => (state.introReady ? setTimeout(trySnap, 2500) : setTimeout(armSnap, 300)); armSnap();
 }
 
 /* ───────────────────────── camera ───────────────────────── */
