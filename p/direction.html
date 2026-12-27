@@ -2597,6 +2597,15 @@ let G = null; /* everything three.js lives here once built */
 
 async function build() {
   const step = async (share) => { pre.share = Math.max(pre.share, share); await new Promise((r) => { requestAnimationFrame(() => r()); setTimeout(r, 60); }); };
+  /* before heavy work that blocks the phone, let the counter catch up, so it doesn't freeze mid-way (max 1.5s) */
+  const catchUp = async (v) => {
+    const t0 = performance.now();
+    while (pre.load.pos < v - 0.02 && performance.now() - t0 < 600) await new Promise((r) => setTimeout(r, 40));
+    if (pre.load.pos < v) { pre.load.pos = v; pre.load.vel = 0; }
+    const need = 1 - Math.pow(1 - v, 0.25); /* the 2.8s clock may not pass v either */
+    if ((performance.now() - pre.t0) / 2800 < need) pre.t0 = performance.now() - need * 2800;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); /* let that number paint */
+  };
   try {
     await Promise.race([
       Promise.all(["400", "500", "600"].map((w) => document.fonts.load(`${w} 64px "Instrument Sans"`))),
@@ -3756,7 +3765,7 @@ async function build() {
     EX[3] = { meshes: [bk], center: bk.position.clone(), normal: V(Math.sin(ry), 0, Math.cos(ry)), w: 0.95, h: 1.2 };
     { const bl = new THREE.SpotLight(0xfff4e6, 9, 7, 0.42, 0.7, 1.4); bl.position.set(-21 + Math.sin(ry) * 2.2, 3.4, -13 + Math.cos(ry) * 2.2); bl.target = bk; scene.add(bl); const fl = new THREE.PointLight(0xfff2e4, 2.2, 5, 1.6); fl.position.set(-21 + Math.sin(ry) * 1.4, 1.6, -13 + Math.cos(ry) * 1.4); scene.add(fl); }
   }
-  await step(0.9);
+  await step(0.9); await catchUp(0.9);
 
   /* merge the static scene per material, build the instanced sets */
   S.updateMatrixWorld(true);
@@ -3786,6 +3795,7 @@ async function build() {
   Object.values(inst).forEach(({ geo, mat, cast, ms }) => {
     const im = new THREE.InstancedMesh(geo, mat, ms.length); ms.forEach((m, i) => im.setMatrixAt(i, m)); im.castShadow = cast; im.receiveShadow = true; scene.add(im);
   });
+  await step(0.91); await catchUp(0.91);
   const exMeshes = EX.flatMap((e, i) => e.meshes.map((m) => ((m.userData.ex = i), m)));
   const hitList = [...exMeshes, ...occluders];
 
@@ -3816,6 +3826,7 @@ async function build() {
   });
   composer.addPass(grade);
 
+  await step(0.92); await catchUp(0.92);
   /* fly-in clouds: clumps of soft puffs along the opening descent; the camera drops through them and they thin out */
   {
     const small = innerWidth < 768;
@@ -3857,9 +3868,15 @@ async function build() {
   G = { THREE, renderer, composer, gtao, grade, roomEnv, skyEnv, scene, camera, sky, sun, hemi, lamps, EX, hitList, posCurve, angCurve, jets, flag, flagBase, ray: new THREE.Raycaster(), v1: V(0, 0, 0), v2: V(0, 0, 0), v3: V(0, 0, 0), dir: V(0, 0, 0) };
   resize();
   placeCamera(0, 0, 0);
-  try { renderer.compile(scene, camera); } catch (e) { /* warm-up only */ }
+  await step(0.925); await catchUp(0.925);
+  /* compile shaders a few at a time where the browser allows it, so the screen keeps drawing */
+  try {
+    if (renderer.compileAsync) await Promise.race([renderer.compileAsync(scene, camera), new Promise((r) => setTimeout(r, 8000))]);
+    else renderer.compile(scene, camera);
+  } catch (e) { /* warm-up only */ }
+  await step(0.93); await catchUp(0.93);
   composer.render();
-  await step(0.96);
+  await step(0.96); await catchUp(0.96);
   try {
     const keep = camera.position.clone();
     camera.position.set(-38, 16, 92); camera.lookAt(0, 8, -6); sky.position.copy(camera.position);
