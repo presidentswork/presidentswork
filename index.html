@@ -6000,7 +6000,7 @@ function wireContact() {
       window.pwTrack("generate_lead", { form: "contact", program: d.get("program") || "", timing: d.get("timing") || "", from_page: LAST_PROG || "", stage: stages.join(", ") });
       [...f.children].forEach((n) => { if (n.id !== "csent") n.hidden = true; });
       const box = $("#csent"); box.hidden = false; box.className = "csent ok";
-      box.innerHTML = `<p class="cs-h">Thank you, ${String(d.get("first")).replace(/[<>&]/g, "")}.</p><p>We have your message and will reply to ${String(d.get("email")).replace(/[<>&]/g, "")} within one business day.</p>`;
+      box.innerHTML = `<p class="cs-h">Thank you, ${String(d.get("first")).replace(/[<>&]/g, "")}.</p><p>We have your message and will reply to ${String(d.get("email")).replace(/[<>&]/g, "")} shortly.</p>`;
     } catch (x) { window.pwTrack("form_error", { form: "contact" }); fallback(d, stages, "The form service couldn't be reached from this page."); }
     finally { btn.disabled = false; btn.textContent = label; }
   });
